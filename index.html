@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대극도(大極刀) 심검류파 — 검도 협회</title>
+<meta name="description" content="대극도(大極刀) 심검류파는 &#39;마음이 바르면 검이 바르다&#39;는 정신으로 검도를 수련하고 가르치는 독립 검도 협회입니다. 협회 소개와 하는 일, 수련 안내를 전합니다.">
+<meta name="theme-color" content="#12100e">
+<link rel="canonical" href="https://ihun9727-commits.github.io/-Daegukdo/">
+<link rel="icon" type="image/png" href="enso.png">
+<link rel="apple-touch-icon" href="enso.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="대극도(大極刀) 심검류파">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="대극도(大極刀) 심검류파 — 검도 협회">
+<meta property="og:description" content="&#39;마음이 바르면 검이 바르다.&#39; 대극도(大極刀) 심검류파는 검도를 수련하고 가르치는 독립 검도 협회입니다.">
+<meta property="og:url" content="https://ihun9727-commits.github.io/-Daegukdo/">
+<meta property="og:image" content="https://ihun9727-commits.github.io/-Daegukdo/enso.png">
+<meta property="og:image:alt" content="대극도 원상(붓글씨 원)">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;900&amp;family=Nanum+Brush+Script&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"대극도(大極刀) 심검류파","alternateName":["대극도","심검류파"],"url":"https://ihun9727-commits.github.io/-Daegukdo/","logo":"https://ihun9727-commits.github.io/-Daegukdo/enso.png","description":"마음이 바르면 검이 바르다는 정신으로 검도를 수련하고 가르치는 독립 검도 협회"}
+</script>
+<style>
+:root{
+  --ink:#12100e; --ink2:#1c1917; --paper:#f2ece0; --paper2:#e6ddcb;
+  --seal:#b3242a; --gold:#c8a86b; --muted:#6b6154;
+  --line:rgba(18,16,14,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:'Hahmlet','Pretendard',serif; line-height:1.9;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.brush{font-family:'Nanum Brush Script',serif}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+
+/* ---------- grain ---------- */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.32'/></svg>");
+  mix-blend-mode:multiply;
+}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;transition:.4s;color:#e9e2d3;
+}
+nav.solid{background:rgba(242,236,224,.92);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Nanum Brush Script';font-size:26px;letter-spacing:2px}
+.seal-sm{
+  width:26px;height:26px;background:var(--seal);color:#fff;border-radius:3px;display:grid;place-items:center;
+  font-family:'Hahmlet';font-size:12px;font-weight:900;letter-spacing:0;line-height:1;transform:rotate(-4deg)
+}
+nav ul{display:flex;gap:22px;list-style:none;font-family:'Pretendard';font-size:12.5px;letter-spacing:.14em;opacity:.85}
+nav ul li{white-space:nowrap}
+.menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+.menu-btn span{display:block;width:20px;height:1.6px;background:currentColor;transition:.25s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+.menu-panel{position:fixed;left:12px;right:12px;top:60px;z-index:49;background:rgba(242,236,224,.98);border:1px solid var(--line);box-shadow:0 18px 40px rgba(18,16,14,.2);padding:4px 0;font-family:'Pretendard',sans-serif;color:var(--ink)}
+.menu-panel a{display:flex;align-items:center;min-height:48px;padding:0 20px;font-size:14px;letter-spacing:.12em;border-bottom:1px solid var(--line)}
+.menu-panel a:last-child{border-bottom:0}
+.menu-panel a:active{background:#e9e0cd}
+@media(max-width:680px){
+  nav{padding:8px 16px;gap:6px}
+  nav ul{gap:18px;margin-left:auto}
+  nav ul li:nth-child(n+3){display:none}
+  .menu-btn{display:flex}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;background:radial-gradient(120% 90% at 50% 25%,#241f1b 0%,#0c0b0a 62%,#070706 100%);
+  color:#efe8d9;display:grid;place-items:center;overflow:hidden;
+}
+.hero-inner{position:relative;z-index:3;text-align:center;padding:100px 24px 80px}
+.hero-inner::before{
+  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  width:min(130vw,940px);height:min(96vh,760px);
+  background:radial-gradient(ellipse at center,rgba(6,6,5,.62) 0%,rgba(6,6,5,.44) 38%,rgba(6,6,5,.16) 60%,rgba(6,6,5,0) 76%);
+}
+.enso{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-47%);
+  width:min(96vmin,760px);height:min(96vmin,760px);z-index:1;
+  background:url(enso.png) center/contain no-repeat;
+  filter:contrast(1.08) brightness(1.1);
+  opacity:0;animation:ensoFade 2.6s ease .3s forwards;
+  -webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);
+  mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);
+  filter:contrast(1.06) brightness(1.02);
+}
+@keyframes ensoFade{from{opacity:0;transform:translate(-50%,-47%) scale(.96)}to{opacity:.85;transform:translate(-50%,-47%) scale(1)}}
+
+.hero .mi{font-size:11px;letter-spacing:.55em;color:var(--gold);opacity:0;animation:up 1s ease .5s forwards}
+.hero h1{
+  font-family:'Nanum Brush Script','Nanum Pen','Hanna',serif;font-weight:400;font-size:clamp(88px,28vw,210px);line-height:1;
+  letter-spacing:.02em;margin:6px 0 2px;color:#f4eee2;
+  transform:rotate(-5deg) skewX(-5deg) scaleY(1.04);
+  filter:url(#brushink) blur(.2px);
+  text-shadow:0 0 1px rgba(239,232,217,.85),0 0 26px rgba(239,232,217,.2),3px 4px 0 rgba(0,0,0,.45);
+  opacity:0;animation:ink .4s ease 1.2s forwards, up 1.4s ease 1.2s forwards;
+}
+@keyframes ink{from{filter:blur(14px)}to{filter:blur(0)}}
+.hero .han{font-family:'Pretendard',sans-serif;font-weight:400;font-size:clamp(17px,4vw,21px);letter-spacing:.5em;color:#fff8e8;
+  text-shadow:0 2px 6px #060605,0 0 22px rgba(6,6,5,.95),0 0 48px rgba(6,6,5,.85);
+  opacity:0;animation:up 1.2s ease 1.9s forwards}
+.hero .lead{margin-top:26px;font-family:'Pretendard',sans-serif;font-weight:300;font-size:clamp(15px,3.6vw,18px);line-height:2.05;color:#e9e0cd;letter-spacing:.03em;
+  text-shadow:0 2px 6px #060605,0 0 24px rgba(6,6,5,.95);
+  opacity:0;animation:up 1.2s ease 2.3s forwards}
+.hero .rule{width:1px;height:64px;margin:34px auto 0;background:linear-gradient(var(--seal),transparent);opacity:0;animation:up 1s ease 2.7s forwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.side{position:absolute;right:26px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
+  font-family:'Hahmlet';font-size:12px;letter-spacing:.6em;color:#8e8574;z-index:3}
+@media(max-width:700px){.side{display:none}}
+.seal-big{
+  position:absolute;left:22px;bottom:34px;width:62px;height:62px;background:var(--seal);color:#fff;z-index:3;
+  display:grid;place-items:center;border-radius:4px;font-family:'Hahmlet';font-weight:900;font-size:19px;
+  line-height:1.05;letter-spacing:1px;transform:rotate(-5deg);box-shadow:0 12px 30px rgba(179,36,42,.35);
+  writing-mode:vertical-rl;opacity:0;animation:up 1s ease 3s forwards;
+}
+@media(max-width:700px){.seal-big{left:14px;bottom:18px;width:50px;height:50px;font-size:15px}}
+
+/* ---------- sections ---------- */
+section{padding:96px 24px;max-width:780px;margin:0 auto}
+.eyebrow{font-family:'Pretendard';font-size:11px;letter-spacing:.4em;color:var(--seal);margin-bottom:14px;font-weight:600}
+h2{font-family:'Nanum Brush Script';font-weight:400;font-size:clamp(34px,8vw,54px);line-height:1.35;letter-spacing:.02em}
+h2.small{font-size:clamp(26px,6vw,38px)}
+.h2-to, .to{display:inline-block;font-family:'Hahmlet';font-size:.42em;letter-spacing:0;color:var(--muted);margin-left:12px;vertical-align:middle;line-height:1.5;font-weight:400}
+.read{display:inline-block;font-family:'Hahmlet';font-size:.4em;letter-spacing:.12em;color:var(--seal);vertical-align:middle;line-height:1.5;font-weight:600;margin-bottom:2px}
+p.body{font-size:15px;color:#2b2620;margin-top:22px}
+p.body + p.body{margin-top:14px}
+.muted{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.3,1)}
+.reveal.on{opacity:1;transform:none}
+
+/* quote block */
+.quote{
+  margin:64px 0 0;padding:40px 0 40px 30px;border-left:2px solid var(--seal);
+  font-family:'Nanum Brush Script';font-size:clamp(24px,5.4vw,32px);line-height:1.7;color:#1b1712
+}
+.quote span{display:block;font-family:'Pretendard';font-size:12px;letter-spacing:.2em;color:var(--muted);margin-top:18px}
+
+/* dark band */
+.band{background:var(--ink);color:#e8dfcd;padding:110px 24px;margin:40px 0}
+.band .inner{max-width:780px;margin:0 auto}
+.band h2{color:#f2ece0}
+.band p.body{color:#b6ab96}
+.band .eyebrow{color:var(--gold)}
+
+/* works grid */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:52px}
+.work{background:var(--paper);padding:30px 26px;transition:.4s}
+.work:hover{background:#faf6ec;transform:translateY(-2px)}
+.work .num{font-family:'Hahmlet';font-size:12px;color:var(--seal);letter-spacing:.3em}
+.work h3{font-family:'Hahmlet';font-size:17px;font-weight:600;margin:12px 0 10px;letter-spacing:.01em}
+.work p{font-size:13.5px;color:var(--muted);line-height:1.85}
+
+/* info rows */
+.rows{margin-top:52px;border-top:1px solid var(--line)}
+.row{display:flex;gap:20px;padding:24px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.row .k{flex:0 0 108px;font-size:11px;letter-spacing:.28em;color:var(--seal);font-family:'Pretendard';font-weight:600}
+.row .v{font-size:15px;line-height:1.8}
+.row .v small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+@media(max-width:520px){.row{flex-direction:column;gap:6px}.row .k{flex:none}}
+
+/* door / closing */
+.door{background:linear-gradient(180deg,var(--paper) 0%,#e9e0cd 100%);text-align:center;padding:120px 24px calc(120px + env(safe-area-inset-bottom))}
+.door .brush{font-size:clamp(30px,7vw,44px);line-height:1.6}
+.door .sign{margin-top:44px;font-size:13px;letter-spacing:.16em;color:#3a332a}
+.door .seal-big2{
+  width:56px;height:56px;background:var(--seal);color:#fff;margin:34px auto 0;border-radius:4px;
+  display:grid;place-items:center;writing-mode:vertical-rl;font-family:'Hahmlet';font-weight:900;font-size:17px;
+  transform:rotate(-5deg);box-shadow:0 10px 24px rgba(179,36,42,.3)
+}
+footer{background:var(--ink);color:#7c7365;text-align:center;padding:40px 24px calc(40px + env(safe-area-inset-bottom));font-size:11.5px;letter-spacing:.14em;line-height:2}
+footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
+
+/* ---------- 준비 중 안내 ---------- */
+.soon{padding:72px 24px;text-align:center}
+.soon p{margin-top:0;letter-spacing:.08em}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="brushink">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+</filter></svg>
+
+<nav id="nav">
+  <div class="brand"><span class="seal-sm">極</span>대극도</div>
+  <ul>
+    <li><a href="#intro">소개</a></li>
+    <li><a href="#simgeom">추구 정신</a></li>
+    <li><a href="#works">하는 일</a></li>
+    <li><a href="#train">수련</a></li>
+    <li><a href="#door">문</a></li>
+  </ul>
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menuPanel"><span></span><span></span><span></span></button>
+</nav>
+<div class="menu-panel" id="menuPanel" hidden>
+  <a href="#intro">소개</a>
+  <a href="#simgeom">추구 정신</a>
+  <a href="#works">하는 일</a>
+  <a href="#train">수련</a>
+  <a href="#door">문</a>
+</div>
+
+<header class="hero">
+  <div class="enso" role="img" aria-label="대극도 원상"></div>
+  <div class="hero-inner">
+    <h1>大極刀</h1>
+    <div class="han">심 검 류 파</div>
+    <p class="lead">마음이 바르면 검이 바르다.<br>칼을 쥐고 몸을 바로 하는 일에서, 마음을 바로 하는 일에 이르기까지.</p>
+    <div class="rule"></div>
+  </div>
+  <div class="side">心은 사람의 마음이요 劍은 그 마음이 가는 길</div>
+  <div class="seal-big">大極刀</div>
+</header>
+
+<section id="intro" class="reveal">
+  <div class="eyebrow">소개 (紹 介)</div>
+  <p class="body">대극도 심검류파가 추구하는 道의 정신은 刀의 연습 과정 속에서 그 의미를 찾을 수 있습니다.</p>
+  <p class="body">또한 다른 유파에서 쓰지 않는, 대극도 심검류파만의 명칭과 용어를 씁니다.</p>
+  <p class="body">刀의 동작과 위치를 명확하게 구분하고 규정하였으며, 보법의 명칭과 刀의 이동 방향을 헷갈리지 않도록 용어를 만들었습니다.</p>
+  <p class="body">刀의 이동을 위한 八 방향을 규정하여, 검법을 행하거나 예도법을 행할 때 방향 감각을 잃지 않도록 方位名을 채택하였습니다.</p>
+  <p class="body">처음 대극도를 배우는 초보자 과정에서도 기본적인 명령어를 익히게 되면, 지도자가 없을 때에도 교재만으로 혼자 스스로 연습하는 데 어려움이 없도록 구성되어 있습니다.</p>
+  <p class="body">검선의 연습을 위해 고안된 팔괘 예도법, 태극 예도법, 음양오행 천간지지 궤도 수련법 등은 내면의 자신을 다스리고, 수련을 통해 세상의 이치를 깨닫고 헤아리는 마음 공부를 하는 데 도움이 될 것입니다.</p>
+  <p class="body">검선의 연구와 연습 없이 진검베기나 죽도 대련만을 추구하게 된다면, 동작의 부조화로 刀를 쓰는 멋이 없어지게 되는데, 이는 마치 명필과 악필의 차이라고 생각하면 이해가 빠를 것입니다.</p>
+  <div class="eyebrow" style="margin-top:80px">修 練 의 마 음</div>
+  <h2 class="small">검을 드는 마음</h2>
+  <p class="body">그렇다면 우리는 어떤 마음가짐으로 대극도를 수련해야 할까요?</p>
+  <p class="body">허공에 발차기를 수없이 반복하거나 무거운 진검을 수없이 휘두르면, 우리는 과연 무아의 경지에 이르러 무념무상의 경지에 도달할 수 있을까요?</p>
+  <p class="body">물론 나쁘다는 것은 아니지만 현실적으로 힘든 부분이며, 이것이 현실화되지 못한 채 생각 속에 자리 잡는 순간, 벽을 만나게 되고 수련의 목적을 잃을 가능성도 있습니다.</p>
+  <p class="body">대극도 심검류파는 현실에서 불가능한 도를 추구하거나, 비기를 전수하여 무적이 되는 신통함이 가능하다는 등의 비현실적인 설득을 강요하거나 주장하지 않습니다.</p>
+  <p class="body">대극도 심검류파가 여러분에게 전수하고 싶은 것은, 상대를 때리거나 해를 입히는 못난 모습이 아닌, 음양의 조화를 생각하며 하늘이 주는 의미를 알고, 하루하루 세상을 살아가는 일이 쉽지 않음을 받아들이고, 긍정적인 기운이 내 몸 안에 존재함을 확인하는 과정을 충실히 하는 것입니다.</p>
+  <p class="body">삶을 살아가는 데 있어서 어려움을 버티고 견딜 수 있는 내공을 만들어 드리고 싶습니다.</p>
+  <p class="body" style="margin-top:30px;text-align:right;font-size:14px;color:var(--muted)">감사합니다. &nbsp;이 훈</p>
+  <div class="eyebrow" style="margin-top:72px">대극도의 추구 정신</div>
+  <h2 class="small">天命之謂性<br><span class="read">천명지위성</span> <span class="to">하늘이 명한 것을 성이라 하고</span><br>率性之謂道<br><span class="read">솔성지위도</span> <span class="to">성에 따르는 것을 도라 하며</span><br>修道之謂敎<br><span class="read">수도지위교</span> <span class="to">도를 닦는 것을 가르침이라 한다</span></h2>
+  <p class="body">天. 하늘은 우리에게 命을 내립니다. 무엇을 命하는가. 性. 그것은 행복하게 살아가라는 것입니다.</p>
+  <p class="body muted" style="margin-top:16px;text-align:right;font-size:14px">— 中庸</p>
+</section>
+
+<div class="band">
+  <div class="inner reveal" id="simgeom">
+    <div class="eyebrow">三 元 金 天 秘 錄</div>
+    <h2>삼원금천비록</h2>
+    <p class="body">태극이 운동하여 극으로 움직여 양을 생성하고, 움직이는 것이 지극하여 조용해진다. 조용해지면 음을 생성한다. 조용해지는 것이 지극하여 또 움직인다. 일동일정 (一動一靜) 있으니 그 뿌리가 되는 대극 음양 (大極 陰陽)은 천지 (天地)이자 만물 (萬物)의 시작이다. 이 글을 통해 깨달은 바가 커서 대극 음양에서 대극을 취하여 유파의 이름을 정하였고, 그 이름을 상징화하여 대극 혈진 (大極血振)을 만들었다.</p>
+  </div>
+</div>
+
+<section id="works" class="reveal">
+  <div class="eyebrow">我 們 의  일</div>
+  <h2 class="small">대극도가 하고자 하는 여섯 가지</h2>
+  <div class="works">
+    <div class="work"><div class="num">一</div><h3>계보와 형의 정리</h3><p>심검류파 검도의 계보와 형, 수련의 방법을 정리하여 자료로 남깁니다.</p></div>
+    <div class="work"><div class="num">二</div><h3>수련회와 강습회</h3><p>정기적인 수련회와 강습회를 열어 회원이 함께 수련하고 서로 가르치는 자리를 만듭니다.</p></div>
+    <div class="work"><div class="num">三</div><h3>지도자의 양성</h3><p>검도를 가르칠 지도자를 길러내고 그 자격을 관리합니다.</p></div>
+    <div class="work"><div class="num">四</div><h3>심사와 승단</h3><p>심사와 승단의 기준을 세워 수련의 결실이 정당하게 인정받도록 합니다.</p></div>
+    <div class="work"><div class="num">五</div><h3>국내외 교류</h3><p>국내외의 검도 단체와 교류하며 배움의 폭을 넓힙니다.</p></div>
+    <div class="work"><div class="num">六</div><h3>소식지와 간행물</h3><p>소식지와 간행물을 통하여 협회의 활동과 수련의 지혜를 널리 나눕니다.</p></div>
+  </div>
+</section>
+
+<section id="train" class="reveal">
+  <div class="eyebrow">修 練 案 內</div>
+  <h2 class="small">문은 열려 있습니다</h2>
+  <div class="rows">
+    <div class="row"><div class="k">수련</div><div class="v">정기 수련 — 매주 화·목 저녁<small>세부 시간과 장소는 준비 중입니다. 확정되는 대로 공지합니다.</small></div></div>
+    <div class="row"><div class="k">대상</div><div class="v">검도에 뜻을 둔 누구에게나<small>경력과 나이에 관계없이, 류파의 울타리는 담이 아니라 다리입니다.</small></div></div>
+    <div class="row"><div class="k">지도자 과정</div><div class="v">수련과 별도로 지도자 양성 과정을 운영합니다.</div></div>
+    <div class="row"><div class="k">심사</div><div class="v">승단·심사 기준을 마련하여 공지할 예정입니다.</div></div>
+    <div class="row"><div class="k">회비</div><div class="v">월 회비 — 추후 공지<small>협회의 모든 수입과 재산은 오직 검도를 가르치고 배우는 일에 쓰입니다.</small></div></div>
+    <div class="row"><div class="k">사무소</div><div class="v">서울특별시 동대문구<small>상세 주소는 개소와 함께 공지합니다.</small></div></div>
+  </div>
+</section>
+
+<section id="board" class="soon reveal" aria-label="게시판 안내">
+  <p class="body muted">회원 게시판은 준비 중입니다.</p>
+</section>
+
+<div class="door reveal" id="door">
+  <div class="eyebrow" style="font-family:Pretendard;font-size:11px;letter-spacing:.4em;color:var(--seal);font-weight:600;margin-bottom:16px">開 門</div>
+  <p class="brush">문을 좁히면 가르침은 닫히고,<br>문을 열면 가르침은 흘러 다시 우리에게 돌아온다.</p>
+  <p class="sign">문을 열며, 선대의 가르침에 감사와 경의를 표합니다.</p>
+  <p class="sign muted" style="margin-top:10px">대극도 발기인 대표 &nbsp;이&nbsp;훈</p>
+  <div class="seal-big2">大極刀</div>
+</div>
+
+<footer>
+  <b>大極刀 心劍流派</b><br>
+  獨立 劍道協會 · 서울특별시 동대문구<br>
+  © 2026 大極刀. All rights reserved.
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{
+  nav.classList.toggle('solid',scrollY>innerHeight*0.75);
+},{passive:true});
+
+/* ---------- 좁은 화면 메뉴 ---------- */
+const menuBtn=document.getElementById('menuBtn');
+const menuPanel=document.getElementById('menuPanel');
+function setMenu(open){
+  menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  menuBtn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+  menuPanel.hidden=!open;
+}
+menuBtn.addEventListener('click',e=>{e.stopPropagation();setMenu(menuPanel.hidden)});
+menuPanel.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('click',e=>{
+  if(!menuPanel.hidden && !menuPanel.contains(e.target) && !menuBtn.contains(e.target))setMenu(false);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+</script>
+</body>
+</html>
