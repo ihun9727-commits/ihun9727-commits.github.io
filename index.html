@@ -149,6 +149,20 @@ nav ul li{white-space:nowrap}
 .hyeoljin .steps li b{font-weight:600}
 .hyeoljin .note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-family:'Pretendard';font-weight:300;font-size:clamp(13px,3.3vw,15px);line-height:1.95;color:var(--muted)}
 
+/* 법 (예도법 · 혈진법 · 보법) */
+.beop .subnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:0}
+.beop .subbtn{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px 14px;font-family:'Pretendard';font-size:13px;letter-spacing:.16em;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}
+.beop .subbtn.on{color:var(--ink);border-bottom-color:var(--ink)}
+.beop .subpanel{display:none}
+.beop .subpanel.on{display:block;animation:up .9s ease both}
+.beop .steps{margin-top:0}
+.beop .steps li{list-style:none;font-family:'Pretendard';font-weight:300;font-size:clamp(14px,3.5vw,16px);line-height:2;color:#2b2620;padding-left:22px;position:relative;margin-top:12px}
+.beop .steps li b{font-weight:600}
+.beop .note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-family:'Pretendard';font-weight:300;font-size:clamp(13px,3.3vw,15px);line-height:1.95;color:var(--muted)}
+.beop .cap{text-align:center;font-family:'Hahmlet';font-size:12px;letter-spacing:.4em;color:var(--muted);margin-bottom:8px}
+.beop .taiji{display:flex;justify-content:center;margin:44px 0 6px}
+.beop .taiji svg{width:min(64vw,300px);height:auto;color:var(--ink)}
+
 /* ---------- sections ---------- */
 section{padding:96px 24px;max-width:780px;margin:0 auto}
 .eyebrow{font-family:'Pretendard';font-size:11px;letter-spacing:.4em;color:var(--seal);margin-bottom:14px;font-weight:600}
@@ -224,7 +238,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <li><a href="#simgeom">추구 정신</a></li>
     <li><a href="#works">하는 일</a></li>
     <li><a href="#train">수련</a></li>
-    <li><a href="#yedo">예도법</a></li>
+    <li><a href="#beop">법</a></li>
     <li><a href="#join">입회</a></li>
     <li><a href="#door">문</a></li>
   </ul>
@@ -235,7 +249,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
   <a href="#simgeom">추구 정신</a>
   <a href="#works">하는 일</a>
   <a href="#train">수련</a>
-  <a href="#yedo">예도법</a>
+  <a href="#beop">법</a>
   <a href="#join">입회</a>
   <a href="#door">문</a>
 </div>
@@ -309,43 +323,54 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
   </div>
 </section>
 
-<span id="yedo" class="anchor" aria-hidden="true"></span>
-<section id="yedo-sec" class="reveal yedo">
-  <div class="eyebrow">禮 刀 法</div>
-  <h2 class="small">예도법을 행하게 되면</h2>
-  <p class="body muted">마음가짐</p>
-  <div class="hexa">
-    <span>乾<em>건</em></span><span>元<em>원</em></span><span>亨<em>형</em></span><span>利<em>이</em></span><span>貞<em>정</em></span>
-  </div>
-  <p class="verse">건(乾)은 원(元)하고 형(亨)하고 이(利)하고 정(貞)하니라.<br>하늘과 우주의 四德(사덕)이 변화하는 원칙을 설명하고 있다.</p>
-  <div class="season">
-    봄에는 만물이 시작되듯 함을 시작하여,<br>
-    여름에는 만물이 무성해지듯 열매가 익어가고,<br>
-    가을에는 거두어들일 한창 시기에 만물이 결실하듯 이를 마무리하고,<br>
-    겨울에는 정지하여 봄을 기다리듯 씨앗이 겨울을 견디며 만물을 준비한다.
-  </div>
-</section>
+<span id="beop" class="anchor" aria-hidden="true"></span>
+<section id="beop-sec" class="reveal beop">
+  <div class="eyebrow">法</div>
+  <h2 class="small">대극도의 법</h2>
 
-<span id="hyeoljin" class="anchor" aria-hidden="true"></span>
-<section id="hyeoljin-sec" class="reveal hyeoljin">
-  <div class="eyebrow">血 振 法</div>
-  <h2 class="small">대극도 혈진법</h2>
-  <p class="body">혈진이란 납도(納刀)하기 전에 칼에 묻은 이물질을 털어내는 동작이며, 유파마다 그 특징을 달리합니다.</p>
-  <p class="body">대극도에서는 혈진의 궤도를 기본으로 하며, 도신(刀身)으로 태극(太極)을 그립니다.</p>
-  <div class="taiji">
-    <svg viewBox="0 0 220 220" role="img" aria-label="도신으로 그리는 태극 궤도">
-      <circle cx="110" cy="110" r="82" fill="none" stroke="currentColor" stroke-width="1.4"/>
-      <path d="M110 28 A41 41 0 0 1 110 110 A41 41 0 0 0 110 192" fill="none" stroke="currentColor" stroke-width="1.4"/>
-      <path d="M136 186 L168 168 M168 168 L150 167 M168 168 L171 186" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+  <div class="subnav" role="tablist">
+    <button type="button" class="subbtn on" role="tab" aria-selected="true" data-sub="yedo">예도법</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="hyeoljin">혈진법</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="bobeop">보법</button>
   </div>
-  <p class="cap">太 極</p>
-  <p class="cap" style="margin-top:30px">보  법</p>
-  <ul class="steps">
-    <li><b>1.</b> 선 좌태보</li>
-    <li><b>2.</b> 선 우평, 우태보</li>
-  </ul>
-  <p class="note">도신을 행할 때는 우회수로 태극을 그리며, 왼손은 명치에 붙이고, 무릎 자세와 동시에 왼손으로 도거함의 입구를 감아 잡는다.</p>
+
+  <div class="subpanel on yedo" id="sub-yedo">
+    <h3 class="small" style="margin-top:36px">예도법을 행하게 되면</h3>
+    <p class="body muted">마음가짐</p>
+    <div class="hexa">
+      <span>乾<em>건</em></span><span>元<em>원</em></span><span>亨<em>형</em></span><span>利<em>이</em></span><span>貞<em>정</em></span>
+    </div>
+    <p class="verse">건(乾)은 원(元)하고 형(亨)하고 이(利)하고 정(貞)하니라.<br>하늘과 우주의 四德(사덕)이 변화하는 원칙을 설명하고 있다.</p>
+    <div class="season">
+      봄에는 만물이 시작되듯 함을 시작하여,<br>
+      여름에는 만물이 무성해지듯 열매가 익어가고,<br>
+      가을에는 거두어들일 한창 시기에 만물이 결실하듯 이를 마무리하고,<br>
+      겨울에는 정지하여 봄을 기다리듯 씨앗이 겨울을 견디며 만물을 준비한다.
+    </div>
+  </div>
+
+  <div class="subpanel hyeoljin" id="sub-hyeoljin">
+    <h3 class="small" style="margin-top:36px">혈진법</h3>
+    <p class="body">혈진이란 납도(納刀)하기 전에 칼에 묻은 이물질을 털어내는 동작이며, 유파마다 그 특징을 달리합니다.</p>
+    <p class="body">대극도에서는 혈진의 궤도를 기본으로 하며, 도신(刀身)으로 태극(太極)을 그립니다.</p>
+    <div class="taiji">
+      <svg viewBox="0 0 220 220" role="img" aria-label="도신으로 그리는 태극 궤도">
+        <circle cx="110" cy="110" r="82" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M110 28 A41 41 0 0 1 110 110 A41 41 0 0 0 110 192" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M136 186 L168 168 M168 168 L150 167 M168 168 L171 186" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="cap">太 極</p>
+    <p class="note">도신을 행할 때는 우회수로 태극을 그리며, 왼손은 명치에 붙이고, 무릎 자세와 동시에 왼손으로 도거함의 입구를 감아 잡는다.</p>
+  </div>
+
+  <div class="subpanel bobeop" id="sub-bobeop">
+    <h3 class="small" style="margin-top:36px">보법</h3>
+    <ul class="steps">
+      <li><b>1.</b> 선 좌태보</li>
+      <li><b>2.</b> 선 우평, 우태보</li>
+    </ul>
+  </div>
 </section>
 
 <span id="join" class="anchor" aria-hidden="true"></span>
