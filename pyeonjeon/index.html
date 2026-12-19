@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>편전 전통문화협회</title>
+<meta name="theme-color" content="#f2ece0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --ink:#12100e; --paper:#f2ece0; --paper2:#e6ddcb;
+  --seal:#b3242a; --seal-bg:#b3242a; --gold:#c8a86b; --muted:#6b6154;
+  --line:rgba(18,16,14,.14);
+  --text:#2b2620; --card-hover:#faf6ec;
+  --navbg:rgba(242,236,224,.92); --panel:rgba(242,236,224,.98); --panel-active:#e9e0cd;
+  --door-end:#e9e0cd; --deep:#12100e; --q:#1b1712;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#ece4d3; --paper:#14120f; --paper2:#1b1814;
+    --seal:#e0675f; --seal-bg:#b3242a; --gold:#c8a86b; --muted:#a0957f;
+    --line:rgba(236,228,211,.15);
+    --text:#d9d0bd; --card-hover:#1e1a15;
+    --navbg:rgba(20,18,15,.92); --panel:rgba(24,21,17,.98); --panel-active:#262019;
+    --door-end:#1b1814; --deep:#0b0a08; --q:#ece4d3;
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(120% 70% at 8% 0%,rgba(200,170,110,.09),transparent 55%),
+    radial-gradient(100% 64% at 100% 100%,rgba(120,90,50,.08),transparent 60%);
+  color:var(--ink);
+  font-family:'Hahmlet','Pretendard',serif; line-height:1.9;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.brush{font-family:'Nanum Brush Script',serif}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 한지 결 (grain) ---------- */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.32'/></svg>");
+  mix-blend-mode:multiply;
+}
+@media (prefers-color-scheme: dark){
+  body::after{opacity:.16;mix-blend-mode:screen}
+}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;transition:.4s;color:#e9e2d3;
+}
+nav.solid{background:var(--navbg);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Nanum Brush Script';font-size:26px;letter-spacing:2px}
+.seal-sm{
+  width:26px;height:26px;background:var(--seal-bg);color:#fff;border-radius:3px;display:grid;place-items:center;
+  font-family:'Hahmlet';font-size:12px;font-weight:900;letter-spacing:0;line-height:1;transform:rotate(-4deg)
+}
+nav ul{display:flex;gap:22px;list-style:none;font-family:'Pretendard';font-size:12.5px;letter-spacing:.14em;opacity:.85}
+nav ul li{white-space:nowrap}
+.menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+.menu-btn span{display:block;width:20px;height:1.6px;background:currentColor;transition:.25s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+.menu-panel{position:fixed;left:12px;right:12px;top:60px;z-index:49;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px rgba(18,16,14,.2);padding:4px 0;font-family:'Pretendard',sans-serif;color:var(--ink)}
+.menu-panel a{display:flex;align-items:center;min-height:48px;padding:0 20px;font-size:14px;letter-spacing:.12em;border-bottom:1px solid var(--line)}
+.menu-panel a:last-child{border-bottom:0}
+.menu-panel a:active{background:var(--panel-active)}
+@media(max-width:680px){
+  nav{padding:8px 16px;gap:6px}
+  nav ul{gap:18px;margin-left:auto}
+  nav ul li:nth-child(n+3){display:none}
+  .menu-btn{display:flex}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;
+  background:
+    radial-gradient(90% 60% at 50% 38%,rgba(200,168,107,.10) 0%,rgba(200,168,107,0) 62%),
+    radial-gradient(120% 90% at 50% 25%,#241f1b 0%,#0c0b0a 62%,#070706 100%);
+  color:#efe8d9;
+}
+/* 한지 섬유 질감 */
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(236,228,211,.024) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(236,228,211,.016) 0 1px,transparent 1px 4px);
+  -webkit-mask-image:radial-gradient(80% 70% at 50% 45%,#000 0%,transparent 82%);
+  mask-image:radial-gradient(80% 70% at 50% 45%,#000 0%,transparent 82%);
+}
+/* 은은한 먹빛 번짐 */
+.inkwash{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-48%);
+  width:min(116vmin,860px);height:min(88vmin,660px);z-index:1;pointer-events:none;
+  background:
+    radial-gradient(38% 46% at 30% 46%,rgba(6,6,5,.78) 0%,rgba(6,6,5,.42) 44%,rgba(6,6,5,0) 74%),
+    radial-gradient(42% 50% at 68% 50%,rgba(6,6,5,.74) 0%,rgba(6,6,5,.38) 46%,rgba(6,6,5,0) 76%),
+    radial-gradient(54% 40% at 50% 56%,rgba(6,6,5,.66) 0%,rgba(6,6,5,.30) 52%,rgba(6,6,5,0) 80%),
+    radial-gradient(18% 24% at 22% 64%,rgba(6,6,5,.55) 0%,rgba(6,6,5,0) 80%),
+    radial-gradient(14% 20% at 80% 36%,rgba(6,6,5,.5) 0%,rgba(6,6,5,0) 80%);
+  filter:blur(6px);
+  opacity:0;animation:inkFade 2.8s ease .3s forwards;
+}
+.inkwash::before{
+  content:'';position:absolute;left:6%;right:6%;top:50%;height:27%;transform:translateY(-50%) rotate(-3deg);
+  background:linear-gradient(90deg,transparent 0%,rgba(4,4,3,.55) 18%,rgba(4,4,3,.72) 50%,rgba(4,4,3,.55) 82%,transparent 100%);
+  filter:blur(20px);border-radius:50%;
+}
+@keyframes inkFade{from{opacity:0;transform:translate(-50%,-48%) scale(.97)}to{opacity:.9;transform:translate(-50%,-48%) scale(1)}}
+
+.hero-inner{position:relative;z-index:3;text-align:center;padding:96px 20px 120px}
+.hero h1{
+  font-family:'Nanum Brush Script','Nanum Pen','Hanna',serif;font-weight:400;font-size:clamp(78px,26vw,200px);line-height:1;
+  letter-spacing:.02em;margin:6px 0 2px;color:#f4eee2;white-space:nowrap;
+  transform:rotate(-5deg) skewX(-5deg) scaleY(1.04);
+  filter:url(#brushink) blur(.2px);
+  text-shadow:0 0 1px rgba(239,232,217,.85),0 0 26px rgba(239,232,217,.2),3px 4px 0 rgba(0,0,0,.45);
+  opacity:0;animation:ink .4s ease 1.2s forwards, up 1.4s ease 1.2s forwards;
+}
+@keyframes ink{from{filter:blur(14px)}to{filter:blur(0)}}
+.hero .han{font-family:'Pretendard',sans-serif;font-weight:400;font-size:clamp(17px,4vw,21px);letter-spacing:.5em;color:#fff8e8;
+  text-shadow:0 2px 6px #060605,0 0 22px rgba(6,6,5,.95),0 0 48px rgba(6,6,5,.85);
+  opacity:0;animation:up 1.2s ease 1.9s forwards}
+.hero .lead{margin-top:26px;font-family:'Pretendard',sans-serif;font-weight:300;font-size:clamp(15px,3.6vw,18px);line-height:2.05;color:#e9e0cd;letter-spacing:.03em;
+  text-shadow:0 2px 6px #060605,0 0 24px rgba(6,6,5,.95);
+  opacity:0;animation:up 1.2s ease 2.3s forwards}
+.hero .rule{width:1px;height:64px;margin:34px auto 0;background:linear-gradient(var(--seal-bg),transparent);opacity:0;animation:up 1s ease 2.7s forwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.side{position:absolute;right:26px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
+  font-family:'Hahmlet';font-size:12px;letter-spacing:.6em;color:#8e8574;z-index:3}
+@media(max-width:700px){.side{display:none}}
+.seal-big{
+  position:absolute;left:22px;bottom:34px;width:62px;height:62px;background:var(--seal-bg);color:#fff;z-index:5;
+  display:grid;place-items:center;border-radius:4px;font-family:'Hahmlet';font-weight:900;font-size:19px;
+  line-height:1.05;letter-spacing:1px;transform:rotate(-5deg);box-shadow:0 12px 30px rgba(179,36,42,.35);
+  writing-mode:vertical-rl;opacity:0;animation:up 1s ease 3s forwards;
+}
+@media(max-width:700px){.seal-big{left:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:50px;height:50px;font-size:15px}}
+.hero-foot{
+  position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));z-index:4;
+  text-align:center;padding:0 88px;
+  font-family:'Pretendard',sans-serif;font-size:10.5px;letter-spacing:.24em;color:#bab09a;line-height:1.9;
+  text-shadow:0 2px 6px #060605;opacity:0;animation:up 1s ease 3.2s forwards;
+}
+@media(max-width:700px){.hero-foot{bottom:calc(22px + env(safe-area-inset-bottom));padding:0 72px;letter-spacing:.16em}}
+
+/* ---------- sections ---------- */
+section{padding:96px 24px;max-width:780px;margin:0 auto}
+.eyebrow{font-family:'Pretendard';font-size:11px;letter-spacing:.4em;color:var(--seal);margin-bottom:14px;font-weight:600}
+.eyebrow.sub{margin-top:64px;letter-spacing:.32em}
+h2{font-family:'Nanum Brush Script';font-weight:400;font-size:clamp(34px,8vw,54px);line-height:1.35;letter-spacing:.02em;color:var(--ink)}
+h2.small{font-size:clamp(27px,6.4vw,40px)}
+p.body{font-size:15px;color:var(--text);margin-top:20px}
+p.body + p.body{margin-top:14px}
+.muted{color:var(--muted)}
+p.src{font-family:'Pretendard',sans-serif;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-top:9px;line-height:1.75}
+.band p.src{color:#948a77}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.3,1)}
+.reveal.on{opacity:1;transform:none}
+
+/* quote block */
+.quote{
+  margin:44px 0 0;padding:30px 0 30px 26px;border-left:2px solid var(--seal);
+  font-family:'Nanum Brush Script';font-size:clamp(23px,5.2vw,31px);line-height:1.7;color:var(--q)
+}
+.quote span{display:block;font-family:'Pretendard';font-size:11.5px;letter-spacing:.12em;color:var(--muted);margin-top:16px;line-height:1.8}
+
+/* dark band */
+.band{background:var(--deep);color:#e8dfcd;padding:104px 24px;margin:40px 0}
+.band .inner{max-width:780px;margin:0 auto}
+.band h2{color:#f2ece0}
+.band p.body{color:#b6ab96}
+.band .eyebrow{color:var(--gold)}
+
+/* works grid */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:48px}
+.work{background:var(--paper);padding:30px 26px;transition:.4s}
+.work:hover{background:var(--card-hover);transform:translateY(-2px)}
+.work .num{font-family:'Hahmlet';font-size:12px;color:var(--seal);letter-spacing:.3em}
+.work h3{font-family:'Hahmlet';font-size:17px;font-weight:600;margin:12px 0 10px;letter-spacing:.01em;color:var(--ink)}
+.work p{font-size:13.5px;color:var(--muted);line-height:1.85}
+
+/* info rows */
+.rows{margin-top:36px;border-top:1px solid var(--line)}
+.row{display:flex;gap:20px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.row .k{flex:0 0 108px;font-size:11px;letter-spacing:.24em;color:var(--seal);font-family:'Pretendard';font-weight:600}
+.row .v{font-size:15px;line-height:1.8;color:var(--ink)}
+.row .v small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+@media(max-width:520px){.row{flex-direction:column;gap:6px}.row .k{flex:none}}
+
+/* door / closing */
+.door{background:linear-gradient(180deg,var(--paper) 0%,var(--door-end) 100%);text-align:center;padding:120px 24px calc(120px + env(safe-area-inset-bottom))}
+.door .brush{font-size:clamp(28px,6.8vw,42px);line-height:1.65;color:var(--ink)}
+.door .sign{margin-top:44px;font-size:13px;letter-spacing:.16em;color:var(--text)}
+.door .seal-big2{
+  width:56px;height:56px;background:var(--seal-bg);color:#fff;margin:34px auto 0;border-radius:4px;
+  display:grid;place-items:center;writing-mode:vertical-rl;font-family:'Hahmlet';font-weight:900;font-size:17px;
+  transform:rotate(-5deg);box-shadow:0 10px 24px rgba(179,36,42,.3)
+}
+footer{background:var(--deep);color:#9c9280;text-align:center;padding:38px 24px calc(38px + env(safe-area-inset-bottom));font-size:11.5px;letter-spacing:.14em;line-height:2}
+footer b{color:#d3c8b1;font-weight:500;letter-spacing:.3em}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="brushink">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+</filter></svg>
+
+<nav id="nav">
+  <div class="brand"><span class="seal-sm">箭</span>편전</div>
+  <ul>
+    <li><a href="#intro">소개</a></li>
+    <li><a href="#history">역사</a></li>
+    <li><a href="#gear">기구</a></li>
+    <li><a href="#works">하는 일</a></li>
+    <li><a href="#train">수련·입회</a></li>
+    <li><a href="#door">문</a></li>
+  </ul>
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menuPanel"><span></span><span></span><span></span></button>
+</nav>
+<div class="menu-panel" id="menuPanel" hidden>
+  <a href="#intro">소개</a>
+  <a href="#history">역사</a>
+  <a href="#gear">기구</a>
+  <a href="#works">하는 일</a>
+  <a href="#train">수련·입회</a>
+  <a href="#door">문</a>
+</div>
+
+<header class="hero">
+  <div class="inkwash" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <h1>片 箭</h1>
+    <div class="han">애 기 살</div>
+    <p class="lead">하늘을 나는 작은 살, 천 보를 가르던 우리의 활.<br>짧아서 더 빠르고, 가벼워서 더 멀리 — 사라져 가는 우리의 활쏘기를 다시 이어 봅니다.</p>
+    <div class="rule"></div>
+  </div>
+  <div class="side">片箭은 짧은 살이요 筒兒는 그 살을 하늘로 보내는 길</div>
+  <div class="seal-big">片箭</div>
+  <div class="hero-foot">편전 전통문화협회 · 창립 준비 중</div>
+</header>
+
+<section id="intro" class="reveal">
+  <div class="eyebrow">소 개 (紹 介)</div>
+  <h2 class="small">편전이란</h2>
+  <p class="body">편전(片箭)은 화살 길이가 30cm 남짓, 보통 화살의 절반쯤 되는 짧은 화살입니다. 우리말로는 '애기살'이라 부릅니다.</p>
+  <p class="body">편전은 대나무를 반으로 쪼개 만든 덧살, 곧 통아(筒兒)에 넣어 쏩니다. 큰 활로 시위를 통아째 가득 당겨 쏘는 이 구조를 오버드로우(overdraw)라 합니다.</p>
+
+  <div class="eyebrow sub">편 전 의 장 점</div>
+  <div class="rows">
+    <div class="row"><div class="k">가볍고 빠름</div><div class="v">가볍고 빠르며, 탄도가 평평해 사거리와 관통력이 큽니다.</div></div>
+    <div class="row"><div class="k">보이지 않음</div><div class="v">날아오는 살을 눈으로 보기 어렵습니다.</div></div>
+    <div class="row"><div class="k">되쏘지 못함</div><div class="v">통아가 없으면 적이 주워 되쏘지 못합니다.</div></div>
+  </div>
+</section>
+
+<section id="history" class="reveal">
+  <div class="eyebrow">歷 史</div>
+  <h2 class="small">기록 속의 편전</h2>
+  <p class="body">편전의 유래에는 여러 설이 전합니다. 《청장관전서》에는 김강신의 설로, 대몽항쟁 때 성이 포위되어 화살이 떨어지자 적의 화살 하나를 넷으로 잘라 통편에 넣어 쐈다는 이야기가 실려 있습니다. 《태종실록》 13년 7월 28일에는 김여지 등이 《산당고색》을 살펴, 당나라 측천무후가 만든 통사(筒射)에서 비롯되었다고 한 대목이 전합니다.</p>
+  <p class="src">출처: 『청장관전서』 권55 앙엽기2 · 『태종실록』 태종 13년 7월 28일</p>
+
+  <p class="body">편전은 이성계의 일화에도 나옵니다. 1370년(공민왕 19) 우라산성의 고안위를 칠 때 곁에 있던 종자의 활을 빌려 편전을 쏘아 70여 발을 모두 적의 얼굴에 맞혔고, 운봉에서는 아지발도를 쏘아 쓰러뜨렸다고 전합니다.</p>
+  <p class="src">출처: 『고려사』 공민왕 19년 · 『태조실록』 총서</p>
+
+  <p class="body">조선 초에는 무과 초장의 시험 과목으로 편전을 쏘았습니다. 세종 때에는 편전의 기술이 밖으로 새어 나갈까 염려한 기록이 남아 있습니다. 《세종실록》 19년 3월 6일에는 왜인이 부산포 군인에게서 편전 쏘는 법을 배웠다고 하자, 각 포구의 군인이 외국인과 함께 있는 곳에서 편전을 익히지 못하게 하라는 의정부의 계가 실려 있습니다. 《문종실록》 즉위년 3월 17일에는 의정부가 ‘又磨箭·片箭 禦敵利器’(적을 막는 이로운 병기)라 하여, 평안도 여러 고을에 만들 곳을 정하고 늘 익히게 하자는 계를 올렸습니다.</p>
+  <p class="src">출처: 『세종실록』 세종 17년 6월 18일 · 세종 19년 3월 6일 · 『문종실록』 즉위년 3월 17일 · 『경국대전』</p>
+
+  <div class="eyebrow sub">사 거 리</div>
+  <div class="rows">
+    <div class="row"><div class="k">태종실록</div><div class="v">200보<small>태종 13년 7월 28일</small></div></div>
+    <div class="row"><div class="k">세종실록</div><div class="v">300보<small>세종 27년 3월 30일 — 약한 활로도 300보를 갈 수 있다고 하였습니다.</small></div></div>
+    <div class="row"><div class="k">정탁의 기록</div><div class="v">편전의 사거리를 전하는 대목이 남아 있습니다.</div></div>
+    <div class="row"><div class="k">유성룡의 기록</div><div class="v">약 1천 보(450m)<small>임진왜란 기록</small></div></div>
+  </div>
+  <p class="src">사거리는 기록에 따라 다릅니다.</p>
+
+  <div class="eyebrow sub">연 구 방 침</div>
+  <h2 class="small">원전을 따라 확인합니다</h2>
+  <p class="body">편전 전통문화협회는 백과사전이나 인터넷 정리의 글이 아니라, 『조선왕조실록』·『고려사』·『청장관전서』·『지봉유설』 같은 사료 원문의 해당 기사를 직접 찾아 확인하는 방식으로 연구합니다.</p>
+  <p class="body">아직 원문을 직접 확인하지 못한 이야기는 단정하지 않고 ‘전합니다’로 적어 두었습니다.</p>
+</section>
+
+<div class="band">
+  <div class="inner reveal">
+    <div class="eyebrow">高 麗 箭 · 地 峰 類 說</div>
+    <h2>천하 제일의 활</h2>
+    <p class="body">중국인들은 편전을 두려워하여 '고려전(高麗箭)'이라 불렀습니다. 《지봉유설》에는 왜적이 “중국의 창, 조선의 편전, 일본의 조총이 천하의 제일”이라 말했다고 전합니다.</p>
+    <p class="body">같은 책에는 “쏘면 멀리 가는데 반드시 맞는다”는 한 줄도 함께 실려 있습니다.</p>
+    <p class="src">출처: 『지봉유설』 권18 기예부</p>
+  </div>
+</div>
+
+<section id="gear" class="reveal">
+  <div class="eyebrow">器 具</div>
+  <h2 class="small">통아와 화살</h2>
+  <p class="body">편전을 쏘려면 통아(筒兒)가 있어야 합니다. 통아에는 두 가지 형태가 있습니다.</p>
+  <div class="rows">
+    <div class="row"><div class="k">대나무 통아</div><div class="v">대나무를 반으로 쪼개 만든 것</div></div>
+    <div class="row"><div class="k">나무 통아</div><div class="v">단단한 나무 속을 파 옻칠한 것</div></div>
+    <div class="row"><div class="k">쏘는 법</div><div class="v">끈을 손가락에 걸어 씁니다.</div></div>
+    <div class="row"><div class="k">목촉</div><div class="v">연습용 화살촉</div></div>
+    <div class="row"><div class="k">철촉</div><div class="v">전투용 화살촉</div></div>
+  </div>
+</section>
+
+<section id="works" class="reveal">
+  <div class="eyebrow">我 們 의 일</div>
+  <h2 class="small">편전 전통문화협회가 하고자 하는 여섯 가지</h2>
+  <p class="body">2017년 논문 「한·일 전통궁시 비교연구—편전과 구다야를 중심으로」는 편전의 전승이 끊어졌음을 이렇게 밝혔습니다.</p>
+  <blockquote class="quote">“편전을 쏘는 방법의 상세한 기록이 남아 있지 않고<br>전승 또한 끊어졌다”<span>— 2017년 논문 「한·일 전통궁시 비교연구—편전과 구다야를 중심으로」</span></blockquote>
+  <div class="works">
+    <div class="work"><div class="num">一</div><h3>사료 수집과 기록화</h3><p>편전에 관한 사료를 모으고, 흩어진 기록을 한자리에 정리하여 남깁니다.</p></div>
+    <div class="work"><div class="num">二</div><h3>쏘는 법의 고증과 연구</h3><p>남아 있는 기록과 유물을 바탕으로 편전을 쏘는 법을 고증하고 연구합니다.</p></div>
+    <div class="work"><div class="num">三</div><h3>전수와 교육</h3><p>체험과 강습을 열어, 편전을 쏘는 법을 다음 사람에게 전합니다.</p></div>
+    <div class="work"><div class="num">四</div><h3>제작 기술의 보존</h3><p>통아와 편전을 만드는 기술을 보존하고 이어 갑니다.</p></div>
+    <div class="work"><div class="num">五</div><h3>대회와 시연</h3><p>편전을 겨루는 대회와, 쏘는 모습을 보여 드리는 시연의 자리를 엽니다.</p></div>
+    <div class="work"><div class="num">六</div><h3>국내외 교류와 알림</h3><p>국내외의 관련 단체와 교류하며, 편전을 널리 알립니다.</p></div>
+  </div>
+</section>
+
+<section id="train" class="reveal">
+  <div class="eyebrow">修 練 · 入 會 案 內</div>
+  <h2 class="small">문은 열려 있습니다</h2>
+  <p class="body">협회는 지금 창립을 준비하고 있습니다. 아래 안내는 준비되는 대로 채워 공지합니다.</p>
+  <div class="rows">
+    <div class="row"><div class="k">대상</div><div class="v">누구나<small>편전에 뜻을 둔 분이라면 경력과 나이에 관계없이 문을 열어 둡니다.</small></div></div>
+    <div class="row"><div class="k">수련</div><div class="v">준비 중<small>확정되는 대로 공지합니다.</small></div></div>
+    <div class="row"><div class="k">입회 절차</div><div class="v">문의 → 체험 → 입회원서 → 회원</div></div>
+    <div class="row"><div class="k">회비</div><div class="v">추후 공지</div></div>
+    <div class="row"><div class="k">사무소</div><div class="v">서울특별시 동대문구<small>상세 주소는 개소와 함께 공지합니다.</small></div></div>
+    <div class="row"><div class="k">문의</div><div class="v">준비 중</div></div>
+  </div>
+</section>
+
+<div class="door reveal" id="door">
+  <div class="eyebrow">開 門</div>
+  <p class="brush">살 한 대는 바람 속으로 사라져도,<br>쏘는 법을 이어 가면 그 활은 다시 하늘을 납니다.</p>
+  <p class="sign">문을 열며, 편전을 이어 온 선대의 지혜에 감사와 경의를 표합니다.</p>
+  <p class="sign muted" style="margin-top:10px">편전 전통문화협회 창립 준비위원회 &nbsp;이&nbsp;훈</p>
+  <div class="seal-big2">片箭</div>
+</div>
+
+<footer>
+  <b>片箭 傳統文化協會</b><br>
+  서울특별시 동대문구 · 창립 준비 중<br>
+  © 2026 片箭 傳統文化協會
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{
+  nav.classList.toggle('solid',scrollY>innerHeight*0.75);
+},{passive:true});
+
+/* ---------- 좁은 화면 메뉴 ---------- */
+const menuBtn=document.getElementById('menuBtn');
+const menuPanel=document.getElementById('menuPanel');
+function setMenu(open){
+  menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  menuBtn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+  menuPanel.hidden=!open;
+}
+menuBtn.addEventListener('click',e=>{e.stopPropagation();setMenu(menuPanel.hidden)});
+menuPanel.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('click',e=>{
+  if(!menuPanel.hidden && !menuPanel.contains(e.target) && !menuBtn.contains(e.target))setMenu(false);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+</script>
+</body>
+</html>
