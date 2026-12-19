@@ -55,7 +55,7 @@ body::after{
 /* ---------- nav ---------- */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-  padding:14px 22px;transition:.4s;color:#e9e2d3;
+  padding:14px 22px;transition:.4s;color:#12100e;
 }
 nav.solid{background:var(--navbg);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Nanum Brush Script';font-size:26px;letter-spacing:2px}
@@ -83,12 +83,17 @@ nav ul li{white-space:nowrap}
 
 /* ---------- hero ---------- */
 .hero{
-  position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;
+  position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
   background:
-    radial-gradient(90% 60% at 50% 38%,rgba(200,168,107,.10) 0%,rgba(200,168,107,0) 62%),
-    radial-gradient(120% 90% at 50% 25%,#241f1b 0%,#0c0b0a 62%,#070706 100%);
-  color:#efe8d9;
+    radial-gradient(90% 60% at 50% 34%,rgba(200,168,107,.12) 0%,rgba(200,168,107,0) 62%),
+    #f7f2e7;
+  color:#12100e;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
 }
+.hero-photo{position:relative;flex:1;min-height:0;display:grid;place-items:center;z-index:1;padding:8px 10px 0}
+.hero-photo img{max-width:min(660px,100%);max-height:58svh;width:auto;height:auto;mix-blend-mode:multiply;
+  opacity:0;animation:photoIn 1.6s ease .5s forwards}
+@keyframes photoIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 /* 한지 섬유 질감 */
 .hero::before{
   content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
@@ -118,27 +123,24 @@ nav ul li{white-space:nowrap}
 }
 @keyframes inkFade{from{opacity:0;transform:translate(-50%,-48%) scale(.97)}to{opacity:.9;transform:translate(-50%,-48%) scale(1)}}
 
-.hero-inner{position:relative;z-index:3;text-align:center;padding:96px 20px 120px}
+.hero-inner{position:relative;z-index:3;text-align:center;padding:92px 20px 0}
 .hero h1{
-  font-family:'Nanum Brush Script','Nanum Pen','Hanna',serif;font-weight:400;font-size:clamp(78px,26vw,200px);line-height:1;
-  letter-spacing:.02em;margin:6px 0 2px;color:#f4eee2;white-space:nowrap;
+  font-family:'Nanum Brush Script','Nanum Pen','Hanna',serif;font-weight:400;font-size:clamp(62px,17vw,124px);line-height:1;
+  letter-spacing:.02em;margin:6px 0 2px;color:#12100e;white-space:nowrap;
   transform:rotate(-5deg) skewX(-5deg) scaleY(1.04);
   filter:url(#brushink) blur(.2px);
-  text-shadow:0 0 1px rgba(239,232,217,.85),0 0 26px rgba(239,232,217,.2),3px 4px 0 rgba(0,0,0,.45);
   opacity:0;animation:ink .4s ease 1.2s forwards, up 1.4s ease 1.2s forwards;
 }
 @keyframes ink{from{filter:blur(14px)}to{filter:blur(0)}}
-.hero .han{font-family:'Pretendard',sans-serif;font-weight:400;font-size:clamp(17px,4vw,21px);letter-spacing:.5em;color:#fff8e8;
-  text-shadow:0 2px 6px #060605,0 0 22px rgba(6,6,5,.95),0 0 48px rgba(6,6,5,.85);
+.hero .han{font-family:'Pretendard',sans-serif;font-weight:400;font-size:clamp(15px,3.6vw,18px);letter-spacing:.5em;color:#3b342b;
   opacity:0;animation:up 1.2s ease 1.9s forwards}
-.hero .lead{margin-top:26px;font-family:'Pretendard',sans-serif;font-weight:300;font-size:clamp(15px,3.6vw,18px);line-height:2.05;color:#e9e0cd;letter-spacing:.03em;
-  text-shadow:0 2px 6px #060605,0 0 24px rgba(6,6,5,.95);
+.hero .lead{margin-top:18px;font-family:'Pretendard',sans-serif;font-weight:300;font-size:clamp(14px,3.4vw,16.5px);line-height:2;color:#4a4237;letter-spacing:.02em;
   opacity:0;animation:up 1.2s ease 2.3s forwards}
-.hero .rule{width:1px;height:64px;margin:34px auto 0;background:linear-gradient(var(--seal-bg),transparent);opacity:0;animation:up 1s ease 2.7s forwards}
+.hero .rule{display:none}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 .side{position:absolute;right:26px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
-  font-family:'Hahmlet';font-size:12px;letter-spacing:.6em;color:#8e8574;z-index:3}
+  font-family:'Hahmlet';font-size:12px;letter-spacing:.6em;color:#9a9080;z-index:3}
 @media(max-width:700px){.side{display:none}}
 .seal-big{
   position:absolute;left:22px;bottom:34px;width:62px;height:62px;background:var(--seal-bg);color:#fff;z-index:5;
@@ -150,8 +152,8 @@ nav ul li{white-space:nowrap}
 .hero-foot{
   position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));z-index:4;
   text-align:center;padding:0 88px;
-  font-family:'Pretendard',sans-serif;font-size:10.5px;letter-spacing:.24em;color:#bab09a;line-height:1.9;
-  text-shadow:0 2px 6px #060605;opacity:0;animation:up 1s ease 3.2s forwards;
+  font-family:'Pretendard',sans-serif;font-size:10.5px;letter-spacing:.24em;color:#7b7160;line-height:1.9;
+  opacity:0;animation:up 1s ease 3.2s forwards;
 }
 @media(max-width:700px){.hero-foot{bottom:calc(22px + env(safe-area-inset-bottom));padding:0 72px;letter-spacing:.16em}}
 
@@ -242,13 +244,12 @@ footer b{color:#d3c8b1;font-weight:500;letter-spacing:.3em}
 </div>
 
 <header class="hero">
-  <div class="inkwash" aria-hidden="true"></div>
   <div class="hero-inner">
     <h1>片 箭</h1>
     <div class="han">애 기 살</div>
     <p class="lead">하늘을 나는 작은 살, 천 보를 가르던 우리의 활.<br>짧아서 더 빠르고, 가벼워서 더 멀리 — 사라져 가는 우리의 활쏘기를 다시 이어 봅니다.</p>
-    <div class="rule"></div>
   </div>
+  <div class="hero-photo"><img src="img/archer.jpg" alt="편전을 쏘는 궁수의 모습"></div>
   <div class="side">片箭은 짧은 살이요 筒兒는 그 살을 하늘로 보내는 길</div>
   <div class="seal-big">片箭</div>
   <div class="hero-foot">편전 전통문화협회 · 창립 준비 중</div>
