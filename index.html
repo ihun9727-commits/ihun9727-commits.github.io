@@ -406,6 +406,24 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
 
 <script>
 const nav=document.getElementById('nav');
+
+/* ---------- 법: 예도법 · 혈진법 · 보법 ---------- */
+(function(){
+  const btns=[...document.querySelectorAll('.beop .subbtn')];
+  const panels=[...document.querySelectorAll('.beop .subpanel')];
+  if(!btns.length)return;
+  function show(name){
+    btns.forEach(b=>{const on=b.dataset.sub===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    panels.forEach(p=>p.classList.toggle('on',p.id==='sub-'+name));
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
+  function fromHash(){
+    const h=(location.hash||'').slice(1);
+    if(['yedo','hyeoljin','bobeop'].includes(h))show(h);
+  }
+  addEventListener('hashchange',fromHash);fromHash();
+})();
+
 const io=new IntersectionObserver(es=>{
   es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
 },{threshold:.15});
