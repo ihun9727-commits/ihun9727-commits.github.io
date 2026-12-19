@@ -133,7 +133,9 @@ nav ul li{white-space:nowrap}
 @media(max-width:700px){.seal-big{left:14px;bottom:18px;width:50px;height:50px;font-size:15px}}
 
 /* 예도법 마음가짐 */
-.yedo .hexa{font-family:'Hahmlet';font-size:clamp(24px,6vw,36px);letter-spacing:.32em;color:var(--ink);text-align:center;margin-top:34px}
+.yedo .hexa{font-family:'Hahmlet';font-size:clamp(24px,6vw,36px);color:var(--ink);text-align:center;margin-top:34px;display:flex;justify-content:center;gap:clamp(10px,3.4vw,22px)}
+.yedo .hexa span{display:inline-block;text-align:center;line-height:1.1}
+.yedo .hexa em{display:block;font-style:normal;font-family:'Pretendard';font-weight:400;font-size:13px;letter-spacing:.05em;color:var(--muted);margin-top:8px}
 .yedo .verse{font-family:'Hahmlet';font-size:clamp(15px,3.6vw,17px);line-height:2.1;color:#2b2620;text-align:center;margin-top:24px}
 .yedo .season{margin-top:38px;font-family:'Pretendard';font-weight:300;font-size:clamp(14px,3.4vw,16px);line-height:2.15;color:#2b2620;text-align:center;letter-spacing:.01em}
 .yedo .season em{font-style:normal;font-weight:600}
@@ -303,7 +305,9 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
   <div class="eyebrow">禮 刀 法</div>
   <h2 class="small">예도법을 행하게 되면</h2>
   <p class="body muted">마음가짐</p>
-  <div class="hexa">乾 元 亨 利 貞</div>
+  <div class="hexa">
+    <span>乾<em>건</em></span><span>元<em>원</em></span><span>亨<em>형</em></span><span>利<em>이</em></span><span>貞<em>정</em></span>
+  </div>
   <p class="verse">건(乾)은 원(元)하고 형(亨)하고 이(利)하고 정(貞)하니라.<br>하늘과 우주의 四德(사덕)이 변화하는 원칙을 설명하고 있다.</p>
   <div class="season">
     봄에는 만물이 시작되듯 함을 시작하여,<br>
