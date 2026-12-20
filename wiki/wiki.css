@@ -142,3 +142,24 @@ sup.rf a{color:var(--seal);padding:0 1px}
 /* ---------- 바닥 ---------- */
 .wfoot{margin-top:56px;padding:22px 20px;border-top:1px solid var(--line);font-family:'Pretendard',sans-serif;font-size:11.5px;letter-spacing:.04em;color:var(--muted);text-align:center}
 .wfoot a{border-bottom:1px dotted var(--line)}
+
+/* ---------- 활쏘기 용어 사전: 그림 칸 ---------- */
+table.terms{table-layout:fixed}
+table.terms col.c-term{width:20%}
+table.terms col.c-im{width:100px}
+table.terms col.c-def{width:auto}
+table.terms th.im,table.terms td.im{text-align:center;vertical-align:top;padding:6px 5px}
+table.terms td.im .imlink{display:block}
+table.terms td.im img{width:100%;max-width:132px;height:auto;margin:0 auto;border-radius:0;background:var(--card);display:block}
+table.terms td.im a:hover img,table.terms td.im a:focus img{outline:2px solid var(--gold);outline-offset:1px}
+table.terms td.im .cap{display:block;margin-top:4px;font-family:'Pretendard',sans-serif;font-size:8.5px;line-height:1.35;color:var(--muted);word-break:break-word;text-align:center}
+table.terms td.im.empty::after{content:'—';color:var(--line);font-family:'Pretendard',sans-serif;font-size:13px}
+.docbody ul.imgsrc{margin:10px 0 0 20px;font-family:'Pretendard',sans-serif;font-size:12.5px;color:var(--muted);line-height:1.85}
+.docbody ul.imgsrc li{margin:3px 0}
+.docbody ul.imgsrc a{color:var(--muted);word-break:break-all;border-bottom:1px dotted var(--line)}
+@media (min-width:720px){
+  table.terms col.c-term{width:140px}
+  table.terms col.c-im{width:140px}
+  table.terms th.im,table.terms td.im{padding:8px}
+  table.terms td.im .cap{font-size:10px}
+}
