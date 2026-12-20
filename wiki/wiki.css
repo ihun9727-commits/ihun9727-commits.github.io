@@ -152,7 +152,7 @@ table.terms th.im,table.terms td.im{text-align:center;vertical-align:top;padding
 table.terms td.im .imlink{display:block}
 table.terms td.im img{width:100%;max-width:132px;height:auto;margin:0 auto;border-radius:0;background:var(--card);display:block}
 table.terms td.im a:hover img,table.terms td.im a:focus img{outline:2px solid var(--gold);outline-offset:1px}
-table.terms td.im .cap{display:block;margin-top:4px;font-family:'Pretendard',sans-serif;font-size:8.5px;line-height:1.35;color:var(--muted);word-break:break-word;text-align:center}
+table.terms td.im .cap{display:block;margin-top:4px;font-family:'Pretendard',sans-serif;font-size:8.5px;line-height:1.35;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;text-align:center}
 table.terms td.im.empty::after{content:'—';color:var(--line);font-family:'Pretendard',sans-serif;font-size:13px}
 .docbody ul.imgsrc{margin:10px 0 0 20px;font-family:'Pretendard',sans-serif;font-size:12.5px;color:var(--muted);line-height:1.85}
 .docbody ul.imgsrc li{margin:3px 0}
