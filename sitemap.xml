@@ -12,4 +12,17 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://ihun9727-commits.github.io/wiki/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url><loc>https://ihun9727-commits.github.io/wiki/hwalsogi.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ihun9727-commits.github.io/wiki/gukgung.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ihun9727-commits.github.io/wiki/sabeop.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ihun9727-commits.github.io/wiki/pyeonjeon.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ihun9727-commits.github.io/wiki/yanggung.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ihun9727-commits.github.io/wiki/world-bows.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ihun9727-commits.github.io/wiki/seoul-ranges.html</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
