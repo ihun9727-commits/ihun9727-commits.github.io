@@ -390,6 +390,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="bobeop">보법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="wise">위세</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="seonbeop">선법</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="danjeon">절도법</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -448,6 +449,14 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       <li><b>Ⓑ</b> 이제 천천히 아주 느리게 Ⓑ 자세가 완성될 때까지 '코'로만 호흡합니다.</li>
       <li><b>Ⓒ</b> 이제 Ⓑ 자세에서 입술을 열면서 '날숨'이 다할 때까지 천천히 내려서 Ⓒ 자세로 멈춥니다. 〈반복 3회〉</li>
     </ul>
+  </div>
+  <div class="subpanel danjeon" id="sub-danjeon">
+    <h3 class="small" style="margin-top:36px">단전 절도법</h3>
+    <p class="body muted">丹田絶刀法</p>
+    <p class="body">도가(道家)에서 말하는 上, 中, 下 단전 가운데 대극도에서는 하단전 만을 채택하고 있습니다.</p>
+    <p class="body">구체적으로 배꼽 아래 한치 다섯푼 되는 곳에 힘을 주고 刀를 사용해야 연습의 효과가 극대화 됩니다.</p>
+    <p class="body">기본 자세는 이미 '대극도 선법'을 통해 배웠습니다.</p>
+    <p class="body">Ⓐ-Ⓑ-Ⓒ 그림 순서를 빠르고 간결하게 연속하면 단전으로 힘이 어떻게 전달되는지 깨닫게 될겁니다.</p>
   </div>
 </section>
 
@@ -687,7 +696,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
