@@ -149,6 +149,9 @@ nav ul li{white-space:nowrap}
 .beop .cap{text-align:center;font-family:'Hahmlet';font-size:12px;letter-spacing:.4em;color:var(--muted);margin-bottom:8px}
 .beop .taiji{display:flex;justify-content:center;margin:44px 0 6px}
 .beop .taiji img{width:min(76vw,360px);height:auto;display:block}
+.beop .seonfig{position:relative;margin:34px 0 10px}
+.beop .seonfig img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.beop .seonfig .lbl{position:absolute;top:1.2%;transform:translateX(-50%);font-family:'Hahmlet';font-size:clamp(15px,3.8vw,21px);line-height:1;color:var(--seal);letter-spacing:0}
 
 #myeongching-sec .names{list-style:none;margin:30px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(15px,3.8vw,17px);color:var(--ink)}
 #myeongching-sec .names li{padding:11px 0;border-bottom:1px solid var(--line)}
@@ -386,6 +389,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="hyeoljin">혈진법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="bobeop">보법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="wise">위세</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="seonbeop">선법</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -427,6 +431,23 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <p class="body">위세는 위엄을 갖춘 자세로 맹렬한 기운을 뽐내야 하는데, 도상정(刀上正)이 이에 해당합니다.</p>
     <p class="body">이와 반대로 차분하고 정갈한 마무리는 도지정하(刀地正下)가 어울립니다.</p>
     <p class="body">이 외에도 상황에 따라서 다른 자세를 취할 수 있습니다.</p>
+  </div>
+  <div class="subpanel seonbeop" id="sub-seonbeop">
+    <h3 class="small" style="margin-top:36px">대극도 선법</h3>
+    <p class="body muted">大極刀 禪法</p>
+    <p class="body">호흡은 가부좌(跏趺坐)를 하고 호흡과 기를 순환시키는 수련이 일반적이지만, 본인은 刀를 사용해서 호흡을 정리하는 선법을 만들었습니다. 방법은 간결하고 쉽습니다.</p>
+    <figure class="seonfig">
+      <img src="seonbeop.jpg" alt="대극도 선법 세 자세 — Ⓐ 도중단, Ⓑ, Ⓒ">
+      <span class="lbl" style="left:20%">Ⓐ</span>
+      <span class="lbl" style="left:47%">Ⓑ</span>
+      <span class="lbl" style="left:76%">Ⓒ</span>
+    </figure>
+    <p class="body">방법 — 먼저 '기마자세'에서 '평발도' 하고 '도중단' 자세로 몸을 정지시킵니다.</p>
+    <ul class="steps">
+      <li><b>Ⓐ</b> '도중단' 자세에서 입술을 완전히 붙이고 혀를 입천장에 붙입니다.</li>
+      <li><b>Ⓑ</b> 이제 천천히 아주 느리게 Ⓑ 자세가 완성될 때까지 '코'로만 호흡합니다.</li>
+      <li><b>Ⓒ</b> 이제 Ⓑ 자세에서 입술을 열면서 '날숨'이 다할 때까지 천천히 내려서 Ⓒ 자세로 멈춥니다. 〈반복 3회〉</li>
+    </ul>
   </div>
 </section>
 
@@ -666,7 +687,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
