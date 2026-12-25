@@ -392,6 +392,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="seonbeop">선법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="danjeon">절도법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="eumpaseong">음파성</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="tagyeok">타격부위</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -474,6 +475,16 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <h3 class="small" style="margin-top:44px">짧은 기합 발성</h3>
     <p class="body">반대로 짧게 끊는 발성은 '이'처럼 내뱉는 호흡이 좋다.</p>
     <p class="body">이 업<br>합</p>
+  </div>
+  <div class="subpanel tagyeok" id="sub-tagyeok">
+    <h3 class="small" style="margin-top:36px">타류파 타격부위</h3>
+    <figure class="seonfig">
+      <img src="tagyeok-taryu.png" alt="타류파 타격부위 도해 — 우측머리, 좌측머리, 목(찌름), 우손목, 좌손목, 우측허리, 좌측허리">
+    </figure>
+    <h3 class="small" style="margin-top:44px">대극도 타격부위</h3>
+    <figure class="seonfig">
+      <img src="tagyeok-daeguk.png" alt="대극도 타격부위 도해 — 정두타, 우두타, 좌두타, 우면타, 좌면타, 우경참, 좌경참, 경자, 우견참, 좌견참, 우비참, 좌비참, 구미자, 우완타, 좌완타, 전완부, 우요참, 좌요참, 우대퇴참, 좌대퇴참, 우경참, 좌경참, 우족배자, 좌족배자">
+    </figure>
   </div>
 </section>
 
@@ -713,7 +724,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong','tagyeok'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
