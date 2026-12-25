@@ -391,6 +391,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="wise">위세</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="seonbeop">선법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="danjeon">절도법</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="eumpaseong">음파성</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -457,6 +458,17 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <p class="body">구체적으로 배꼽 아래 한치 다섯푼 되는 곳에 힘을 주고 刀를 사용해야 연습의 효과가 극대화 됩니다.</p>
     <p class="body">연습 — 자세는 이미 "대극도 선법"을 통해 배웠습니다.</p>
     <p class="body">Ⓐ-Ⓑ-Ⓒ 그림 순서를 빠르고 간결하게 연속하면 단전으로 힘이 어떻게 전달되는지 깨닫게 될겁니다.</p>
+  </div>
+  <div class="subpanel eumpaseong" id="sub-eumpaseong">
+    <h3 class="small" style="margin-top:36px">기합(氣合) 발성을 높이는 "음파성"</h3>
+    <p class="body muted">音破聲</p>
+    <p class="body">직역하면 "음의 한계를 깨뜨리는 소리"로 해석된다. 다시 말해서 자신이 가지고 있는 공기량 보다 훨씬 큰 소리를 내는 것.</p>
+    <ul class="steps">
+      <li>새는 음파성으로 소리를 낸다고 한다. 생각해보면 아주 작은 새들도 큰 소리를 낸다.</li>
+      <li>소리를 낼수록 단전이 발달한다는 놀라운 비밀을 알게 된 옛 선인들은 본격적으로 새의 호흡을 익히기 시작했다.</li>
+    </ul>
+    <p class="body">처음에는 앉아서 흉내만 내다가 그렇게 해선 도달할 수 없음을 깨닫고 새의 날개짓을 본떠서 팔을 좌우로 휘저으며 행공을 했다.</p>
+    <p class="body">선인들은 시행착오를 거쳐 새의 호흡을 모방했고 단전을 강화하는 방법을 알게 된다.</p>
   </div>
 </section>
 
@@ -696,7 +708,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
