@@ -398,6 +398,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="eumpaseong">음파성</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="tagyeok">타격부위</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="doyeongching">刀의 명칭</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="banghyang">刀의 방향 명칭</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -529,6 +530,21 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       <li><b style="min-width:7.2em">도화(刀花)</b>하몽(刃文) — 칼날을 따라 나타나는 열처리(담금질) 무늬</li>
     </ul>
     <p class="note"><b>도화(刀花) · 하몽(刃文)</b> — 담금질 전 칼날 쪽에는 내화 진흙(야키바쓰치)을 얇게, 칼등과 몸통에는 두껍게 발라 약 800℃로 달군 뒤 물에 급속 냉각하면, 빨리 식은 칼날은 단단한 마르텐사이트로, 천천히 식은 몸통은 질긴 펄라이트로 변한다. 이 두 조직의 경계에 생기는 하얀 물결·구름 모양의 무늬가 하몽이다. 단단하게 베면서도 쉽게 부러지지 않게 하는 열처리의 흔적이며, 갈아도 지워지지 않고 도공의 솜씨와 유파에 따라 직선형(直刃)·물결형(亂刃) 등 다양한 모양으로 나타난다.</p>
+  <div class="subpanel banghyang" id="sub-banghyang">
+    <h3 class="small" style="margin-top:36px">주의! 刀의 방향 명칭 두 가지</h3>
+    <h3 class="small" style="margin-top:36px">1. 물체 예도법 (刈稻法)</h3>
+    <p class="body">주로 볏짚을 묶은 짚단, 또는 대나무 등을 베기 할 때는 나의 '눈'을 기준으로 좌·우를 구분한다.</p>
+    <figure class="seonfig">
+      <img src="do-banghyang-1.png" alt="刀의 방향 명칭 도해 1 — 베는 방향을 나의 눈으로 볼 때 왼쪽 좌(左), 오른쪽 우(右). 검법(劍法)에서도 이와 같다.">
+    </figure>
+    <h3 class="small" style="margin-top:36px">2.</h3>
+    <p class="body">임진(入身) 및 격검(擊劍) 기술을 다룰 때는 상대방의 눈을 기준으로 좌우를 구분한다.</p>
+    <figure class="seonfig">
+      <img src="do-banghyang-2.png" alt="刀의 방향 명칭 도해 2 — 갑옷 입은 검객. 마주 보는 이의 눈으로는 왼쪽이 우(右), 오른쪽이 좌(左).">
+    </figure>
+    <h3 class="small" style="margin-top:36px">3.</h3>
+    <p class="body">방어 동작의 경우 나의 '눈'을 기준으로 구분한다.</p>
+  </div>
   </div>
 </section>
 
@@ -768,7 +784,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong','tagyeok','doyeongching'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong','tagyeok','doyeongching','banghyang'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
