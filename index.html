@@ -1696,6 +1696,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 (function(){
   var b=document.getElementById('refreshBtn');
   if(!b)return;
+  if(window.initialData!==undefined){b.style.display='none';return;}
   b.addEventListener('click',function(){
     location.replace(location.pathname+'?v='+Date.now()+location.hash);
   });
