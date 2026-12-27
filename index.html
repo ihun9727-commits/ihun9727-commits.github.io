@@ -336,6 +336,11 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
   60%{stroke-width:8}
   100%{stroke-width:5}
 }
+/* ---------- refresh ---------- */
+.refresh-btn{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border:1px solid rgba(242,236,224,.35);border-radius:999px;background:rgba(18,16,14,.82);color:#f2ece0;font-family:'Pretendard',sans-serif;font-size:13px;letter-spacing:.06em;box-shadow:0 6px 18px rgba(18,16,14,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.refresh-btn:active{transform:scale(.96)}
+.refresh-btn span{font-size:15px;line-height:1}
+@media print{.refresh-btn{display:none}}
 </style>
 </head>
 <body>
@@ -1684,6 +1689,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   applyInitial();
   renderList();
   fetchList(cat,1,false);
+})();
+</script>
+<button type="button" class="refresh-btn" id="refreshBtn" aria-label="새로 고침"><span aria-hidden="true">↻</span>새로 고침</button>
+<script>
+(function(){
+  var b=document.getElementById('refreshBtn');
+  if(!b)return;
+  b.addEventListener('click',function(){
+    location.replace(location.pathname+'?v='+Date.now()+location.hash);
+  });
 })();
 </script>
 </body>
