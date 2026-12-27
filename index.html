@@ -298,6 +298,44 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
 .b-textarea{min-height:180px;resize:vertical}
 #f-name,#f-pw,.b-delbox .b-input{font-family:'Pretendard'}
 .b-err{margin-top:12px;font-size:13.5px;color:var(--seal);line-height:1.7}
+/* ---------- 도초참 움직여 보기 ---------- */
+.chocham-box{margin:30px 0 4px;padding:22px 16px 18px;background:#f8f4e9;border:1px solid var(--line)}
+.chocham-box .cc-title{font-family:'Hahmlet',serif;font-size:17px;font-weight:600;letter-spacing:.16em;color:var(--seal);text-align:center;margin:0 0 2px}
+.chocham-box .cc-hint{font-family:'Pretendard',sans-serif;font-weight:300;font-size:12.5px;letter-spacing:.03em;color:var(--muted);text-align:center;margin:0 0 10px}
+.chocham-box #cc-stage{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+.chocham-box .cc-cap{font-family:'Hahmlet',serif;font-size:17px;line-height:1.5;text-align:center;color:var(--ink);margin:2px 0 12px;min-height:1.5em}
+.chocham-box .cc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:0 auto}
+.chocham-box .cc-cut{appearance:none;-webkit-appearance:none;font-family:'Hahmlet',serif;font-size:14.5px;line-height:1.3;letter-spacing:.02em;color:var(--ink);background:var(--paper);border:1px solid rgba(18,16,14,.22);border-radius:2px;min-height:48px;padding:6px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,color .2s,transform .1s}
+.chocham-box .cc-cut small{display:block;font-family:'Pretendard',sans-serif;font-size:11px;line-height:1.4;letter-spacing:.04em;opacity:.72}
+.chocham-box .cc-cut:active{transform:scale(.97);background:#e9e0cd}
+.chocham-box .cc-cut.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chocham-box .cc-cut.on small{opacity:.82}
+.chocham-box .cc-cut:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.chocham-box .cc-cut.wide{grid-column:1 / -1}
+@media(max-width:380px){
+  .chocham-box{padding:18px 10px 14px}
+  .chocham-box .cc-grid{gap:6px}
+  .chocham-box .cc-cut{font-size:13.5px}
+}
+.chocham-box .half{transition:transform .6s cubic-bezier(.3,.7,.35,1);transform-box:view-box}
+.chocham-box .half.flat{transition:transform .75s cubic-bezier(.4,.7,.35,1)}
+.chocham-box #cc-cutline{stroke:var(--ink);stroke-width:6;fill:none;stroke-linecap:round}
+.chocham-box #cc-head{fill:var(--ink);opacity:0;transition:opacity .12s}
+.chocham-box #cc-head.on{opacity:1}
+.chocham-box .cc-cros{stroke:var(--ink);fill:none;stroke-width:5;stroke-linecap:round}
+.chocham-box #cc-handG{will-change:transform}
+.chocham-box .cc-crosG{transform-box:view-box;animation:cc-pop .24s cubic-bezier(.2,.9,.3,1) both}
+.chocham-box .cc-crosG line{animation:cc-stabw .34s ease-out both}
+@keyframes cc-pop{
+  0%{transform:scale(.3);opacity:0}
+  55%{transform:scale(1.35);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes cc-stabw{
+  0%{stroke-width:14}
+  60%{stroke-width:8}
+  100%{stroke-width:5}
+}
 </style>
 </head>
 <body>
@@ -583,6 +621,45 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <figure class="seonfig">
       <img src="do-ildoyangdan.png" alt="일도양단(一刀兩斷) — 볏짚 단을 가운데로 세로로 내려 긋는 한 칼">
     </figure>
+    <div class="chocham-box" id="chocham-box">
+      <h4 class="cc-title">움직여 보기</h4>
+      <p class="cc-hint">아래 이름을 누르면 도초참이 움직입니다.</p>
+      <svg id="cc-stage" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 820" role="img" aria-label="볏짚 단을 베는 도초참 여덟 방향">
+        <defs>
+          <clipPath id="cc-clipA"><polygon id="cc-polyA" points="0,0 760,0 760,820 0,820"/></clipPath>
+          <clipPath id="cc-clipB"><polygon id="cc-polyB" points="0,0 760,0 760,820 0,820"/></clipPath>
+        </defs>
+        <!-- 받침대 -->
+        <g stroke="#282420" stroke-width="5" fill="none">
+          <line x1="362" y1="608" x2="362" y2="652"/>
+          <line x1="396" y1="608" x2="396" y2="652"/>
+        </g>
+        <line x1="246" y1="652" x2="510" y2="652" stroke="#000" stroke-width="8"/>
+        <!-- 볏짚 단 (두 쪽으로 잘려 움직일 수 있게 둘로 나눠 그림) -->
+        <g id="cc-halfA" class="half" clip-path="url(#cc-clipA)">
+          <image href="chocham-jjipdan.png" xlink:href="chocham-jjipdan.png" x="0" y="0" width="760" height="820"/>
+        </g>
+        <g id="cc-halfB" class="half" clip-path="url(#cc-clipB)">
+          <image href="chocham-jjipdan.png" xlink:href="chocham-jjipdan.png" x="0" y="0" width="760" height="820"/>
+        </g>
+        <g id="cc-marks"></g>
+        <g id="cc-handLayer"></g>
+        <line id="cc-cutline" x1="0" y1="0" x2="0" y2="0" style="display:none"/>
+        <polygon id="cc-head" points="0,0"/>
+      </svg>
+      <p class="cc-cap" id="cc-cap">&nbsp;</p>
+      <div class="cc-grid">
+        <button type="button" class="cc-cut" data-id="jh">좌하참<br><small>(左)</small></button>
+        <button type="button" class="cc-cut" data-id="uh">우하참<br><small>(右)</small></button>
+        <button type="button" class="cc-cut" data-id="js">좌상참</button>
+        <button type="button" class="cc-cut" data-id="us">우상참</button>
+        <button type="button" class="cc-cut" data-id="jp">좌평참</button>
+        <button type="button" class="cc-cut" data-id="up">우평참</button>
+        <button type="button" class="cc-cut" data-id="jz">좌수자</button>
+        <button type="button" class="cc-cut" data-id="uz">우수자</button>
+        <button type="button" class="cc-cut wide" data-id="il">일도양단(一刀兩斷)</button>
+      </div>
+    </div>
     <p class="note">※ 流(흘릴 유)는 흘려서 베는 동작</p>
   </div>
 </section>
@@ -847,6 +924,248 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
   獨立 劍道協會 · 서울특별시 동대문구<br>
   © 2026 大極刀. All rights reserved.
 </footer>
+
+<script>
+/* ---------- 도초참 움직여 보기 ---------- */
+(function(){
+  const box = document.getElementById('chocham-box');
+  if(!box) return;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const CUTS = {
+    jh: { name:'좌하참(左)', x1:640, y1:60, x2:120, y2:600 },
+    uh: { name:'우하참(右)', x1:120, y1:60, x2:640, y2:600 },
+    js: { name:'좌상참', x1:640, y1:600, x2:120, y2:60, flip:true },
+    us: { name:'우상참', x1:120, y1:600, x2:640, y2:60, flip:true },
+    jp: { name:'좌평참', x1:690, y1:330, x2:70, y2:330, flat:true },
+    up: { name:'우평참', x1:70, y1:330, x2:690, y2:330, flat:true },
+    il: { name:'일도양단(一刀兩斷)', x1:380, y1:10, x2:380, y2:606, vert:true },
+    jz: { name:'좌수자', cross:true, cx:352, cy:330, r:34, dotted:false },
+    uz: { name:'우수자', cross:true, cx:408, cy:330, r:34, dotted:true }
+  };
+
+  const halfA = document.getElementById('cc-halfA');
+  const halfB = document.getElementById('cc-halfB');
+  const polyA = document.getElementById('cc-polyA');
+  const polyB = document.getElementById('cc-polyB');
+  const cutline = document.getElementById('cc-cutline');
+  const head = document.getElementById('cc-head');
+  const marks = document.getElementById('cc-marks');
+  const handLayer = document.getElementById('cc-handLayer');
+  const cap = document.getElementById('cc-cap');
+  const buttons = Array.from(box.querySelectorAll('button.cc-cut'));
+  const STAGE = [[0,0],[760,0],[760,820],[0,820]];
+
+  function clipHalf(pts, a, b, keep) {
+    // line a->b, keep side: sign>0 (keep=1) or sign<0 (keep=-1)
+    const out = [];
+    const side = p => ((p[0]-a.x1)*(a.y2-a.y1) - (p[1]-a.y1)*(a.x2-a.x1)) * keep;
+    for (let i=0;i<pts.length;i++) {
+      const p = pts[i], q = pts[(i+1)%pts.length];
+      const sp = side(p), sq = side(q);
+      if (sp >= 0) out.push(p);
+      if ((sp > 0 && sq < 0) || (sp < 0 && sq > 0)) {
+        const t = sp/(sp-sq);
+        out.push([p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t]);
+      }
+    }
+    return out;
+  }
+
+  let busy = false;
+
+  function clearAll() {
+    halfA.style.transform = '';
+    halfB.style.transform = '';
+    halfA.classList.remove('flat');
+    halfB.classList.remove('flat');
+    cutline.style.display = 'none';
+    head.classList.remove('on');
+    marks.innerHTML = '';
+    handLayer.innerHTML = '';
+    polyA.setAttribute('points', '0,0 760,0 760,820 0,820');
+    polyB.setAttribute('points', '0,0 760,0 760,820 0,820');
+  }
+
+  function drawArrow(c) {
+    const dx = c.x2-c.x1, dy = c.y2-c.y1;
+    const len = Math.hypot(dx,dy);
+    cutline.setAttribute('x1', c.x1); cutline.setAttribute('y1', c.y1);
+    cutline.setAttribute('x2', c.x2); cutline.setAttribute('y2', c.y2);
+    cutline.style.display = '';
+    cutline.style.transition = 'none';
+    cutline.style.strokeDasharray = len;
+    cutline.style.strokeDashoffset = len;
+    // arrow head
+    const ux = dx/len, uy = dy/len;
+    const H = 34, Wd = 17;
+    const bx = c.x2 - ux*H, by = c.y2 - uy*H;
+    const px = -uy, py = ux;
+    head.setAttribute('points',
+      `${c.x2},${c.y2} ${bx+px*Wd},${by+py*Wd} ${bx-px*Wd},${by-py*Wd}`);
+    head.classList.remove('on');
+
+    requestAnimationFrame(()=>{
+      cutline.style.transition = 'stroke-dashoffset .5s ease-out';
+      cutline.style.strokeDashoffset = 0;
+    });
+    setTimeout(()=> head.classList.add('on'), 430);
+  }
+
+  function centroid(poly) {
+    let x=0, y=0;
+    poly.forEach(p=>{x+=p[0]; y+=p[1];});
+    return [x/poly.length, y/poly.length];
+  }
+
+  function sideOf(c, p, keep) {
+    return ((p[0]-c.x1)*(c.y2-c.y1) - (p[1]-c.y1)*(c.x2-c.x1)) * keep;
+  }
+
+  function split(c) {
+    const A = clipHalf(STAGE, c, 0, 1);
+    const B = clipHalf(STAGE, c, 0, -1);
+    polyA.setAttribute('points', A.map(p=>p.join(',')).join(' '));
+    polyB.setAttribute('points', B.map(p=>p.join(',')).join(' '));
+
+    // 위쪽 동강: 무게중심을 축으로 삼아 옆으로 살짝 쓰러지게 한다
+    const topIsA = sideOf(c, [380, 100], 1) > 0;
+    const topPoly = topIsA ? A : B;
+    const topG = topIsA ? halfA : halfB;
+    const botG = topIsA ? halfB : halfA;
+    const [ox, oy] = centroid(topPoly);
+
+    // 위쪽 동강은 늘 아래 동강 뒤로: 좌우 어느 쪽이 넘어가든 겹침이 같게 보이도록
+    if (topG.nextElementSibling !== botG) {
+      topG.parentNode.insertBefore(topG, botG);
+    }
+
+    if (c.vert) {
+      // 일도양단: 두 동강이 좌우로 쫙 벌어진다
+      const [ax, ay] = centroid(A), [bx, by] = centroid(B);
+      const leftG = ax < bx ? halfA : halfB;
+      const rightG = ax < bx ? halfB : halfA;
+      const [lx, ly] = ax < bx ? [ax, ay] : [bx, by];
+      const [rx, ry] = ax < bx ? [bx, by] : [ax, ay];
+      leftG.classList.add('flat');
+      rightG.classList.add('flat');
+      leftG.style.transformOrigin = `${lx}px ${ly}px`;
+      leftG.style.transform = 'translate(-108px, 8px) rotate(-8deg)';
+      rightG.style.transformOrigin = `${rx}px ${ry}px`;
+      rightG.style.transform = 'translate(108px, 8px) rotate(8deg)';
+      return;
+    }
+
+    const dx = c.x2-c.x1;
+    const dir = (dx === 0 ? 1 : Math.sign(dx)) * (c.flip ? -1 : 1);
+    const ang = dir * (c.flat ? 42 : 16);   // 도(度)만큼 옆으로 기울어짐
+    const tx = dir * (c.flat ? 60 : 26);
+    const ty = c.flat ? 22 : 14;
+
+    topG.classList.toggle('flat', !!c.flat);
+    topG.style.transformOrigin = `${ox}px ${oy}px`;
+    topG.style.transform = `translate(${tx}px, ${ty}px) rotate(${ang}deg)`;
+    botG.style.transformOrigin = `${ox}px ${oy}px`;
+    botG.style.transform = `translate(${-dir*(c.flat?6:4)}px, 1px) rotate(${-dir*(c.flat?3:2)}deg)`;
+  }
+
+  function drawCross(c) {
+    // 수자(刺): 십자는 손이 쑥어드는 점. 좌수는 왼쪽에서, 우수는 오른쪽에서 들어온다
+    const g = document.createElementNS(SVGNS,'g');
+    g.setAttribute('class','cc-crosG');
+    g.style.transformOrigin = `${c.cx}px ${c.cy}px`;
+    g.style.setProperty('--sx', (c.dotted ? 1 : -1) * 70 + 'px');
+    const mk = (x1,y1,x2,y2) => {
+      const l = document.createElementNS(SVGNS,'line');
+      l.setAttribute('x1',x1); l.setAttribute('y1',y1);
+      l.setAttribute('x2',x2); l.setAttribute('y2',y2);
+      l.setAttribute('class','cc-cros');
+      if (c.dotted) l.setAttribute('stroke-dasharray','7 8');
+      g.appendChild(l); return l;
+    };
+    const hl = mk(c.cx-c.r, c.cy, c.cx+c.r, c.cy);
+    const vl = mk(c.cx, c.cy-c.r, c.cx, c.cy+c.r);
+    marks.appendChild(g);
+    const len = 2*c.r;
+    if (c.dotted) {
+      [hl, vl].forEach(l => {
+        l.style.strokeDashoffset = 34;
+        requestAnimationFrame(()=>{
+          l.style.transition = 'stroke-dashoffset .2s ease-out';
+          l.style.strokeDashoffset = 0;
+        });
+      });
+    } else {
+      [hl, vl].forEach(l => {
+        l.style.strokeDasharray = len;
+        l.style.strokeDashoffset = len;
+        requestAnimationFrame(()=>{
+          l.style.transition = 'stroke-dashoffset .13s cubic-bezier(.2,.9,.3,1)';
+          l.style.strokeDashoffset = 0;
+        });
+      });
+    }
+  }
+
+  function drawHand(c) {
+    // 수자(刺): 정면에서 주먹 쥔 손이 쑥 들어와 찌르는 그림 (hand-fist.png, 664x849)
+    const g = document.createElementNS(SVGNS,'g');
+    g.setAttribute('id','cc-handG');
+    const s = 0.62;
+    const ax = 326, ay = 8;               // 손가락 마디가 닿는 지점
+    const flip = c.dotted ? -1 : 1;        // 우수자는 오른손이라 좌우를 뒤집는다
+    const inner = document.createElementNS(SVGNS,'g');
+    inner.setAttribute('transform', `translate(${c.cx - flip*ax*s}, ${c.cy - ay*s}) scale(${flip*s}, ${s})`);
+    const img = document.createElementNS(SVGNS,'image');
+    img.setAttribute('href', 'hand-fist.png');
+    img.setAttribute('xlink:href', 'hand-fist.png');
+    img.setAttribute('x', 0); img.setAttribute('y', 0);
+    img.setAttribute('width', 664); img.setAttribute('height', 849);
+    inner.appendChild(img);
+    g.appendChild(inner);
+    handLayer.appendChild(g);
+    g.style.transformBox = 'view-box';
+    g.style.transformOrigin = `${c.cx}px ${c.cy}px`;
+    g.style.opacity = 0;
+    g.style.transform = 'scale(2.6)';
+    requestAnimationFrame(()=>{
+      g.style.transition = 'transform .26s cubic-bezier(.2,1.25,.35,1), opacity .06s linear';
+      g.style.transform = 'scale(.92)';
+      g.style.opacity = 1;
+    });
+    setTimeout(()=>{
+      g.style.transition = 'transform .12s ease-out';
+      g.style.transform = 'scale(1)';
+    }, 260);
+    setTimeout(()=>{
+      g.style.transition = 'opacity .3s ease-out';
+      g.style.opacity = 0;
+    }, 760);
+  }
+
+  function run(id) {
+    if (busy) return;
+    const c = CUTS[id];
+    if (!c) return;
+    buttons.forEach(b=>b.classList.toggle('on', b.dataset.id===id));
+    cap.textContent = c.name;
+    clearAll();
+    busy = true;
+    if (c.cross) {
+      drawHand(c);
+      setTimeout(()=> drawCross(c), 230);
+      setTimeout(()=> busy = false, 1100);
+      return;
+    }
+    drawArrow(c);
+    setTimeout(()=> split(c), 470);
+    setTimeout(()=> busy = false, 950);
+  }
+
+  buttons.forEach(b=>{
+    b.addEventListener('click', ()=> run(b.dataset.id));
+  });
+})();
+</script>
 
 <script>
 const nav=document.getElementById('nav');
