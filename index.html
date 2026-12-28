@@ -155,7 +155,7 @@ nav ul li{white-space:nowrap}
 .beop .seonfig img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
 .beop .seonfig .lbl{position:absolute;top:1.2%;transform:translateX(-50%);font-family:'Hahmlet';font-size:clamp(15px,3.8vw,21px);line-height:1;color:var(--seal);letter-spacing:0}
 .beop .seonvid{margin:22px auto 6px;max-width:420px}
-.beop .seonvid video{width:100%;height:auto;display:block;border-radius:4px;background:#000}
+.beop .seonvid video,.beop .seonvid img{width:100%;height:auto;display:block;border-radius:4px;background:#000}
 .beop .gloss{list-style:none;margin:22px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(14px,3.6vw,16px);color:var(--ink)}
 .beop .gloss li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
 .beop .gloss b{flex:0 0 auto;min-width:2.6em;font-weight:400;font-size:1.05em;letter-spacing:.06em}
@@ -530,7 +530,8 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     </ul>
     <h3 class="small" style="margin-top:44px">선법 영상</h3>
     <div class="seonvid">
-      <video src="seonbeop.mp4" poster="seonbeop-poster.jpg" controls playsinline muted loop preload="metadata" aria-label="대극도 선법 — 도중단에서 호흡을 정리하고 기합으로 세 번 내리치는 영상"></video>
+      <video id="seonvid-video" src="seonbeop.mp4" poster="seonbeop-poster.jpg" controls playsinline muted loop preload="metadata" aria-label="대극도 선법 — 도중단에서 호흡을 정리하고 기합으로 세 번 내리치는 영상"></video>
+      <img id="seonvid-anim" src="seonbeop.webp" alt="대극도 선법 — 도중단에서 호흡을 정리하고 기합으로 세 번 내리치는 모습" hidden>
     </div>
     <p class="note">도중단에서 호흡을 정리한 뒤, 기합으로 세 번 내리칩니다.</p>
   </div>
@@ -1707,6 +1708,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   b.addEventListener('click',function(){
     location.replace(location.pathname+'?v='+Date.now()+location.hash);
   });
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('seonvid-video'), im=document.getElementById('seonvid-anim');
+  if(!v||!im) return;
+  function fb(){ if(im.hidden){ im.hidden=false; v.style.display='none'; } }
+  v.addEventListener('error', fb);
+  v.querySelectorAll('source').forEach(function(s){ s.addEventListener('error', fb); });
+  setTimeout(function(){ if(v.networkState===3 || v.error) fb(); }, 1500);
 })();
 </script>
 </body>
