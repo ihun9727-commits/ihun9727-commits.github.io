@@ -167,6 +167,17 @@ nav ul li{white-space:nowrap}
 .beop .kwansu{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px;font-family:'Pretendard';font-weight:300;font-size:clamp(14px,3.5vw,16px);color:#2b2620}
 .beop .kwansu li{padding:8px 0;border-bottom:1px solid var(--line)}
 
+/* 수련 (궤도 연습 · 도초참) */
+.suryeon .note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-family:'Pretendard';font-weight:300;font-size:clamp(13px,3.3vw,15px);line-height:1.95;color:var(--muted)}
+.suryeon .seonfig{position:relative;margin:34px 0 10px}
+.suryeon .seonfig img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.suryeon .kwedovid{margin:26px auto 6px;max-width:340px}
+.suryeon .kwedovid img{width:100%;height:auto;display:block}
+.suryeon .kwedocap{text-align:center;font-family:'Pretendard';font-weight:300;font-size:12.5px;letter-spacing:.02em;color:var(--muted);margin-top:4px}
+.suryeon .kwansu{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px;font-family:'Pretendard';font-weight:300;font-size:clamp(14px,3.5vw,16px);color:#2b2620}
+.suryeon .kwansu li{padding:8px 0;border-bottom:1px solid var(--line)}
+.suryeon .chocham-box{margin-top:34px}
+
 #myeongching-sec .names{list-style:none;margin:30px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(15px,3.8vw,17px);color:var(--ink)}
 #myeongching-sec .names li{padding:11px 0;border-bottom:1px solid var(--line)}
 #myeongching-sec .names b{font-weight:400;color:var(--muted);font-size:.62em;vertical-align:.18em;margin-right:9px}
@@ -447,17 +458,87 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
   </div>
 </section>
 
-<section id="train" class="reveal">
-  <div class="eyebrow">修 練 案 內</div>
-  <h2 class="small">문은 열려 있습니다</h2>
-  <div class="rows">
-    <div class="row"><div class="k">수련</div><div class="v">정기 수련 — 매주 화·목 저녁<small>세부 시간과 장소는 준비 중입니다. 확정되는 대로 공지합니다.</small></div></div>
-    <div class="row"><div class="k">대상</div><div class="v">검도에 뜻을 둔 누구에게나<small>경력과 나이에 관계없이, 류파의 울타리는 담이 아니라 다리입니다.</small></div></div>
-    <div class="row"><div class="k">지도자 과정</div><div class="v">수련과 별도로 지도자 양성 과정을 운영합니다.</div></div>
-    <div class="row"><div class="k">심사</div><div class="v">승단·심사 기준을 마련하여 공지할 예정입니다.</div></div>
-    <div class="row"><div class="k">회비</div><div class="v">월 회비 — 추후 공지<small>협회의 모든 수입과 재산은 오직 검도를 가르치고 배우는 일에 쓰입니다.</small></div></div>
-    <div class="row"><div class="k">사무소</div><div class="v">서울특별시 동대문구<small>상세 주소는 개소와 함께 공지합니다.</small></div></div>
+<section id="train" class="reveal suryeon">
+  <div class="eyebrow">修 練</div>
+  <h2 class="small">수련</h2>
+
+  <div class="kwedo" id="kwedo">
+    <h3 class="small" style="margin-top:36px">(양수) 刀의 궤도(軌道) 연습</h3>
+    <p class="body">스타트에서 출발하여 원 궤도 위 ①~⑥ 순번을 차례로 따라 그립니다. 선이 닿는 자리마다 번호가 나타납니다.</p>
+    <div class="kwedovid">
+      <img src="kwedo-yeonseup.webp" alt="(양수) 刀의 궤도(軌道) 연습 — 스타트에서 ①~⑥ 순번을 따라 궤도 위로 선을 이어 그리는 모습" loading="lazy">
+    </div>
+    <p class="kwedocap">스타트에서 ①~⑥으로 이어지는 궤도</p>
+
+    <h3 class="small" style="margin-top:44px">« 제자리 연습 »</h3>
+    <p class="body">⇒ 정보 (停步)</p>
+    <p class="body">소마세 자세로 반복한다.</p>
+
+    <h3 class="small" style="margin-top:44px">« 전 · 후진 이동 연습 »</h3>
+    <p class="body">전진 ① 우 → ② 좌 → ③ 우 → ④ 좌 → ⑤ 우 → ⑥ 좌로</p>
+    <p class="body">반대 방향. 음각 회전 — 우두방.</p>
+
+    <h3 class="small" style="margin-top:44px">&lt;도환수(刀換手)&gt; 방법</h3>
+    <ul class="kwansu">
+      <li>① 우수</li><li>⟨1⟩ 좌수</li>
+      <li>② 좌수</li><li>⟨2⟩ 우수</li>
+      <li>③ 〃</li><li>⟨3⟩ 〃</li>
+      <li>④ 우수</li><li>⟨4⟩ 좌수</li>
+      <li>⑤ 우수</li><li>⟨5⟩ 좌수</li>
+      <li>⑥ 우수</li><li>⟨6⟩ 좌수</li>
+    </ul>
   </div>
+
+    <h3 class="small" style="margin-top:56px">도초참(稻草斬) 명칭과 의미</h3>
+    <p class="body">稻草演斬, 心刀合一, 修身養性之功夫也</p>
+    <p class="body muted">도초연참, 심도합일, 수신양성지공야</p>
+    <p class="body">- 볏짚 단을 베기를 통해 마음과 刀가 하나가 되고, 이는 몸과 마음을 닦는 공부가 된다.</p>
+    <figure class="seonfig">
+      <img src="do-chocham.png" alt="도초참 여덟 방향 — 볏짚 단을 기준으로 좌하참(左), 우하참(右), 좌상참, 우상참, 좌평참, 우평참, 그리고 좌수자(선 십자), 우수자(점 십자)">
+    </figure>
+    <figure class="seonfig">
+      <img src="do-ildoyangdan.png" alt="일도양단(一刀兩斷) — 볏짚 단을 가운데로 세로로 내려 긋는 한 칼">
+    </figure>
+    <div class="chocham-box" id="chocham-box">
+      <h4 class="cc-title">움직여 보기</h4>
+      <p class="cc-hint">아래 이름을 누르면 도초참이 움직입니다.</p>
+      <svg id="cc-stage" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 820" role="img" aria-label="볏짚 단을 베는 도초참 여덟 방향">
+        <defs>
+          <clipPath id="cc-clipA"><polygon id="cc-polyA" points="0,0 760,0 760,820 0,820"/></clipPath>
+          <clipPath id="cc-clipB"><polygon id="cc-polyB" points="0,0 760,0 760,820 0,820"/></clipPath>
+        </defs>
+        <!-- 받침대 -->
+        <g stroke="#282420" stroke-width="5" fill="none">
+          <line x1="362" y1="608" x2="362" y2="652"/>
+          <line x1="396" y1="608" x2="396" y2="652"/>
+        </g>
+        <line x1="246" y1="652" x2="510" y2="652" stroke="#000" stroke-width="8"/>
+        <!-- 볏짚 단 (두 쪽으로 잘려 움직일 수 있게 둘로 나눠 그림) -->
+        <g id="cc-halfA" class="half" clip-path="url(#cc-clipA)">
+          <image href="chocham-jjipdan.png" xlink:href="chocham-jjipdan.png" x="0" y="0" width="760" height="820"/>
+        </g>
+        <g id="cc-halfB" class="half" clip-path="url(#cc-clipB)">
+          <image href="chocham-jjipdan.png" xlink:href="chocham-jjipdan.png" x="0" y="0" width="760" height="820"/>
+        </g>
+        <g id="cc-marks"></g>
+        <g id="cc-handLayer"></g>
+        <line id="cc-cutline" x1="0" y1="0" x2="0" y2="0" style="display:none"/>
+        <polygon id="cc-head" points="0,0"/>
+      </svg>
+      <p class="cc-cap" id="cc-cap">&nbsp;</p>
+      <div class="cc-grid">
+        <button type="button" class="cc-cut" data-id="jh">좌하참<br><small>(左)</small></button>
+        <button type="button" class="cc-cut" data-id="uh">우하참<br><small>(右)</small></button>
+        <button type="button" class="cc-cut" data-id="js">좌상참</button>
+        <button type="button" class="cc-cut" data-id="us">우상참</button>
+        <button type="button" class="cc-cut" data-id="jp">좌평참</button>
+        <button type="button" class="cc-cut" data-id="up">우평참</button>
+        <button type="button" class="cc-cut" data-id="jz">좌수자</button>
+        <button type="button" class="cc-cut" data-id="uz">우수자</button>
+        <button type="button" class="cc-cut wide" data-id="il">일도양단(一刀兩斷)</button>
+      </div>
+    </div>
+    <p class="note">※ 流(흘릴 유)는 흘려서 베는 동작</p>
 </section>
 
 <span id="beop" class="anchor" aria-hidden="true"></span>
@@ -476,7 +557,6 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="tagyeok">타격부위</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="doyeongching">刀의 명칭</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="banghyang">刀의 방향 명칭</button>
-    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="kwedo">궤도 연습</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -631,84 +711,8 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <h3 class="small" style="margin-top:36px">3.</h3>
     <p class="body">방어 동작의 경우 나의 '눈'을 기준으로 구분한다.</p>
 
-    <h3 class="small" style="margin-top:56px">도초참(稻草斬) 명칭과 의미</h3>
-    <p class="body">稻草演斬, 心刀合一, 修身養性之功夫也</p>
-    <p class="body muted">도초연참, 심도합일, 수신양성지공야</p>
-    <p class="body">- 볏짚 단을 베기를 통해 마음과 刀가 하나가 되고, 이는 몸과 마음을 닦는 공부가 된다.</p>
-    <figure class="seonfig">
-      <img src="do-chocham.png" alt="도초참 여덟 방향 — 볏짚 단을 기준으로 좌하참(左), 우하참(右), 좌상참, 우상참, 좌평참, 우평참, 그리고 좌수자(선 십자), 우수자(점 십자)">
-    </figure>
-    <figure class="seonfig">
-      <img src="do-ildoyangdan.png" alt="일도양단(一刀兩斷) — 볏짚 단을 가운데로 세로로 내려 긋는 한 칼">
-    </figure>
-    <div class="chocham-box" id="chocham-box">
-      <h4 class="cc-title">움직여 보기</h4>
-      <p class="cc-hint">아래 이름을 누르면 도초참이 움직입니다.</p>
-      <svg id="cc-stage" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 820" role="img" aria-label="볏짚 단을 베는 도초참 여덟 방향">
-        <defs>
-          <clipPath id="cc-clipA"><polygon id="cc-polyA" points="0,0 760,0 760,820 0,820"/></clipPath>
-          <clipPath id="cc-clipB"><polygon id="cc-polyB" points="0,0 760,0 760,820 0,820"/></clipPath>
-        </defs>
-        <!-- 받침대 -->
-        <g stroke="#282420" stroke-width="5" fill="none">
-          <line x1="362" y1="608" x2="362" y2="652"/>
-          <line x1="396" y1="608" x2="396" y2="652"/>
-        </g>
-        <line x1="246" y1="652" x2="510" y2="652" stroke="#000" stroke-width="8"/>
-        <!-- 볏짚 단 (두 쪽으로 잘려 움직일 수 있게 둘로 나눠 그림) -->
-        <g id="cc-halfA" class="half" clip-path="url(#cc-clipA)">
-          <image href="chocham-jjipdan.png" xlink:href="chocham-jjipdan.png" x="0" y="0" width="760" height="820"/>
-        </g>
-        <g id="cc-halfB" class="half" clip-path="url(#cc-clipB)">
-          <image href="chocham-jjipdan.png" xlink:href="chocham-jjipdan.png" x="0" y="0" width="760" height="820"/>
-        </g>
-        <g id="cc-marks"></g>
-        <g id="cc-handLayer"></g>
-        <line id="cc-cutline" x1="0" y1="0" x2="0" y2="0" style="display:none"/>
-        <polygon id="cc-head" points="0,0"/>
-      </svg>
-      <p class="cc-cap" id="cc-cap">&nbsp;</p>
-      <div class="cc-grid">
-        <button type="button" class="cc-cut" data-id="jh">좌하참<br><small>(左)</small></button>
-        <button type="button" class="cc-cut" data-id="uh">우하참<br><small>(右)</small></button>
-        <button type="button" class="cc-cut" data-id="js">좌상참</button>
-        <button type="button" class="cc-cut" data-id="us">우상참</button>
-        <button type="button" class="cc-cut" data-id="jp">좌평참</button>
-        <button type="button" class="cc-cut" data-id="up">우평참</button>
-        <button type="button" class="cc-cut" data-id="jz">좌수자</button>
-        <button type="button" class="cc-cut" data-id="uz">우수자</button>
-        <button type="button" class="cc-cut wide" data-id="il">일도양단(一刀兩斷)</button>
-      </div>
-    </div>
-    <p class="note">※ 流(흘릴 유)는 흘려서 베는 동작</p>
   </div>
 
-  <div class="subpanel kwedo" id="sub-kwedo">
-    <h3 class="small" style="margin-top:36px">(양수) 刀의 궤도(軌道) 연습</h3>
-    <p class="body">스타트에서 출발하여 원 궤도 위 ①~⑥ 순번을 차례로 따라 그립니다. 선이 닿는 자리마다 번호가 나타납니다.</p>
-    <div class="kwedovid">
-      <img src="kwedo-yeonseup.webp" alt="(양수) 刀의 궤도(軌道) 연습 — 스타트에서 ①~⑥ 순번을 따라 궤도 위로 선을 이어 그리는 모습" loading="lazy">
-    </div>
-    <p class="kwedocap">스타트에서 ①~⑥으로 이어지는 궤도</p>
-
-    <h3 class="small" style="margin-top:44px">« 제자리 연습 »</h3>
-    <p class="body">⇒ 정보 (停步)</p>
-    <p class="body">소마세 자세로 반복한다.</p>
-
-    <h3 class="small" style="margin-top:44px">« 전 · 후진 이동 연습 »</h3>
-    <p class="body">전진 ① 우 → ② 좌 → ③ 우 → ④ 좌 → ⑤ 우 → ⑥ 좌로</p>
-    <p class="body">반대 방향. 음각 회전 — 우두방.</p>
-
-    <h3 class="small" style="margin-top:44px">&lt;도환수(刀換手)&gt; 방법</h3>
-    <ul class="kwansu">
-      <li>① 우수</li><li>⟨1⟩ 좌수</li>
-      <li>② 좌수</li><li>⟨2⟩ 우수</li>
-      <li>③ 〃</li><li>⟨3⟩ 〃</li>
-      <li>④ 우수</li><li>⟨4⟩ 좌수</li>
-      <li>⑤ 우수</li><li>⟨5⟩ 좌수</li>
-      <li>⑥ 우수</li><li>⟨6⟩ 좌수</li>
-    </ul>
-  </div>
 </section>
 
 <span id="choshik" class="anchor" aria-hidden="true"></span>
@@ -886,7 +890,12 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <div class="row"><div class="k">체험 수련</div><div class="v">한두 번 정기 수련에 함께 나와 보십니다.<small>몸과 마음이 이 류파의 수련과 맞는지 먼저 겪어 보시는 자리입니다. 검과 복장은 빌려 드립니다.</small></div></div>
     <div class="row"><div class="k">입회 서류</div><div class="v">입회원서에 성명·연락처·검도 경력을 적으십니다.</div></div>
     <div class="row"><div class="k">회원이 되면</div><div class="v">정기 수련과 강습회에 참여하시고, 심사와 승단의 기회를 가지십니다.</div></div>
-    <div class="row"><div class="k">회비·문의</div><div class="v">입회비와 월 회비는 개소와 함께 공지합니다.<small>문의는 게시판의 공지 글에 답글로 남겨 주시거나, 수련 시간에 사무소로 오셔서 물으셔도 좋습니다.</small></div></div>
+    <div class="row"><div class="k">정기 수련</div><div class="v">매주 화·목 저녁<small>세부 시간과 장소는 준비 중입니다. 확정되는 대로 공지합니다.</small></div></div>
+    <div class="row"><div class="k">대상</div><div class="v">검도에 뜻을 둔 누구에게나<small>경력과 나이에 관계없이, 류파의 울타리는 담이 아니라 다리입니다.</small></div></div>
+    <div class="row"><div class="k">지도자 과정</div><div class="v">수련과 별도로 지도자 양성 과정을 운영합니다.</div></div>
+    <div class="row"><div class="k">심사</div><div class="v">승단·심사 기준을 마련하여 공지할 예정입니다.</div></div>
+    <div class="row"><div class="k">회비·문의</div><div class="v">입회비와 월 회비는 개소와 함께 공지합니다.<small>협회의 모든 수입과 재산은 오직 검도를 가르치고 배우는 일에 쓰입니다. 문의는 게시판의 공지 글에 답글로 남겨 주시거나, 수련 시간에 사무소로 오셔서 물으셔도 좋습니다.</small></div></div>
+    <div class="row"><div class="k">사무소</div><div class="v">서울특별시 동대문구<small>상세 주소는 개소와 함께 공지합니다.</small></div></div>
   </div>
 </section>
 
@@ -1273,7 +1282,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong','tagyeok','doyeongching','banghyang','kwedo'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong','tagyeok','doyeongching','banghyang'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
