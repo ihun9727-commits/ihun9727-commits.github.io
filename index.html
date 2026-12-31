@@ -160,6 +160,12 @@ nav ul li{white-space:nowrap}
 .beop .gloss li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
 .beop .gloss b{flex:0 0 auto;min-width:2.6em;font-weight:400;font-size:1.05em;letter-spacing:.06em}
 .beop .gloss em{font-style:normal;color:var(--muted);font-size:.88em;margin-left:auto;letter-spacing:.04em}
+/* 궤도 연습 */
+.beop .kwedovid{margin:26px auto 6px;max-width:340px}
+.beop .kwedovid img{width:100%;height:auto;display:block}
+.beop .kwedocap{text-align:center;font-family:'Pretendard';font-weight:300;font-size:12.5px;letter-spacing:.02em;color:var(--muted);margin-top:4px}
+.beop .kwansu{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px;font-family:'Pretendard';font-weight:300;font-size:clamp(14px,3.5vw,16px);color:#2b2620}
+.beop .kwansu li{padding:8px 0;border-bottom:1px solid var(--line)}
 
 #myeongching-sec .names{list-style:none;margin:30px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(15px,3.8vw,17px);color:var(--ink)}
 #myeongching-sec .names li{padding:11px 0;border-bottom:1px solid var(--line)}
@@ -470,6 +476,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="tagyeok">타격부위</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="doyeongching">刀의 명칭</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="banghyang">刀의 방향 명칭</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="kwedo">궤도 연습</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -674,6 +681,33 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       </div>
     </div>
     <p class="note">※ 流(흘릴 유)는 흘려서 베는 동작</p>
+  </div>
+
+  <div class="subpanel kwedo" id="sub-kwedo">
+    <h3 class="small" style="margin-top:36px">(양수) 刀의 궤도(軌道) 연습</h3>
+    <p class="body">거울에 비친 刀로, 원 궤도 위 ①~⑥ 순번을 차례로 따라 그립니다.</p>
+    <div class="kwedovid">
+      <img src="kwedo-yeonseup.webp" alt="(양수) 刀의 궤도(軌道) 연습 — 거울에 비친 刀로 궤도 ①~⑥ 순번을 따라 그리는 모습" loading="lazy">
+    </div>
+    <p class="kwedocap">거울에 비친 刀로 궤도 ①~⑥을 그리는 모습</p>
+
+    <h3 class="small" style="margin-top:44px">« 제자리 연습 »</h3>
+    <p class="body">⇒ 정보 (停步)</p>
+    <p class="body">소마세 자세로 반복한다.</p>
+
+    <h3 class="small" style="margin-top:44px">« 전 · 후진 이동 연습 »</h3>
+    <p class="body">전진 ① 우 → ② 좌 → ③ 우 → ④ 좌 → ⑤ 우 → ⑥ 좌로</p>
+    <p class="body">반대 방향. 음각 회전 — 우두방.</p>
+
+    <h3 class="small" style="margin-top:44px">&lt;도환수(刀換手)&gt; 방법</h3>
+    <ul class="kwansu">
+      <li>① 우수</li><li>⟨1⟩ 좌수</li>
+      <li>② 좌수</li><li>⟨2⟩ 우수</li>
+      <li>③ 〃</li><li>⟨3⟩ 〃</li>
+      <li>④ 우수</li><li>⟨4⟩ 좌수</li>
+      <li>⑤ 우수</li><li>⟨5⟩ 좌수</li>
+      <li>⑥ 우수</li><li>⟨6⟩ 좌수</li>
+    </ul>
   </div>
 </section>
 
@@ -1239,7 +1273,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong','tagyeok','doyeongching','banghyang'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong','tagyeok','doyeongching','banghyang','kwedo'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
