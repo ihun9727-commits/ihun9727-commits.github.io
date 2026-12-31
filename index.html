@@ -176,6 +176,8 @@ nav ul li{white-space:nowrap}
 .suryeon .kwedocap{text-align:center;font-family:'Pretendard';font-weight:300;font-size:12.5px;letter-spacing:.02em;color:var(--muted);margin-top:4px}
 .suryeon .kwansu{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px;font-family:'Pretendard';font-weight:300;font-size:clamp(14px,3.5vw,16px);color:#2b2620}
 .suryeon .kwansu li{padding:8px 0;border-bottom:1px solid var(--line)}
+.suryeon .seonvid{margin:22px auto 6px;max-width:420px}
+.suryeon .seonvid video,.suryeon .seonvid img{width:100%;height:auto;display:block;border-radius:4px;background:#000}
 .suryeon .chocham-box{margin-top:34px}
 
 #myeongching-sec .names{list-style:none;margin:30px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(15px,3.8vw,17px);color:var(--ink)}
@@ -539,6 +541,19 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       </div>
     </div>
     <p class="note">※ 流(흘릴 유)는 흘려서 베는 동작</p>
+
+    <h3 class="small" style="margin-top:56px">단전 절도법</h3>
+    <p class="body muted">丹田絶刀法</p>
+    <p class="body">도가(道家)에서 말하는 上, 中, 下 단전 가운데 대극청심류파는 하단전 만을 채택하고 있습니다.</p>
+    <p class="body">구체적으로 배꼽 아래 한치 다섯푼 되는 곳에 힘을 주고 刀를 사용해야 연습의 효과가 극대화 됩니다.</p>
+    <p class="body">연습 — 자세는 이미 "대극도 선법"을 통해 배웠습니다.</p>
+    <p class="body">Ⓐ-Ⓑ-Ⓒ 그림 순서를 빠르고 간결하게 연속하면 단전으로 힘이 어떻게 전달되는지 깨닫게 될겁니다.</p>
+    <h3 class="small" style="margin-top:44px">단전 절도법 영상</h3>
+    <div class="seonvid">
+      <video id="seonvid-video" src="seonbeop.mp4" poster="seonbeop-poster.jpg" controls playsinline loop preload="metadata" aria-label="단전 절도법 — 호흡을 정리하고 기합으로 세 번 내리치는 영상"></video>
+      <img id="seonvid-anim" src="seonbeop.webp" alt="단전 절도법 — 호흡을 정리하고 기합으로 세 번 내리치는 모습" hidden>
+    </div>
+    <p class="note">도중단에서 호흡을 정리한 뒤, 기합으로 세 번 내리칩니다.</p>
 </section>
 
 <span id="beop" class="anchor" aria-hidden="true"></span>
@@ -552,7 +567,6 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="bobeop">보법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="wise">위세</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="seonbeop">선법</button>
-    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="danjeon">절도법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="eumpaseong">음파성</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="tagyeok">타격부위</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="doyeongching">刀의 명칭</button>
@@ -615,20 +629,6 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       <li><b>Ⓑ</b> 이제 천천히 아주 느리게 Ⓑ 자세가 완성될 때까지 '코'로만 호흡합니다.</li>
       <li><b>Ⓒ</b> 이제 Ⓑ 자세에서 입술을 열면서 '날숨'이 다할 때까지 천천히 내려서 Ⓒ 자세로 멈춥니다. 〈반복 3회〉</li>
     </ul>
-  </div>
-  <div class="subpanel danjeon" id="sub-danjeon">
-    <h3 class="small" style="margin-top:36px">단전 절도법</h3>
-    <p class="body muted">丹田絶刀法</p>
-    <p class="body">도가(道家)에서 말하는 上, 中, 下 단전 가운데 대극청심류파는 하단전 만을 채택하고 있습니다.</p>
-    <p class="body">구체적으로 배꼽 아래 한치 다섯푼 되는 곳에 힘을 주고 刀를 사용해야 연습의 효과가 극대화 됩니다.</p>
-    <p class="body">연습 — 자세는 이미 "대극도 선법"을 통해 배웠습니다.</p>
-    <p class="body">Ⓐ-Ⓑ-Ⓒ 그림 순서를 빠르고 간결하게 연속하면 단전으로 힘이 어떻게 전달되는지 깨닫게 될겁니다.</p>
-    <h3 class="small" style="margin-top:44px">단전 절도법 영상</h3>
-    <div class="seonvid">
-      <video id="seonvid-video" src="seonbeop.mp4" poster="seonbeop-poster.jpg" controls playsinline loop preload="metadata" aria-label="단전 절도법 — 호흡을 정리하고 기합으로 세 번 내리치는 영상"></video>
-      <img id="seonvid-anim" src="seonbeop.webp" alt="단전 절도법 — 호흡을 정리하고 기합으로 세 번 내리치는 모습" hidden>
-    </div>
-    <p class="note">도중단에서 호흡을 정리한 뒤, 기합으로 세 번 내리칩니다.</p>
   </div>
   <div class="subpanel eumpaseong" id="sub-eumpaseong">
     <h3 class="small" style="margin-top:36px">기합(氣合) 발성을 높이는 "음파성"</h3>
@@ -1282,7 +1282,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','danjeon','eumpaseong','tagyeok','doyeongching','banghyang'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
