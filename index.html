@@ -215,6 +215,15 @@ nav ul li{white-space:nowrap}
 #choshik-sec figcaption{font-family:'Hahmlet';font-size:13.5px;color:var(--ink);text-align:center;margin-top:9px;letter-spacing:.04em}
 #choshik-sec figcaption b{font-weight:400;display:block}
 #choshik-sec figcaption span{display:block;font-family:'Pretendard';font-weight:300;font-size:11.5px;line-height:1.65;color:var(--muted);letter-spacing:.01em;margin-top:5px}
+#choshik-sec .chosik-list{display:flex;flex-direction:column;gap:22px;margin-top:22px}
+#choshik-sec .chosik-item{background:#f8f4e9;border:1px solid var(--line);padding:18px 16px 20px}
+#choshik-sec .chosik-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+#choshik-sec .chosik-head b{font-family:'Hahmlet';font-size:20px;font-weight:600;color:var(--seal);letter-spacing:.06em}
+#choshik-sec .chosik-head span{font-family:'Pretendard';font-size:13px;color:var(--muted);letter-spacing:.04em}
+#choshik-sec .chosik-item img{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+#choshik-sec .chosik-meta{font-family:'Hahmlet';font-size:14.5px;color:var(--ink);margin-top:10px;line-height:1.65}
+#choshik-sec .chosik-meta em{font-style:normal;color:var(--seal);font-weight:600;margin-right:6px}
+#choshik-sec .chosik-desc{font-family:'Pretendard';font-size:14px;color:#2b2620;margin-top:6px;line-height:1.75}
 /* ---------- sections ---------- */
 section{padding:96px 24px;max-width:780px;margin:0 auto}
 .eyebrow{font-family:'Pretendard';font-size:11px;letter-spacing:.4em;color:var(--seal);margin-bottom:14px;font-weight:600;display:flex;align-items:center;gap:9px}
@@ -805,6 +814,46 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <figure><img src="dongmul-hippo.jpg" alt="하마 머리 그림" loading="lazy"><figcaption><b>하마(河馬)</b><span>두꺼운 피부와 강한 체력으로 웬만한 공격은 버텨냄.</span></figcaption></figure>
     <figure><img src="dongmul-pangolin.jpg" alt="천산갑 머리 그림" loading="lazy"><figcaption><b>천산갑(穿山甲)</b><span>몸을 단단히 말아서 철벽같은 방어자세를 취함.</span></figcaption></figure>
     <figure><img src="dongmul-deer.jpg" alt="사슴 머리 그림" loading="lazy"><figcaption><b>사슴(鹿)</b><span>직접적인 공격형 방어는 아니지만 민첩하게 피하는 &#39;회피방어&#39;의 상징.</span></figcaption></figure>
+  </div>
+
+  <h3 class="sub-h">공격형 초식(招式)의 종류와 명칭</h3>
+  <div class="chosik-list">
+    <div class="chosik-item">
+      <div class="chosik-head"><b>虎</b><span>호</span></div>
+      <img src="chosik-ho.png" alt="虎 호 — 좌하참 좌호참, 우하참 우호참 도초참 도해" loading="lazy">
+      <p class="chosik-meta"><em>초식명</em>좌호참 · 우호참 · 연속동작 = 좌우호참</p>
+      <p class="chosik-desc">호랑이처럼 강력하게 주저함 없는 공격.</p>
+    </div>
+    <div class="chosik-item">
+      <div class="chosik-head"><b>豹</b><span>표</span></div>
+      <img src="chosik-pyo.png" alt="豹 표 — 좌하참류 좌표참류, 우하참류 우표참류 도초참 도해" loading="lazy">
+      <p class="chosik-meta"><em>초식명</em>좌표참류 · 우표참류</p>
+      <p class="chosik-desc">표범처럼 빠르고 날렵하게 흘려베는 공격.</p>
+    </div>
+    <div class="chosik-item">
+      <div class="chosik-head"><b>龍</b><span>용</span></div>
+      <img src="chosik-yong.png" alt="龍 용 — 우상참 우용참, 좌상참 좌용참 도초참 도해" loading="lazy">
+      <p class="chosik-meta"><em>초식명</em>우용참 · 좌용참</p>
+      <p class="chosik-desc">용이 하늘위로 승천하듯 위로 올려 베는 공격.</p>
+    </div>
+    <div class="chosik-item">
+      <div class="chosik-head"><b>狼</b><span>랑</span></div>
+      <img src="chosik-rang.png" alt="狼 랑 — 우휘동참(右揮動斬) 우랑참, 좌휘동참(左揮動斬) 좌랑참 도초참 도해" loading="lazy">
+      <p class="chosik-meta"><em>초식명</em>우랑참 · 좌랑참</p>
+      <p class="chosik-desc">늑대가 사냥할 때 먹이감을 면밀히 관찰하고 집요하게 추적하여 물고 늘어지는 것처럼, 공격을 한번에 그치지 않고 제차 공격하는 자세</p>
+    </div>
+    <div class="chosik-item">
+      <div class="chosik-head"><b>熊</b><span>웅</span></div>
+      <img src="chosik-ung.png" alt="熊 웅 — 우평참 우웅평참, 좌평참 좌웅평참 도초참 도해" loading="lazy">
+      <p class="chosik-meta"><em>초식명</em>우웅평참 · 좌웅평참</p>
+      <p class="chosik-desc">곰처럼 무겁고 압도적인 힘을 필요로 하는 수평 공격이다.</p>
+    </div>
+    <div class="chosik-item">
+      <div class="chosik-head"><b>蠍</b><span>갈</span></div>
+      <img src="chosik-gal.png" alt="蠍 갈 — 좌수자 좌수갈자, 우수자 우수갈자, 쌍수 갈자 도초참 도해" loading="lazy">
+      <p class="chosik-meta"><em>초식명</em>좌수갈자 · 우수갈자 · 쌍수 갈자</p>
+      <p class="chosik-desc">상대에게 공격의 의도를 감추고 순간적으로 찌르는 전갈처럼 빈틈이 보이면 즉각반응하는 자세.</p>
+    </div>
   </div>
 </section>
 
