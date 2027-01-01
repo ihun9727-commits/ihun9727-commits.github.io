@@ -208,6 +208,7 @@ nav ul li{white-space:nowrap}
 .simdorok .poem-listen:hover{color:var(--ink);border-color:var(--ink)}
 .simdorok .poem-listen:active{transform:scale(.97)}
 .simdorok .poem-listen.on{color:var(--ink);border-color:var(--ink);background:rgba(251,248,240,.82)}
+.simdorok .poem-card>.poem-listen{margin:0 0 34px}
 /* 낭독을 따라 읽는 절: 나머지는 살짝 죽인 먹빛, 지금 절은 진한 먹빛과 부드러운 번짐(글자 크기·배치는 그대로) */
 .simdorok .poem-title,.simdorok .poem-stanza,.simdorok .poem-sign,.simdorok .poem-stanza .elem{transition:color .5s ease,text-shadow .5s ease}
 .simdorok .poem-card.reading .poem-title{color:rgba(18,16,14,.58)}
@@ -1129,6 +1130,7 @@ section[id]{scroll-margin-top:64px}
 
   <div class="subpanel on" id="sub-chimuk">
     <article class="poem-card">
+      <button type="button" class="poem-listen" data-audio="chimuk" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
       <h3 class="poem-title">침묵심검</h3>
       <p class="poem-stanza">그대의 기운은 산맥처럼 우뚝하고,<br>숨결은 바다처럼 깊어<br>만리의 바람을 흔든다.</p>
       <p class="poem-stanza">겨루지 않아도 이미 강약은 드러나고,<br>싸우지 않아도 승부는 스스로 갈린다.</p>
@@ -1137,12 +1139,12 @@ section[id]{scroll-margin-top:64px}
       <p class="poem-stanza">마음속 刀를 닦아라.</p>
       <p class="poem-stanza">우주의 이치를 품고<br>인간의 길을 밝히는 장엄한 도(道)가 될지니…</p>
       <p class="poem-sign">李勳</p>
-      <button type="button" class="poem-listen" data-audio="chimuk" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
     </article>
   </div>
 
   <div class="subpanel" id="sub-ohaeng">
     <article class="poem-card">
+      <button type="button" class="poem-listen" data-audio="ohaeng" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
       <h3 class="poem-title">五行歌</h3>
       <p class="poem-stanza"><span class="elem">木</span>푸른 가지 돋아나듯<br>내 발끝도 피어난다.<br>한 줄기 바람 속에<br>새벽빛이 스민다.</p>
       <p class="poem-stanza"><span class="elem">火</span>불꽃처럼 타오른다.<br>호마세 기합소리<br>섬광 같은 찰나에도<br>심장은 붉게 뛴다.</p>
@@ -1150,7 +1152,6 @@ section[id]{scroll-margin-top:64px}
       <p class="poem-stanza"><span class="elem">金</span>강철 울림 들려오듯<br>내 마음은 굳건하고<br>날 선 칼끝 따라<br>하늘빛이 파랗구나.</p>
       <p class="poem-stanza"><span class="elem">水</span>강물은 흘러 흘러<br>비가 되어 돌아오니<br>내 거친 숨결 또한<br>바람되어 돌아오리.</p>
       <p class="poem-sign">이 훈</p>
-      <button type="button" class="poem-listen" data-audio="ohaeng" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
     </article>
   </div>
 </section>
