@@ -145,6 +145,11 @@ nav ul li{white-space:nowrap}
 .beop .subbtn.on{color:var(--ink);border-bottom-color:var(--ink)}
 .beop .subpanel{display:none}
 .beop .subpanel.on{display:block;animation:up .9s ease both}
+.myeongching .subnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:0}
+.myeongching .subbtn{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px 14px;font-family:'Pretendard';font-size:13px;letter-spacing:.16em;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}
+.myeongching .subbtn.on{color:var(--ink);border-bottom-color:var(--ink)}
+.myeongching .subpanel{display:none}
+.myeongching .subpanel.on{display:block;animation:up .9s ease both}
 .dongjak .ex{display:block;padding-left:1em;line-height:2}
 .dongjak .ex .lb{display:inline-block;min-width:2.4em}
 .beop .steps{margin-top:0}
@@ -1038,10 +1043,17 @@ section[id]{scroll-margin-top:64px}
 </section>
 
 <span id="myeongching" class="anchor" aria-hidden="true"></span>
-<section id="myeongching-sec" class="reveal">
+<section id="myeongching-sec" class="reveal myeongching">
   <div class="eyebrow">名 稱</div>
   <h2 class="small">대극도 청심류파</h2>
   <p class="body muted">大極刀 淸心流派</p>
+  <div class="subnav" role="tablist">
+    <button type="button" class="subbtn on" role="tab" aria-selected="true" data-sub="baldo">발도</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="jase">자세</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="bobeop-my">보법</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="dongjak">동작 표현</button>
+  </div>
+  <div class="subpanel on" id="sub-baldo">
   <h3 class="small" style="margin-top:20px">발도의 종류와 명칭</h3>
   <ul class="names">
     <li>정발도 <em>(正拔刀)</em></li>
@@ -1057,6 +1069,8 @@ section[id]{scroll-margin-top:64px}
   <h3 class="small" style="margin-top:44px">상방발도 (上方拔刀)</h3>
   <p class="body">대극도를 배우는 분들께 추천드립니다.</p>
   <p class="body">발도가 빠르고 좁은 공간에서도 大刀 발도가 용이하며, 발도와 동시에 역우보를 하면 <b>대극청심류 입신</b> 자세가 갖추어집니다.</p>
+  </div>
+  <div class="subpanel" id="sub-jase">
   <h3 class="small" style="margin-top:56px">발도(拔刀) 이후 刀의 위치에 따른 자세 명칭</h3>
   <ul class="names">
     <li class="grp">丹 · 단<span class="tail">타 유파에서는 중단세로 통칭</span></li>
@@ -1076,7 +1090,8 @@ section[id]{scroll-margin-top:64px}
     <li>도지좌 <em>(刀地左)</em></li>
     <li>도지정하 <em>(刀地正下)</em></li>
   </ul>
-
+  </div>
+  <div class="subpanel" id="sub-bobeop-my">
   <h3 class="small" style="margin-top:56px">보법(步法)의 명칭</h3>
   <p class="body">사람은 누구나 걸음을 쓰므로, 걸음에서 쓰고 있는 보법의 명칭부터 알아봅니다. 대극도가 다른 검도 단체와 구분되는 특징은 도법(刀法)의 순서와 행동 명령어가 보(步)를 우선하여 만들어졌다는 데 있습니다.</p>
   <p class="body">움직임에 있어서 보(步)가 선순위이고 도(刀)가 후순위일 경우, 명령을 따라서 행(行)하기 쉽고 도(刀)의 방향성을 정(定)하기가 쉽습니다.</p>
@@ -1119,8 +1134,9 @@ section[id]{scroll-margin-top:64px}
   </ul>
   <p class="body">보통은 수련할 때 지도자가 앞쪽에 서서 명령하면, 수련자는 반대쪽에서 보고 행동을 따라하게 됩니다. 이 때 수련자는 거울을 보는 듯한 착시현상을 겪게 되어 어려움을 느끼게 마련입니다.</p>
   <p class="body">따라서 보(步)의 이동을 먼저 익히게 되면 다음 도(刀)의 움직임이 예측되어, 자아(自我)의 위치에서 명령을 행하게 됩니다.</p>
-  <span id="dongjak" class="anchor" aria-hidden="true"></span>
-<div class="dongjak" id="sub-dongjak">
+  </div>
+  <div class="subpanel" id="sub-dongjak">
+<div class="subpanel" id="sub-dongjak">
   <h3 class="small" style="margin-top:56px">刀를 사용한 동작 표현</h3>
   <p class="body"><b>推 추 (밀)</b><br>상대방의 刀를 밀어내다.<br><span class="ex"><span class="lb">예)</span>도좌추</span><span class="ex"><span class="lb"></span>도우추</span></p>
   <p class="body"><b>押 압 (누를)</b><br>상대방의 刀를 눌러라.<br><span class="ex"><span class="lb">예)</span>적도압 (擊刀押) … 상대방의 刀를 눌러라.</span></p>
@@ -1134,6 +1150,7 @@ section[id]{scroll-margin-top:64px}
   <p class="body"><b>突 돌 갑자기</b><br>갑자기 찌름. 돌이받음.<br><span class="ex"><span class="lb">ex.</span>突刺 (돌자) … 갑자기 찌름.</span></p>
   <p class="body"><b>나선(螺旋)</b> · 소라(螺) 돌(旋)<br>소라 껍질 모양으로 빙빙 도는 형태. 刀를 회전하여 돌릴 때 표현.</p>
   <p class="body"><b>허격(虛擊)</b><br>상대의 방어를 유도하는 가짜 속임수 공격.</p>
+  </div>
   </div>
 </section>
 
@@ -1682,6 +1699,22 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   function fromHash(){
     const h=location.hash.slice(1);
     if(['kwedo','chocham','jeoldo','hoheup'].includes(h))show(h);
+  }
+  addEventListener('hashchange',fromHash);fromHash();
+})();
+
+/* ---------- 명칭: 발도 · 자세 · 보법 · 동작 표현 ---------- */
+(function(){
+  const btns=[...document.querySelectorAll('.myeongching .subbtn')];
+  const panels=[...document.querySelectorAll('.myeongching .subpanel')];
+  function show(name){
+    btns.forEach(b=>{const on=b.dataset.sub===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    panels.forEach(p=>p.classList.toggle('on',p.id==='sub-'+name));
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
+  function fromHash(){
+    const h=location.hash.slice(1);
+    if(['baldo','jase','bobeop-my','dongjak'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
