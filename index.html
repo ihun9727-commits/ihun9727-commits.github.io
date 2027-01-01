@@ -2047,7 +2047,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
     // 볏짚 단(y: 55~590)을 위에서 아래로 total개 구간으로 나누어,
     // 다음 공격선이 앞 공격선 위로 올라가거나 붙지 않고 반드시 아래 간극을 두고 내려오게 한다.
     var TOP = 60, BOT = 586;
-    var gap = total === 2 ? 84 : (total === 3 ? 46 : 36);
+    var gap = total === 2 ? 46 : (total === 3 ? 28 : 22);
     var h = (BOT - TOP - gap * (total - 1)) / total;
     var y0 = TOP + idx * (h + gap);
     var y1 = y0 + h;
