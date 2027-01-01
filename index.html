@@ -190,6 +190,10 @@ nav ul li{white-space:nowrap}
 .suryeon .seonsound:active{transform:scale(.97)}
 .beop .ipsinvid{margin:26px auto 6px;max-width:420px}
 .beop .ipsinvid video,.beop .ipsinvid img{width:100%;height:auto;display:block;border-radius:4px;background:#000}
+.beop .ipsinvid-sound-wrap{text-align:center;margin-top:12px}
+.beop .ipsinvid-sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fbf8f0;color:var(--ink);font-family:'Pretendard',sans-serif;font-size:14px;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.beop .ipsinvid-sound[hidden]{display:none}
+.beop .ipsinvid-sound:active{transform:scale(.97)}
 .suryeon .chocham-box{margin-top:34px}
 
 /* 청심도록 (淸心刀錄) */
@@ -865,6 +869,8 @@ section[id]{scroll-margin-top:64px}
     <video id="ipsinvid-video" src="ipsin-jeonhwan.mp4" poster="ipsin-jeonhwan-poster.jpg" controls playsinline loop preload="metadata" aria-label="대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 영상"></video>
     <img id="ipsinvid-anim" src="ipsin-jeonhwan.webp" alt="대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 모습" hidden width="360" height="640">
   </div>
+  <div class="ipsinvid-sound-wrap"><button type="button" id="ipsinvid-sound" class="ipsinvid-sound" hidden><span aria-hidden="true">🔊</span><span id="ipsinvid-sound-label">바람 소리와 함께 보기</span></button></div>
+  <audio id="ipsinvid-audio" src="ipsin-jeonhwan.mp3" preload="none"></audio>
   <p class="note">대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 모습.</p>
   </div>
 
@@ -2223,10 +2229,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 (function(){
   var v=document.getElementById('ipsinvid-video'), im=document.getElementById('ipsinvid-anim');
   if(!v||!im) return;
-  function fb(){ if(im.hidden){ im.hidden=false; v.style.display='none'; } }
+  var btn=document.getElementById('ipsinvid-sound'), au=document.getElementById('ipsinvid-audio'), lab=document.getElementById('ipsinvid-sound-label');
+  function fb(){ if(im.hidden){ im.hidden=false; v.style.display='none'; if(btn) btn.hidden=false; } }
   v.addEventListener('error', fb);
   v.querySelectorAll('source').forEach(function(s){ s.addEventListener('error', fb); });
   setTimeout(function(){ if(v.networkState===3 || v.error) fb(); }, 1500);
+  if(!btn||!au) return;
+  btn.addEventListener('click', function(){
+    if(!au.paused){ au.pause(); au.currentTime=0; if(lab) lab.textContent='바람 소리와 함께 보기'; return; }
+    var fresh=im.cloneNode(false);
+    fresh.hidden=false;
+    im.parentNode.replaceChild(fresh, im);
+    im=fresh;
+    try{ au.currentTime=0; }catch(e){}
+    var p=au.play();
+    if(p&&p.catch) p.catch(function(){});
+    if(lab) lab.textContent='바람 소리 멈추기';
+  });
+  au.addEventListener('ended', function(){ if(lab) lab.textContent='바람 소리와 함께 보기'; });
 })();
 </script>
 <script>
