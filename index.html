@@ -2043,24 +2043,42 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
     return out;
   }
 
-  function stepGeom(tok, idx) {
-    // 볏짚 단(760x820) 위 동작 궤적. idx로 살짝 오프셋해 겹침을 줄인다.
-    var dy = (idx - 1) * 14;
-    if (tok === '좌호') return { d: 'M 570 ' + (125+dy) + ' L 200 ' + (475+dy), lx: 584, ly: 112+dy, arrow: [570,125+dy,200,475+dy] };
-    if (tok === '우호') return { d: 'M 190 ' + (125+dy) + ' L 560 ' + (475+dy), lx: 176, ly: 112+dy, arrow: [190,125+dy,560,475+dy] };
-    if (tok === '좌표') return { d: 'M 565 ' + (120+dy) + ' C 460 ' + (320+dy) + ', 310 ' + (470+dy) + ', 205 ' + (390+dy) + ' C 160 ' + (350+dy) + ', 170 ' + (245+dy) + ', 198 ' + (175+dy), lx: 582, ly: 108+dy, arrow: [182,225+dy,198,175+dy] };
-    if (tok === '우표') return { d: 'M 195 ' + (120+dy) + ' C 300 ' + (320+dy) + ', 450 ' + (470+dy) + ', 555 ' + (390+dy) + ' C 600 ' + (350+dy) + ', 590 ' + (245+dy) + ', 562 ' + (175+dy), lx: 178, ly: 108+dy, arrow: [578,225+dy,562,175+dy] };
-    if (tok === '좌용') return { d: 'M 560 ' + (485+dy) + ' L 200 ' + (135+dy), lx: 576, ly: 500+dy, arrow: [560,485+dy,200,135+dy] };
-    if (tok === '우용') return { d: 'M 200 ' + (485+dy) + ' L 560 ' + (135+dy), lx: 184, ly: 500+dy, arrow: [200,485+dy,560,135+dy] };
-    if (tok === '우랑') return { d: 'M 225 ' + (430+dy) + ' C 380 ' + (290+dy) + ', 535 ' + (130+dy) + ', 430 ' + (50+dy) + ' C 340 ' + (-10+dy) + ', 235 ' + (55+dy) + ', 265 ' + (165+dy) + ' C 295 ' + (265+dy) + ', 445 ' + (390+dy) + ', 555 ' + (495+dy), lx: 205, ly: 446+dy, arrow: [495,438+dy,555,495+dy] };
-    if (tok === '좌랑') return { d: 'M 535 ' + (430+dy) + ' C 380 ' + (290+dy) + ', 225 ' + (130+dy) + ', 330 ' + (50+dy) + ' C 420 ' + (-10+dy) + ', 525 ' + (55+dy) + ', 495 ' + (165+dy) + ' C 465 ' + (265+dy) + ', 315 ' + (390+dy) + ', 205 ' + (495+dy), lx: 555, ly: 446+dy, arrow: [265,438+dy,205,495+dy] };
-    if (tok === '좌웅') return { d: 'M 595 ' + (330+dy) + ' L 165 ' + (330+dy), lx: 616, ly: 330+dy, arrow: [595,330+dy,165,330+dy] };
-    if (tok === '우웅') return { d: 'M 165 ' + (330+dy) + ' L 595 ' + (330+dy), lx: 144, ly: 330+dy, arrow: [165,330+dy,595,330+dy] };
-    if (tok === '좌갈') return { cross: true, cx: 355, cy: 325 + dy, dotted: false, lx: 312, ly: 292 + dy };
-    if (tok === '우갈') return { cross: true, cx: 405, cy: 325 + dy, dotted: true, lx: 448, ly: 292 + dy };
-    // 봉
-    var dx = (idx % 2 === 0 ? 0 : 12);
-    return { d: 'M ' + (380+dx) + ' 55 L ' + (380+dx) + ' 555', lx: 380+dx, ly: 34, arrow: [380+dx,55,380+dx,555] };
+  function stepGeom(tok, idx, total) {
+    // 볏짚 단(y: 55~590)을 위에서 아래로 total개 구간으로 나누어,
+    // 다음 공격선이 앞 공격선 위로 올라가거나 붙지 않고 반드시 아래 간극을 두고 내려오게 한다.
+    var TOP = 60, BOT = 586;
+    var gap = total === 2 ? 84 : (total === 3 ? 46 : 36);
+    var h = (BOT - TOP - gap * (total - 1)) / total;
+    var y0 = TOP + idx * (h + gap);
+    var y1 = y0 + h;
+    var ym = (y0 + y1) / 2;
+
+    if (tok === '좌호') return { d: 'M 570 ' + y0 + ' L 200 ' + y1, lx: 586, ly: y0 + 2, arrow: [570, y0, 200, y1] };
+    if (tok === '우호') return { d: 'M 190 ' + y0 + ' L 560 ' + y1, lx: 174, ly: y0 + 2, arrow: [190, y0, 560, y1] };
+    if (tok === '좌표') return {
+      d: 'M 565 ' + y0 + ' C 470 ' + (y0 + h * 0.72) + ', 320 ' + (y1 + h * 0.08) + ', 215 ' + (y1 - h * 0.14) + ' C 170 ' + (y1 - h * 0.32) + ', 175 ' + (y0 + h * 0.34) + ', 205 ' + (y0 + h * 0.12),
+      lx: 584, ly: y0 + 2, arrow: [188, y0 + h * 0.36, 205, y0 + h * 0.12]
+    };
+    if (tok === '우표') return {
+      d: 'M 195 ' + y0 + ' C 290 ' + (y0 + h * 0.72) + ', 440 ' + (y1 + h * 0.08) + ', 545 ' + (y1 - h * 0.14) + ' C 590 ' + (y1 - h * 0.32) + ', 585 ' + (y0 + h * 0.34) + ', 555 ' + (y0 + h * 0.12),
+      lx: 176, ly: y0 + 2, arrow: [572, y0 + h * 0.36, 555, y0 + h * 0.12]
+    };
+    if (tok === '좌용') return { d: 'M 560 ' + y1 + ' L 200 ' + y0, lx: 580, ly: y1, arrow: [560, y1, 200, y0] };
+    if (tok === '우용') return { d: 'M 200 ' + y1 + ' L 560 ' + y0, lx: 180, ly: y1, arrow: [200, y1, 560, y0] };
+    if (tok === '우랑') return {
+      d: 'M 225 ' + (y1 - h * 0.16) + ' C 365 ' + ym + ', 495 ' + (y0 + h * 0.25) + ', 420 ' + (y0 + h * 0.08) + ' C 355 ' + y0 + ', 245 ' + (y0 + h * 0.14) + ', 280 ' + (y0 + h * 0.48) + ' C 320 ' + (y0 + h * 0.74) + ', 450 ' + (y1 - h * 0.16) + ', 555 ' + y1,
+      lx: 202, ly: y1 - h * 0.14, arrow: [495, y1 - h * 0.16, 555, y1]
+    };
+    if (tok === '좌랑') return {
+      d: 'M 535 ' + (y1 - h * 0.16) + ' C 395 ' + ym + ', 265 ' + (y0 + h * 0.25) + ', 340 ' + (y0 + h * 0.08) + ' C 405 ' + y0 + ', 515 ' + (y0 + h * 0.14) + ', 480 ' + (y0 + h * 0.48) + ' C 440 ' + (y0 + h * 0.74) + ', 310 ' + (y1 - h * 0.16) + ', 205 ' + y1,
+      lx: 558, ly: y1 - h * 0.14, arrow: [265, y1 - h * 0.16, 205, y1]
+    };
+    if (tok === '좌웅') return { d: 'M 595 ' + ym + ' L 165 ' + ym, lx: 618, ly: ym, arrow: [595, ym, 165, ym] };
+    if (tok === '우웅') return { d: 'M 165 ' + ym + ' L 595 ' + ym, lx: 142, ly: ym, arrow: [165, ym, 595, ym] };
+    if (tok === '좌갈') return { cross: true, cx: 355, cy: ym, dotted: false, lx: 302, ly: ym };
+    if (tok === '우갈') return { cross: true, cx: 405, cy: ym, dotted: true, lx: 458, ly: ym };
+    // 봉 (항상 맨 마지막 구간 안에서 위→아래 일도양단)
+    return { d: 'M 380 ' + y0 + ' L 380 ' + y1, lx: 416, ly: y0 + 18, arrow: [380, y0, 380, y1] };
   }
 
   function tokLabel(tok) {
@@ -2092,7 +2110,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
     var STEP_GAP = 140;
     tokens.forEach(function(tok, i) {
       var col = COLORS[i % COLORS.length];
-      var g = stepGeom(tok, i);
+      var g = stepGeom(tok, i, tokens.length);
       var sp = document.createElement('span');
       var dot = document.createElement('i'); dot.style.background = col;
       sp.appendChild(dot);
