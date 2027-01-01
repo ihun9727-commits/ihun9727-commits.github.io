@@ -107,10 +107,6 @@ nav ul li{white-space:nowrap}
 .hero .lead{margin-top:26px;font-family:'Pretendard',sans-serif;font-weight:300;font-size:clamp(15px,3.6vw,18px);line-height:2.05;color:#e9e0cd;letter-spacing:.03em;
   text-shadow:0 2px 6px #060605,0 0 24px rgba(6,6,5,.95);
   opacity:0;animation:up 1.2s ease 2.3s forwards}
-.hero .yt-cta{margin-top:34px;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 26px;border:1px solid rgba(200,168,107,.7);border-radius:999px;background:rgba(200,168,107,.1);font-family:'Pretendard',sans-serif;font-weight:400;font-size:clamp(14px,3.4vw,16px);letter-spacing:.08em;color:#f4eee2;text-shadow:0 2px 6px #060605;opacity:0;animation:up 1.2s ease 2.8s forwards;-webkit-tap-highlight-color:transparent}
-.hero .yt-cta:active{background:rgba(200,168,107,.26)}
-.hero .yt-cta svg{width:20px;height:20px;flex:none}
-.hero .yt-cta b{font-weight:600;color:#e6cf9a}
 .hero .rule{display:none}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
@@ -470,6 +466,12 @@ section[id]{scroll-margin-top:64px}
 }
 /* ---------- refresh ---------- */
 .refresh-btn{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border:1px solid rgba(242,236,224,.35);border-radius:999px;background:rgba(18,16,14,.82);color:#f2ece0;font-family:'Pretendard',sans-serif;font-size:13px;letter-spacing:.06em;box-shadow:0 6px 18px rgba(18,16,14,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.corner-bar{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px}
+.corner-bar .refresh-btn{position:static;right:auto;bottom:auto}
+.corner-bar .yt-cta{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:1px solid rgba(200,168,107,.6);border-radius:999px;background:rgba(18,16,14,.82);color:#f2ece0;font-family:'Pretendard',sans-serif;font-size:13px;letter-spacing:.05em;box-shadow:0 6px 18px rgba(18,16,14,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.corner-bar .yt-cta:active{transform:scale(.96)}
+.corner-bar .yt-cta svg{width:16px;height:16px;flex:none}
+@media print{.corner-bar .yt-cta{display:none}}
 .refresh-btn:active{transform:scale(.96)}
 .refresh-btn span{font-size:15px;line-height:1}
 @media print{.refresh-btn{display:none}}
@@ -524,7 +526,6 @@ section[id]{scroll-margin-top:64px}
     <h1>大極刀</h1>
     <div class="han">청 심 류 파</div>
     <p class="lead">마음이 바르면 검이 바르다.<br>칼을 쥐고 몸을 바로 하는 일에서, 마음을 바로 하는 일에 이르기까지.</p>
-    <a class="yt-cta" href="https://www.youtube.com/@daegukdo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#c8a86b" stroke-width="1.4"/><path d="M10 8.2v7.6l6-3.8z" fill="#c8a86b"/></svg>유튜브 채널 <b>@daegukdo</b></a>
   </div>
   <div class="side">淸은 맑을 청이요 心은 마음 심이니, 마음을 맑히면 검이 바른다</div>
   <div class="seal-big">大極刀</div>
@@ -2293,7 +2294,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   fetchList(cat,1,false);
 })();
 </script>
+<div class="corner-bar">
+<a class="yt-cta" href="https://www.youtube.com/@daegukdo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#c8a86b" stroke-width="1.4"/><path d="M10 8.2v7.6l6-3.8z" fill="#c8a86b"/></svg>유튜브</a>
 <button type="button" class="refresh-btn" id="refreshBtn" aria-label="새로 고침"><span aria-hidden="true">↻</span>새로 고침</button>
+</div>
 <script>
 (function(){
   var b=document.getElementById('refreshBtn');
