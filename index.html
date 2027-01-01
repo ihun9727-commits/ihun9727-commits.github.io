@@ -189,6 +189,19 @@ nav ul li{white-space:nowrap}
 .suryeon .seonsound:active{transform:scale(.97)}
 .suryeon .chocham-box{margin-top:34px}
 
+/* 심도록 (心刀錄) */
+.simdorok .subnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:34px 0 18px;border-bottom:1px solid var(--line);padding-bottom:0}
+.simdorok .subbtn{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px 14px;font-family:'Pretendard';font-size:13px;letter-spacing:.16em;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}
+.simdorok .subbtn.on{color:var(--ink);border-bottom-color:var(--ink)}
+.simdorok .subpanel{display:none}
+.simdorok .subpanel.on{display:block;animation:up .9s ease both}
+.simdorok .poem-card{margin:24px auto 0;max-width:560px;padding:42px 28px 34px;background:#fbf8f0;border:1px solid var(--line);border-radius:6px;text-align:center}
+.simdorok .poem-title{font-family:'Hahmlet',serif;font-weight:500;font-size:clamp(22px,5vw,28px);letter-spacing:.18em;color:var(--ink);margin:0 0 28px}
+.simdorok .poem-stanza{margin:0 0 22px;font-family:'Hahmlet',serif;font-weight:300;font-size:clamp(15px,3.8vw,17.5px);line-height:2.05;color:#2b2620}
+.simdorok .poem-stanza .elem{display:block;font-size:clamp(18px,4.4vw,22px);font-weight:500;letter-spacing:.12em;color:var(--ink);margin-bottom:6px}
+.simdorok .poem-sign{margin:30px 0 0;text-align:right;font-family:'Hahmlet',serif;font-size:15px;letter-spacing:.2em;color:var(--muted)}
+.simdorok .poem-sub{text-align:center;font-family:'Pretendard',sans-serif;font-weight:300;font-size:14px;color:var(--muted);margin-top:10px}
+
 #myeongching-sec .names{list-style:none;margin:30px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(15px,3.8vw,17px);color:var(--ink)}
 #myeongching-sec .names li{padding:11px 0;border-bottom:1px solid var(--line)}
 #myeongching-sec .names b{font-weight:400;color:var(--muted);font-size:.62em;vertical-align:.18em;margin-right:9px}
@@ -438,6 +451,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <li><a href="#choshik">초식</a></li>
     <li><a href="#myeongching">명칭</a></li>
     <li><a href="#bokjang">복장</a></li>
+    <li><a href="#simdorok">심도록</a></li>
     <li><a href="#join">입회</a></li>
     <li><a href="#door">문</a></li>
     <li><a href="#notice" data-tab="notice">공지</a></li>
@@ -454,6 +468,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
   <a href="#choshik">초식</a>
   <a href="#myeongching">명칭</a>
   <a href="#bokjang">복장</a>
+  <a href="#simdorok">심도록</a>
   <a href="#join">입회</a>
   <a href="#door">문</a>
   <a href="#notice" data-tab="notice">공지</a>
@@ -1084,6 +1099,43 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
   </div>
 </section>
 
+<span id="simdorok" class="anchor" aria-hidden="true"></span>
+<section id="simdorok-sec" class="reveal simdorok">
+  <div class="eyebrow">心 刀 錄</div>
+  <h2 class="small">심도록</h2>
+  <p class="poem-sub">마음의 칼을 적어 두는 기록</p>
+
+  <div class="subnav" role="tablist">
+    <button type="button" class="subbtn on" role="tab" aria-selected="true" data-sub="chimuk">침묵심검</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="ohaeng">五行歌</button>
+  </div>
+
+  <div class="subpanel on" id="sub-chimuk">
+    <article class="poem-card">
+      <h3 class="poem-title">침묵심검</h3>
+      <p class="poem-stanza">그대의 기운은 산맥처럼 우뚝하고,<br>숨결은 바다처럼 깊어<br>만리의 바람을 흔든다.</p>
+      <p class="poem-stanza">겨루지 않아도 이미 강약은 드러나고,<br>싸우지 않아도 승부는 스스로 갈린다.</p>
+      <p class="poem-stanza">참된 무도인은<br>피를 묻히지 않고도 세상을 제압하며,<br>칼을 뽑지 않고도 정의를 세운다.</p>
+      <p class="poem-stanza">그 발걸음은 천둥과 같으나,<br>그 눈빛은 별빛처럼 고요하다.</p>
+      <p class="poem-stanza">마음속 刀를 닦아라.</p>
+      <p class="poem-stanza">우주의 이치를 품고<br>인간의 길을 밝히는 장엄한 도(道)가 될지니…</p>
+      <p class="poem-sign">李勳</p>
+    </article>
+  </div>
+
+  <div class="subpanel" id="sub-ohaeng">
+    <article class="poem-card">
+      <h3 class="poem-title">五行歌</h3>
+      <p class="poem-stanza"><span class="elem">木</span>푸른 가지 돋아나듯<br>내 발끝도 피어난다.<br>한 줄기 바람 속에<br>새벽빛이 스민다.</p>
+      <p class="poem-stanza"><span class="elem">火</span>불꽃처럼 타오른다.<br>호마세 기합소리<br>섬광 같은 찰나에도<br>심장은 붉게 뛴다.</p>
+      <p class="poem-stanza"><span class="elem">土</span>들 위에 발을 두니<br>흔들림은 간데없고<br>묵묵한 흙기운이<br>○체를 감싼다.</p>
+      <p class="poem-stanza"><span class="elem">金</span>강철 울림 들려오듯<br>내 마음은 굳건하고<br>날 선 칼끝 따라<br>하늘빛이 파랗구나.</p>
+      <p class="poem-stanza"><span class="elem">水</span>강물은 흘러 흘러<br>비가 되어 돌아오니<br>내 거친 숨결 또한<br>바람되어 돌아오리.</p>
+      <p class="poem-sign">이 훈</p>
+    </article>
+  </div>
+</section>
+
 <span id="join" class="anchor" aria-hidden="true"></span>
 <section id="join-sec" class="reveal">
   <div class="eyebrow">入 會 案 內</div>
@@ -1502,6 +1554,22 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   function fromHash(){
     const h=location.hash.slice(1);
     if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang','akgeom'].includes(h))show(h);
+  }
+  addEventListener('hashchange',fromHash);fromHash();
+})();
+
+/* ---------- 심도록(心刀錄): 침묵심검 · 五行歌 ---------- */
+(function(){
+  const btns=[...document.querySelectorAll('.simdorok .subbtn')];
+  const panels=[...document.querySelectorAll('.simdorok .subpanel')];
+  function show(name){
+    btns.forEach(b=>{const on=b.dataset.sub===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    panels.forEach(p=>p.classList.toggle('on',p.id==='sub-'+name));
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
+  function fromHash(){
+    const h=location.hash.slice(1);
+    if(['chimuk','ohaeng'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
