@@ -167,7 +167,12 @@ nav ul li{white-space:nowrap}
 .beop .kwansu{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px;font-family:'Pretendard';font-weight:300;font-size:clamp(14px,3.5vw,16px);color:#2b2620}
 .beop .kwansu li{padding:8px 0;border-bottom:1px solid var(--line)}
 
-/* 수련 (궤도 연습 · 도초참) */
+/* 수련 (궤도 연습 · 도초참 · 단전 절도법 · 호흡) */
+.suryeon .subnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:0}
+.suryeon .subbtn{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px 14px;font-family:'Pretendard';font-size:13px;letter-spacing:.16em;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}
+.suryeon .subbtn.on{color:var(--ink);border-bottom-color:var(--ink)}
+.suryeon .subpanel{display:none}
+.suryeon .subpanel.on{display:block;animation:up .9s ease both}
 .suryeon .note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-family:'Pretendard';font-weight:300;font-size:clamp(13px,3.3vw,15px);line-height:1.95;color:var(--muted)}
 .suryeon .seonfig{position:relative;margin:34px 0 10px}
 .suryeon .seonfig img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
@@ -464,7 +469,15 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
   <div class="eyebrow">修 練</div>
   <h2 class="small">수련</h2>
 
-  <div class="kwedo" id="kwedo">
+  <div class="subnav" role="tablist">
+    <button type="button" class="subbtn on" role="tab" aria-selected="true" data-sub="kwedo">궤도 연습</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="chocham">도초참</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="jeoldo">단전 절도법</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="hoheup">호흡</button>
+  </div>
+
+  <div class="subpanel on kwedo" id="sub-kwedo">
+    <span id="kwedo" aria-hidden="true"></span>
     <h3 class="small" style="margin-top:36px">궤도 연습 1</h3>
     <p class="body">스타트에서 출발하여 원 궤도 위 ①~⑥ 순번을 차례로 따라 그립니다. 선이 닿는 자리마다 번호가 나타납니다.</p>
     <div class="kwedovid">
@@ -498,7 +511,8 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     </ul>
   </div>
 
-    <h3 class="small" style="margin-top:56px">도초참(稻草斬) 명칭과 의미</h3>
+  <div class="subpanel" id="sub-chocham">
+    <h3 class="small" style="margin-top:36px">도초참(稻草斬) 명칭과 의미</h3>
     <p class="body">稻草演斬, 心刀合一, 修身養性之功夫也</p>
     <p class="body muted">도초연참, 심도합일, 수신양성지공야</p>
     <p class="body">- 볏짚 단을 베기를 통해 마음과 刀가 하나가 되고, 이는 몸과 마음을 닦는 공부가 된다.</p>
@@ -548,8 +562,10 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       </div>
     </div>
     <p class="note">※ 流(흘릴 유)는 흘려서 베는 동작</p>
+  </div>
 
-    <h3 class="small" style="margin-top:56px">단전 절도법</h3>
+  <div class="subpanel" id="sub-jeoldo">
+    <h3 class="small" style="margin-top:36px">단전 절도법</h3>
     <p class="body muted">丹田絶刀法</p>
     <p class="body">도가(道家)에서 말하는 上, 中, 下 단전 가운데 대극청심류파는 하단전 만을 채택하고 있습니다.</p>
     <p class="body">구체적으로 배꼽 아래 한치 다섯푼 되는 곳에 힘을 주고 刀를 사용해야 연습의 효과가 극대화 됩니다.</p>
@@ -561,8 +577,10 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       <img id="seonvid-anim" src="seonbeop.webp" alt="단전 절도법 — 호흡을 정리하고 기합으로 세 번 내리치는 모습" hidden>
     </div>
     <p class="note">도중단에서 호흡을 정리한 뒤, 기합으로 세 번 내리칩니다.</p>
+  </div>
 
-    <h3 class="small" style="margin-top:56px">호흡(呼吸)</h3>
+  <div class="subpanel" id="sub-hoheup">
+    <h3 class="small" style="margin-top:36px">호흡(呼吸)</h3>
     <p class="body">- 대극청심류 &#39;운기호흡&#39;(運氣呼吸)법.</p>
     <p class="body">○ 기를 몰아 흐르게 하여 몸 전체를 감싸는 호흡법으로써 도(刀)를 휘두르기 전 기세를 운용하는 것이다.</p>
     <p class="body">1. 호마세(虎馬勢)를 취한다.<br>호마세는 기마자세 보다 무릎이 안으로 조여지는 형태로 방어적이면서 힘을 비축하는 의미가 있다.</p>
@@ -576,6 +594,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <p class="body">이때 입술은 굳게 다물고 혀끝은 입천정에 붙이고 코로만 들숨을 마셔야 한다. 두팔을 끝까지 뻗어 올리면 입술을 벌려서 끌어모았던 숨을 천천히 나누어서 내뱉고 두팔을 천천히 좌우로 벌려서 큰 원을 그리며 내려온다.</p>
     <p class="body">5. 다시 &#39;선인&#39; 상태로 돌아온다.<br>이 동작을 3회 반복 후 &#39;선인&#39; 상태에서 손등이 보이도록 손을 뒤집어 단전 아래로 눌러내렸다가 왼발 쪽으로 오른발 끌어 붙이며 두손바닥으로 단전을 감싸고 &#39;반안&#39;을 똑바로 뜨고 끝낸다.</p>
     <p class="note">※ 중련 단계 부터는 위 단계를 &#39;교차보&#39;로 행한다.<br>정련 단계 부터는 위 단계를 &#39;부교차보&#39;로 행한다.<br>단 처음 1회에 한해서 위 단계를 따른다.</p>
+  </div>
 </section>
 
 <span id="beop" class="anchor" aria-hidden="true"></span>
@@ -1301,6 +1320,22 @@ document.addEventListener('click',e=>{
   if(!menuPanel.hidden && !menuPanel.contains(e.target) && !menuBtn.contains(e.target))setMenu(false);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* ---------- 수련: 궤도 연습 · 도초참 · 단전 절도법 · 호흡 ---------- */
+(function(){
+  const btns=[...document.querySelectorAll('.suryeon .subbtn')];
+  const panels=[...document.querySelectorAll('.suryeon .subpanel')];
+  function show(name){
+    btns.forEach(b=>{const on=b.dataset.sub===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    panels.forEach(p=>p.classList.toggle('on',p.id==='sub-'+name));
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
+  function fromHash(){
+    const h=location.hash.slice(1);
+    if(['kwedo','chocham','jeoldo','hoheup'].includes(h))show(h);
+  }
+  addEventListener('hashchange',fromHash);fromHash();
+})();
 
 /* ---------- 법: 예도법 · 혈진법 · 보법 ---------- */
 (function(){
