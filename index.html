@@ -208,7 +208,10 @@ nav ul li{white-space:nowrap}
 .simdorok .poem-listen:hover{color:var(--ink);border-color:var(--ink)}
 .simdorok .poem-listen:active{transform:scale(.97)}
 .simdorok .poem-listen.on{color:var(--ink);border-color:var(--ink);background:rgba(251,248,240,.82)}
-.simdorok .poem-card>.poem-listen{margin:0 0 34px}
+.simdorok .poem-head{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 36px}
+.simdorok .poem-head .poem-title{margin:0}
+.simdorok .poem-head .poem-listen{margin:0;min-height:32px;padding:0 12px;gap:5px;font-size:11px;letter-spacing:.08em;flex:none}
+.simdorok .poem-head .poem-listen .ico{font-size:9px}
 .simdorok .gyeongeon-card .poem-stanza{font-size:clamp(16.5px,3.9vw,19px);line-height:1.85;margin-bottom:26px}
 .simdorok .gyeongeon-card .poem-stanza .elem{font-family:'Hahmlet',serif;font-size:clamp(17px,4.1vw,20px);font-weight:600;letter-spacing:.05em;color:var(--ink);margin-bottom:6px}
 /* 낭독을 따라 읽는 절: 나머지는 살짝 죽인 먹빛, 지금 절은 진한 먹빛과 부드러운 번짐(글자 크기·배치는 그대로) */
@@ -1133,8 +1136,10 @@ section[id]{scroll-margin-top:64px}
 
   <div class="subpanel on" id="sub-chimuk">
     <article class="poem-card">
-      <button type="button" class="poem-listen" data-audio="chimuk" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
-      <h3 class="poem-title">침묵심검</h3>
+      <div class="poem-head">
+        <h3 class="poem-title">침묵심검</h3>
+        <button type="button" class="poem-listen" data-audio="chimuk" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
+      </div>
       <p class="poem-stanza">그대의 기운은 산맥처럼 우뚝하고,<br>숨결은 바다처럼 깊어<br>만리의 바람을 흔든다.</p>
       <p class="poem-stanza">겨루지 않아도 이미 강약은 드러나고,<br>싸우지 않아도 승부는 스스로 갈린다.</p>
       <p class="poem-stanza">참된 무도인은<br>피를 묻히지 않고도 세상을 제압하며,<br>칼을 뽑지 않고도 정의를 세운다.</p>
@@ -1147,8 +1152,10 @@ section[id]{scroll-margin-top:64px}
 
   <div class="subpanel" id="sub-ohaeng">
     <article class="poem-card">
-      <button type="button" class="poem-listen" data-audio="ohaeng" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
-      <h3 class="poem-title">五行歌</h3>
+      <div class="poem-head">
+        <h3 class="poem-title">五行歌</h3>
+        <button type="button" class="poem-listen" data-audio="ohaeng" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
+      </div>
       <p class="poem-stanza"><span class="elem">木</span>푸른 가지 돋아나듯<br>내 발끝도 피어난다.<br>한 줄기 바람 속에<br>새벽빛이 스민다.</p>
       <p class="poem-stanza"><span class="elem">火</span>불꽃처럼 타오른다.<br>호마세 기합소리<br>섬광 같은 찰나에도<br>심장은 붉게 뛴다.</p>
       <p class="poem-stanza"><span class="elem">土</span>들 위에 발을 두니<br>흔들림은 간데없고<br>묵묵한 흙기운이<br>검체를 감싼다.</p>
@@ -1160,8 +1167,10 @@ section[id]{scroll-margin-top:64px}
 
   <div class="subpanel" id="sub-gyeongeon">
     <article class="poem-card gyeongeon-card">
-      <button type="button" class="poem-listen" data-audio="gyeongeon" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
-      <h3 class="poem-title">검도 격언</h3>
+      <div class="poem-head">
+        <h3 class="poem-title">검도 격언</h3>
+        <button type="button" class="poem-listen" data-audio="gyeongeon" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
+      </div>
       <p class="poem-stanza"><span class="elem">1. 일도일격 (一刀一擊)</span>한 번의 칼에 모든 힘을 담아 단 한 번에 공격함.</p>
       <p class="poem-stanza"><span class="elem">2. 심검일치 (心劍一致)</span>마음과 칼이 하나로 통함.</p>
       <p class="poem-stanza"><span class="elem">3. 속결단검 (速決斷劍)</span>빠르고 단호하게 베는 기술</p>
