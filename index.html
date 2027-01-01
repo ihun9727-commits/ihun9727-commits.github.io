@@ -208,6 +208,14 @@ nav ul li{white-space:nowrap}
 .simdorok .poem-listen:hover{color:var(--ink);border-color:var(--ink)}
 .simdorok .poem-listen:active{transform:scale(.97)}
 .simdorok .poem-listen.on{color:var(--ink);border-color:var(--ink);background:rgba(251,248,240,.82)}
+/* 낭독을 따라 읽는 절: 나머지는 살짝 죽인 먹빛, 지금 절은 진한 먹빛과 부드러운 번짐(글자 크기·배치는 그대로) */
+.simdorok .poem-title,.simdorok .poem-stanza,.simdorok .poem-sign,.simdorok .poem-stanza .elem{transition:color .5s ease,text-shadow .5s ease}
+.simdorok .poem-card.reading .poem-title{color:rgba(18,16,14,.58)}
+.simdorok .poem-card.reading .poem-stanza{color:rgba(43,38,32,.66)}
+.simdorok .poem-card.reading .poem-stanza .elem{color:rgba(18,16,14,.5)}
+.simdorok .poem-card.reading .poem-sign{color:rgba(107,97,84,.72)}
+.simdorok .poem-card.reading .speaking{color:#0b0a08;text-shadow:0 0 18px rgba(18,16,14,.26),0 0 3px rgba(18,16,14,.12)}
+.simdorok .poem-card.reading .poem-stanza.speaking .elem{color:#0b0a08}
 
 #myeongching-sec .names{list-style:none;margin:30px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(15px,3.8vw,17px);color:var(--ink)}
 #myeongching-sec .names li{padding:11px 0;border-bottom:1px solid var(--line)}
@@ -1613,7 +1621,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   const panels=[...document.querySelectorAll('.simdorok .subpanel')];
   const listen=[...document.querySelectorAll('.simdorok .poem-listen')];
   const SRC={chimuk:'chimuk.mp3',ohaeng:'ohaeng.mp3'};
+  /* 낭독 음원(최종본)에서 잰 절 시작 시각(초): 카드 안 .poem-title → .poem-stanza… → .poem-sign 순서와 1:1 */
+  const CUES={
+    chimuk:[0,2.07,9.25,15.30,22.15,27.15,29.35,34.10],
+    ohaeng:[0,2.83,14.86,25.79,35.82,46.34,56.46]
+  };
   let audio=null, cur=null;
+  let card=null, segs=[], cue=[], idx=-1, ticker=null, userHold=0;
+  /* 손으로 화면을 넘겨 보는 중에는 잠시 따라가지 않는다(다음 절로 바뀔 때 다시 따라감) */
+  function noteHold(){ if(cur) userHold=Date.now(); }
+  addEventListener('wheel',noteHold,{passive:true});
+  addEventListener('touchmove',noteHold,{passive:true});
+  addEventListener('keydown',e=>{ if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key)) noteHold(); });
   function setLabel(b,on){
     b.classList.toggle('on',on);
     b.setAttribute('aria-pressed',on?'true':'false');
@@ -1621,22 +1640,54 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
     if(ico)ico.textContent=on?'❚❚':'▶';
     if(lab)lab.textContent=on?'멈추기':'낭독 듣기';
   }
+  function clearFollow(){
+    if(ticker){clearInterval(ticker);ticker=null;}
+    if(card)card.classList.remove('reading');
+    segs.forEach(el=>el.classList.remove('speaking'));
+    card=null;segs=[];cue=[];idx=-1;
+  }
+  function follow(i){
+    const el=segs[i]; if(!el) return;
+    if(Date.now()-userHold<2500) return;
+    try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+  }
+  function step(){
+    if(!audio||!cur||!segs.length||cue.length!==segs.length) return;
+    const t=audio.currentTime||0;
+    let i=0;
+    for(let k=0;k<cue.length;k++){ if(t>=cue[k]) i=k; else break; }
+    if(i===idx) return;
+    idx=i;
+    segs.forEach((el,k)=>el.classList.toggle('speaking',k===i));
+    follow(i);
+  }
   function stopListen(){
     if(audio){audio.pause();try{audio.currentTime=0}catch(e){}}
     if(cur){setLabel(cur,false);cur=null;}
+    clearFollow();
   }
   listen.forEach(b=>b.addEventListener('click',()=>{
     if(cur===b){stopListen();return;}
     stopListen();
-    const src=SRC[b.dataset.audio]; if(!src)return;
+    const key=b.dataset.audio, src=SRC[key]; if(!src)return;
     if(!audio){
       audio=new Audio(); audio.preload='none';
-      audio.addEventListener('ended',()=>{if(cur){setLabel(cur,false);cur=null;}});
-      audio.addEventListener('error',()=>{if(cur){setLabel(cur,false);cur=null;}});
+      audio.addEventListener('ended',()=>{if(cur){setLabel(cur,false);cur=null;}clearFollow();});
+      audio.addEventListener('error',()=>{if(cur){setLabel(cur,false);cur=null;}clearFollow();});
     }
     audio.src=src; cur=b; setLabel(b,true);
+    card=b.closest('.poem-card');
+    if(card){
+      segs=[...card.querySelectorAll('.poem-title,.poem-stanza,.poem-sign')];
+      cue=(CUES[key]||[]).slice();
+      if(cue.length&&cue.length===segs.length){
+        card.classList.add('reading'); idx=-1;
+        ticker=setInterval(step,160);
+        step();
+      }
+    }
     const p=audio.play();
-    if(p&&p.catch)p.catch(()=>{if(cur===b){setLabel(b,false);cur=null;}});
+    if(p&&p.catch)p.catch(()=>{if(cur===b){setLabel(b,false);cur=null;clearFollow();}});
   }));
   function show(name){
     btns.forEach(b=>{const on=b.dataset.sub===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
