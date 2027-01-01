@@ -183,6 +183,10 @@ nav ul li{white-space:nowrap}
 .suryeon .kwansu li{padding:8px 0;border-bottom:1px solid var(--line)}
 .suryeon .seonvid{margin:22px auto 6px;max-width:420px}
 .suryeon .seonvid video,.suryeon .seonvid img{width:100%;height:auto;display:block;border-radius:4px;background:#000}
+.suryeon .seonsound-wrap{text-align:center;margin-top:12px}
+.suryeon .seonsound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fbf8f0;color:var(--ink);font-family:'Pretendard',sans-serif;font-size:14px;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.suryeon .seonsound[hidden]{display:none}
+.suryeon .seonsound:active{transform:scale(.97)}
 .suryeon .chocham-box{margin-top:34px}
 
 #myeongching-sec .names{list-style:none;margin:30px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(15px,3.8vw,17px);color:var(--ink)}
@@ -576,6 +580,8 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       <video id="seonvid-video" src="seonbeop.mp4" poster="seonbeop-poster.jpg" controls playsinline loop preload="metadata" aria-label="단전 절도법 — 호흡을 정리하고 기합으로 세 번 내리치는 영상"></video>
       <img id="seonvid-anim" src="seonbeop.webp" alt="단전 절도법 — 호흡을 정리하고 기합으로 세 번 내리치는 모습" hidden>
     </div>
+    <div class="seonsound-wrap"><button type="button" id="seonvid-sound" class="seonsound" hidden><span aria-hidden="true">🔊</span><span id="seonvid-sound-label">기합 소리와 함께 보기</span></button></div>
+    <audio id="seonvid-audio" src="seonbeop.mp3" preload="none"></audio>
     <p class="note">도중단에서 호흡을 정리한 뒤, 기합으로 세 번 내리칩니다.</p>
   </div>
 
@@ -1833,10 +1839,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 (function(){
   var v=document.getElementById('seonvid-video'), im=document.getElementById('seonvid-anim');
   if(!v||!im) return;
-  function fb(){ if(im.hidden){ im.hidden=false; v.style.display='none'; } }
+  var btn=document.getElementById('seonvid-sound'), au=document.getElementById('seonvid-audio'), lab=document.getElementById('seonvid-sound-label');
+  function fb(){ if(im.hidden){ im.hidden=false; v.style.display='none'; if(btn) btn.hidden=false; } }
   v.addEventListener('error', fb);
   v.querySelectorAll('source').forEach(function(s){ s.addEventListener('error', fb); });
   setTimeout(function(){ if(v.networkState===3 || v.error) fb(); }, 1500);
+  if(!btn||!au) return;
+  btn.addEventListener('click', function(){
+    if(!au.paused){ au.pause(); au.currentTime=0; if(lab) lab.textContent='기합 소리와 함께 보기'; return; }
+    var fresh=im.cloneNode(false);
+    fresh.hidden=false;
+    im.parentNode.replaceChild(fresh, im);
+    im=fresh;
+    try{ au.currentTime=0; }catch(e){}
+    var p=au.play();
+    if(p&&p.catch) p.catch(function(){});
+    if(lab) lab.textContent='기합 소리 멈추기';
+  });
+  au.addEventListener('ended', function(){ if(lab) lab.textContent='기합 소리와 함께 보기'; });
 })();
 </script>
 </body>
