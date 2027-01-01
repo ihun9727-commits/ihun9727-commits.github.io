@@ -188,8 +188,8 @@ nav ul li{white-space:nowrap}
 .suryeon .seonsound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fbf8f0;color:var(--ink);font-family:'Pretendard',sans-serif;font-size:14px;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .suryeon .seonsound[hidden]{display:none}
 .suryeon .seonsound:active{transform:scale(.97)}
-#myeongching-sec .ipsinvid{margin:26px auto 6px;max-width:420px}
-#myeongching-sec .ipsinvid video,#myeongching-sec .ipsinvid img{width:100%;height:auto;display:block;border-radius:4px;background:#000}
+.beop .ipsinvid{margin:26px auto 6px;max-width:420px}
+.beop .ipsinvid video,.beop .ipsinvid img{width:100%;height:auto;display:block;border-radius:4px;background:#000}
 .suryeon .chocham-box{margin-top:34px}
 
 /* 청심도록 (淸心刀錄) */
@@ -707,6 +707,7 @@ section[id]{scroll-margin-top:64px}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="doyeongching">刀의 명칭</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="banghyang">刀의 방향 명칭</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="akgeom">악검</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="ipsinjeon">입신전</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -855,6 +856,16 @@ section[id]{scroll-margin-top:64px}
     <p class="body">왼손은 다섯 손가락 중에서 하삼지(下三指)로 움켜 잡아야 하는데 그 가운데 중지(中指)에 힘이 상대적으로 덜 들어가야 한다.</p>
     <p class="body">이것은 활(弓)의 줌통을 잡는 방법과 매우 흡사하다. 보통 활(弓)의 줌통을 잡을 때 검지(頭指) 손가락을 다른 손가락과 따로 분리 시키듯 도병(刀柄) 역시 활(弓)과 같은 원리로 잡아야 한다. 오른손(右手) 또한 왼손(左手)과 같은 원리로 잡는데 다만 왼손에 비해서 힘을 주는듯 마는듯 비중을 줄여야 한다.</p>
     <p class="body">손가락과 손 전체의 모양이 갖춰졌으면 이제 왼손목을 음각(陰角)으로, 동시에 오른손목을 양각(陽角)으로 적당한 힘을 주어 회전 시키면 도(刀)를 사용할 준비가 된것이다.</p>
+  </div>
+  <div class="subpanel ipsinjeon" id="sub-ipsinjeon">
+  <h3 class="small" style="margin-top:36px">‘타류’ 입신 자세 와 ‘대극청심류 입신전’ 자세</h3>
+  <p class="body">검도에서는 ‘입신’(入身)이라는 말은 주로 상대방의 공격 거리 안으로 몸이 들어가는 움직임을 말합니다. 단순히 찌름이나 타격하는 것이 아니라 상대의 기세를 무너뜨리며 주도권을 잡는 전법을 말합니다.</p>
+  <p class="body">이제부터 편의상으로 ‘전우후좌보’ 입신전 자세를 ‘타류입신’으로 또 대극도 입신전 자세를 ‘대극청심류입신’으로 통칭 하겠습니다.</p>
+  <div class="ipsinvid">
+    <video id="ipsinvid-video" src="ipsin-jeonhwan.mp4" poster="ipsin-jeonhwan-poster.jpg" controls playsinline loop preload="metadata" aria-label="대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 영상"></video>
+    <img id="ipsinvid-anim" src="ipsin-jeonhwan.webp" alt="대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 모습" hidden width="360" height="640">
+  </div>
+  <p class="note">대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 모습.</p>
   </div>
 
 </section>
@@ -1035,15 +1046,6 @@ section[id]{scroll-margin-top:64px}
     <li>도지좌 <em>(刀地左)</em></li>
     <li>도지정하 <em>(刀地正下)</em></li>
   </ul>
-
-  <h3 class="small" style="margin-top:56px">‘타류’ 입신 자세 와 ‘대극청심류 입신전’ 자세</h3>
-  <p class="body">검도에서는 ‘입신’(入身)이라는 말은 주로 상대방의 공격 거리 안으로 몸이 들어가는 움직임을 말합니다. 단순히 찌름이나 타격하는 것이 아니라 상대의 기세를 무너뜨리며 주도권을 잡는 전법을 말합니다.</p>
-  <p class="body">이제부터 편의상으로 ‘전우후좌보’ 입신전 자세를 ‘타류입신’으로 또 대극도 입신전 자세를 ‘대극청심류입신’으로 통칭 하겠습니다.</p>
-  <div class="ipsinvid">
-    <video id="ipsinvid-video" src="ipsin-jeonhwan.mp4" poster="ipsin-jeonhwan-poster.jpg" controls playsinline loop preload="metadata" aria-label="대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 영상"></video>
-    <img id="ipsinvid-anim" src="ipsin-jeonhwan.webp" alt="대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 모습" hidden width="360" height="640">
-  </div>
-  <p class="note">대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 모습.</p>
 
   <h3 class="small" style="margin-top:56px">보법(步法)의 명칭</h3>
   <p class="body">사람은 누구나 걸음을 쓰므로, 걸음에서 쓰고 있는 보법의 명칭부터 알아봅니다. 대극도가 다른 검도 단체와 구분되는 특징은 도법(刀法)의 순서와 행동 명령어가 보(步)를 우선하여 만들어졌다는 데 있습니다.</p>
@@ -1649,7 +1651,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang','akgeom'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang','akgeom','ipsinjeon'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
