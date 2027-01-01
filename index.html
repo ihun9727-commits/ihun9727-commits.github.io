@@ -578,6 +578,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="tagyeok">타격부위</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="doyeongching">刀의 명칭</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="banghyang">刀의 방향 명칭</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="akgeom">악검</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -718,6 +719,14 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <h3 class="small" style="margin-top:36px">3.</h3>
     <p class="body">방어 동작의 경우 나의 '눈'을 기준으로 구분한다.</p>
 
+  </div>
+
+  <div class="subpanel akgeom" id="sub-akgeom">
+    <h3 class="small" style="margin-top:36px">악검(握劍) … 검을 올바르게 잡는 법.</h3>
+    <p class="body">오른손(右手)을 도연(刀緣)에 왼손(左手)을 도미연(刀尾緣) 쪽으로, 다시 말해서 오른손이 앞 쪽으로 왼손을 뒤쪽으로 위치 시킨다. 이런 경우 흔히들 오른손에 힘이 들어갈 확률이 높은데 도병(刀柄)을 잡을 때에는 왼손(左手)에 힘의 비중을 더 실어야 한다.</p>
+    <p class="body">왼손은 다섯 손가락 중에서 하삼지(下三指)로 움켜 잡아야 하는데 그 가운데 중지(中指)에 힘이 상대적으로 덜 들어가야 한다.</p>
+    <p class="body">이것은 활(弓)의 줌통을 잡는 방법과 매우 흡사하다. 보통 활(弓)의 줌통을 잡을 때 검지(頭指) 손가락을 다른 손가락과 따로 분리 시키듯 도병(刀柄) 역시 활(弓)과 같은 원리로 잡아야 한다. 오른손(右手) 또한 왼손(左手)과 같은 원리로 잡는데 다만 왼손에 비해서 힘을 주는듯 마는듯 비중을 줄여야 한다.</p>
+    <p class="body">손가락과 손 전체의 모양이 갖춰졌으면 이제 왼손목을 음각(陰角)으로, 동시에 오른손목을 양각(陽角)으로 적당한 힘을 주어 회전 시키면 도(刀)를 사용할 준비가 된것이다.</p>
   </div>
 
 </section>
@@ -1289,7 +1298,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang','akgeom'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
