@@ -712,6 +712,7 @@ section[id]{scroll-margin-top:64px}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="banghyang">刀의 방향 명칭</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="akgeom">악검</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="ipsinjeon">입신전</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="docheokchaksin">도척착신</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -872,6 +873,16 @@ section[id]{scroll-margin-top:64px}
   <div class="ipsinvid-sound-wrap"><button type="button" id="ipsinvid-sound" class="ipsinvid-sound" hidden><span aria-hidden="true">🔊</span><span id="ipsinvid-sound-label">바람 소리와 함께 보기</span></button></div>
   <audio id="ipsinvid-audio" src="ipsin-jeonhwan.mp3" preload="none"></audio>
   <p class="note">대극청심류 입신전 자세 — 刀가 반대 방향으로 전환되는 모습.</p>
+  </div>
+  <div class="subpanel docheokchaksin" id="sub-docheokchaksin">
+  <h3 class="small" style="margin-top:36px">刀脊着身 (도척착신)의 종류와 쓰임</h3>
+  <p class="body muted">(칼등을 몸에 붙임)</p>
+  <p class="body"><b>① 刀脊擊刺 · 도척격자</b><br>‘도척격자’란 기의 윗등 부분을 받들거나 ‘도척압자’는 기의 윗등 부분을 누르고 손바닥을 붙여서 찌름.</p>
+  <p class="body"><b>② 刀脊背後 · 도척배후</b><br>기를 등뒤로 완전히 넘겨 붙이는 행위. ‘일도양단’ 가장 큰 힘을 기에 싣는다.</p>
+  <p class="body"><b>③ 左刀脊受 · 좌도척수</b><br>왼손으로 기의 윗등 부분을 밑에서 받드는 행위. 주로 ‘찌름’에서 쓰인다.</p>
+  <p class="body"><b>④ 右刀脊受 · 우도척수</b><br>오른손 바닥으로 기의 윗등을 누르는 행위로써 주로 상대의 刀를 제압하는 과정에서 쓰인다.</p>
+  <p class="body"><b>⑤ 刀脊左肩 · 도척좌견</b><br>기의 윗등 부분을 왼쪽 어깨 위에 붙여서 ‘우하참’ 하게 되면 짧은 거리에서 강력한 힘이 만들어진다. 칼로 벤다는 생각을 버리고 몸으로 ‘벤다’는 생각이 중요하다.</p>
+  <p class="body"><b>⑥ 刀脊右肩 · 도척우견</b><br>本人은 오른손을 주로 사용하므로 刀를 ‘좌견’보다 ‘우견’ 위에 올리는 자세가 편한데 단지 반대자세 만으로 끝나는 것이 아니라 자신이 편한 자세에서 다음 자세가 만들어진다.</p>
   </div>
 
 </section>
@@ -1657,7 +1668,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang','akgeom','ipsinjeon'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang','akgeom','ipsinjeon','docheokchaksin'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
