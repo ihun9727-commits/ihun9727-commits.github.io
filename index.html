@@ -341,7 +341,9 @@ footer{background:var(--ink);color:#7c7365;text-align:center;padding:40px 24px c
 footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
 
 /* ---------- board (공지 · 자료실 · 게시판) ---------- */
-.anchor{display:block;height:0;visibility:hidden}
+.anchor{display:block;height:0;visibility:hidden;scroll-margin-top:64px}
+section[id]{scroll-margin-top:64px}
+#simdorok-sec{padding-top:64px}
 .b-tabs{display:flex;margin-top:30px;border-bottom:1px solid var(--line)}
 .b-tab{flex:1;min-height:48px;padding:10px 6px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:'Hahmlet',serif;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,border-color .25s}
 .b-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--seal)}
@@ -1510,9 +1512,30 @@ function revealNow(){
   });
   if(location.hash){
     const t=document.querySelector(location.hash);
-    if(t){(t.closest('section')||t).classList.add('on');}
+    if(t){
+      const sec=t.closest('section')||(t.classList.contains('anchor')?t.nextElementSibling:null)||t;
+      if(sec) sec.classList.add('on');
+    }
   }
 }
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');
+    if(!id||id==='#'||id==='#notice'||id==='#board')return;
+    const t=document.querySelector(id);
+    if(!t)return;
+    const sec=t.closest('section')||(t.classList.contains('anchor')?t.nextElementSibling:null)||t;
+    if(sec){
+      sec.classList.add('on');
+      if(id==='#simdorok'){
+        e.preventDefault();
+        history.pushState(null,'',id);
+        const y=Math.max(0,sec.getBoundingClientRect().top+window.scrollY-56);
+        window.scrollTo({top:y,behavior:'smooth'});
+      }
+    }
+  });
+});
 revealNow();
 addEventListener('hashchange',revealNow);
 addEventListener('load',()=>setTimeout(revealNow,300));
