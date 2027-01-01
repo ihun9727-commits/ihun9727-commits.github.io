@@ -713,6 +713,7 @@ section[id]{scroll-margin-top:64px}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="akgeom">악검</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="ipsinjeon">입신전</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="docheokchaksin">도척착신</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="geumgye">금계독립세</button>
   </div>
 
   <div class="subpanel on yedo" id="sub-yedo">
@@ -883,6 +884,16 @@ section[id]{scroll-margin-top:64px}
   <p class="body"><b>④ 右刀脊受 · 우도척수</b><br>오른손 바닥으로 刀의 윗등을 누르는 행위로써 주로 상대의 刀를 제압하는 과정에서 쓰인다.</p>
   <p class="body"><b>⑤ 刀脊左肩 · 도척좌견</b><br>刀의 윗등 부분을 왼쪽 어깨 위에 붙여서 ‘우하참’ 하게 되면 짧은 거리에서 강력한 힘이 만들어진다. 칼로 벤다는 생각을 버리고 몸으로 ‘벤다’는 생각이 중요하다.</p>
   <p class="body"><b>⑥ 刀脊右肩 · 도척우견</b><br>本人은 오른손을 주로 사용하므로 刀를 ‘좌견’보다 ‘우견’ 위에 올리는 자세가 편한데 단지 반대자세 만으로 끝나는 것이 아니라 자신이 편한 자세에서 다음 자세가 만들어진다.</p>
+  </div>
+  <div class="subpanel geumgye" id="sub-geumgye">
+  <h3 class="small" style="margin-top:36px">金 鷄 獨 立 勢 · 금계독립세</h3>
+  <p class="body muted">“황금빛 닭이 홀로 서 있는 자세”</p>
+  <p class="body">자세설명 - “한쪽 다리를 들고 한 발로 균형을 잡는 자세이다. 태극권(太極拳)의 24식(式) 동작 중 하나를 잘 빌려져 있다.</p>
+  <p class="body">다른 무술에서는 한 발로 균형을 잡는 동작에 큰 의미를 두지만 대극류파 에서는 “도척좌우견”을 좀 더 극대화 하는 방안으로 자세의 의미를 부여한다.</p>
+  <p class="body">- 올린 다리를 지면에 내딛는 순간 어깨위에 올려진 刀가 몸전체에 힘을 받아 싣고 내려 칠때 두팔의 힘만으로는 불가항력 한 강력함을 알게 된다.</p>
+  <figure class="seonfig">
+    <img src="geumgye-dongripse.png" alt="대극무사 금계독립세 — 오른 무릎을 들어 올리고 왼발 끝으로 서서 刀를 눈높이까지 세워 들고 있는 모습" loading="lazy" width="864" height="1152">
+  </figure>
   </div>
 
 </section>
@@ -1668,7 +1679,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang','akgeom','ipsinjeon','docheokchaksin'].includes(h))show(h);
+    if(['yedo','hyeoljin','bobeop','wise','seonbeop','eumpaseong','tagyeok','doyeongching','banghyang','akgeom','ipsinjeon','docheokchaksin','geumgye'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
