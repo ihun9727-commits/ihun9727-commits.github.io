@@ -204,6 +204,10 @@ nav ul li{white-space:nowrap}
 .simdorok .poem-stanza .elem{display:block;font-family:'Hahmlet',serif;font-size:clamp(16px,3.6vw,19px);font-weight:500;letter-spacing:.2em;color:var(--ink);margin-bottom:6px}
 .simdorok .poem-sign{margin:38px 0 0;text-align:right;font-family:'SimdorokBrush','Nanum Brush Script','Hahmlet',serif;font-size:clamp(18px,4vw,21px);letter-spacing:.16em;color:var(--muted)}
 .simdorok .poem-sub{text-align:center;font-family:'Pretendard',sans-serif;font-weight:300;font-size:14px;color:var(--muted);margin-top:10px}
+.simdorok .poem-listen{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:28px 0 0;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:rgba(251,248,240,.5);color:var(--muted);font-family:'Pretendard',sans-serif;font-weight:400;font-size:13px;letter-spacing:.14em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s,border-color .3s,background .3s}
+.simdorok .poem-listen:hover{color:var(--ink);border-color:var(--ink)}
+.simdorok .poem-listen:active{transform:scale(.97)}
+.simdorok .poem-listen.on{color:var(--ink);border-color:var(--ink);background:rgba(251,248,240,.82)}
 
 #myeongching-sec .names{list-style:none;margin:30px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(15px,3.8vw,17px);color:var(--ink)}
 #myeongching-sec .names li{padding:11px 0;border-bottom:1px solid var(--line)}
@@ -1123,6 +1127,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       <p class="poem-stanza">마음속 刀를 닦아라.</p>
       <p class="poem-stanza">우주의 이치를 품고<br>인간의 길을 밝히는 장엄한 도(道)가 될지니…</p>
       <p class="poem-sign">李勳</p>
+      <button type="button" class="poem-listen" data-audio="chimuk" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
     </article>
   </div>
 
@@ -1135,6 +1140,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       <p class="poem-stanza"><span class="elem">金</span>강철 울림 들려오듯<br>내 마음은 굳건하고<br>날 선 칼끝 따라<br>하늘빛이 파랗구나.</p>
       <p class="poem-stanza"><span class="elem">水</span>강물은 흘러 흘러<br>비가 되어 돌아오니<br>내 거친 숨결 또한<br>바람되어 돌아오리.</p>
       <p class="poem-sign">이 훈</p>
+      <button type="button" class="poem-listen" data-audio="ohaeng" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
     </article>
   </div>
 </section>
@@ -1565,14 +1571,41 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 (function(){
   const btns=[...document.querySelectorAll('.simdorok .subbtn')];
   const panels=[...document.querySelectorAll('.simdorok .subpanel')];
+  const listen=[...document.querySelectorAll('.simdorok .poem-listen')];
+  const SRC={chimuk:'chimuk.mp3',ohaeng:'ohaeng.mp3'};
+  let audio=null, cur=null;
+  function setLabel(b,on){
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+    const ico=b.querySelector('.ico'), lab=b.querySelector('.lab');
+    if(ico)ico.textContent=on?'❚❚':'▶';
+    if(lab)lab.textContent=on?'멈추기':'낭독 듣기';
+  }
+  function stopListen(){
+    if(audio){audio.pause();try{audio.currentTime=0}catch(e){}}
+    if(cur){setLabel(cur,false);cur=null;}
+  }
+  listen.forEach(b=>b.addEventListener('click',()=>{
+    if(cur===b){stopListen();return;}
+    stopListen();
+    const src=SRC[b.dataset.audio]; if(!src)return;
+    if(!audio){
+      audio=new Audio(); audio.preload='none';
+      audio.addEventListener('ended',()=>{if(cur){setLabel(cur,false);cur=null;}});
+      audio.addEventListener('error',()=>{if(cur){setLabel(cur,false);cur=null;}});
+    }
+    audio.src=src; cur=b; setLabel(b,true);
+    const p=audio.play();
+    if(p&&p.catch)p.catch(()=>{if(cur===b){setLabel(b,false);cur=null;}});
+  }));
   function show(name){
     btns.forEach(b=>{const on=b.dataset.sub===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
     panels.forEach(p=>p.classList.toggle('on',p.id==='sub-'+name));
   }
-  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
+  btns.forEach(b=>b.addEventListener('click',()=>{stopListen();show(b.dataset.sub);}));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['chimuk','ohaeng'].includes(h))show(h);
+    if(['chimuk','ohaeng'].includes(h)){stopListen();show(h);}
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
