@@ -909,7 +909,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
 
   <div class="combo-box" id="chosik-combo">
     <h3 class="cb-title">초식 조합 경우의 수 (2·3·4동작)</h3>
-    <p class="cb-sub">호·표·용·랑·웅·갈·봉 중 같은 동물을 겹치지 않고 순서대로 조합했습니다.<br>봉(鳳)은 좌우 구분 없이 &#39;봉참&#39; 하나로 셉니다. 이름을 누르면 볏짚 단에 순서대로 그려집니다.</p>
+    <p class="cb-sub">호·표·용·랑·웅·갈 여섯 초식에 좌·우를 번갈아 붙이고, 같은 동물은 겹치지 않습니다.<br>봉(鳳)은 좌우 없이 &#39;봉참&#39; 하나이며, 맨 마지막 동작에만 들어갑니다.</p>
 
     <div class="cb-preview">
       <svg id="cb-stage" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 820" role="img" aria-label="선택한 초식 조합 도해">
@@ -929,9 +929,9 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     </div>
 
     <div class="cb-tabs" role="tablist" aria-label="동작 수 선택">
-      <button type="button" class="cb-tab on" data-k="2">2동작<small>144가지</small></button>
-      <button type="button" class="cb-tab" data-k="3">3동작<small>1,320가지</small></button>
-      <button type="button" class="cb-tab" data-k="4">4동작<small>9,600가지</small></button>
+      <button type="button" class="cb-tab on" data-k="2">2동작<small>72가지</small></button>
+      <button type="button" class="cb-tab" data-k="3">3동작<small>300가지</small></button>
+      <button type="button" class="cb-tab" data-k="4">4동작<small>960가지</small></button>
     </div>
 
     <div class="cb-filters" id="cb-filters" aria-label="첫 동작 동물 필터"></div>
@@ -2003,12 +2003,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 })();
 </script>
 <script>
-/* ---------- 초식 조합 경우의 수 (2·3·4동작, 합계 11,064) ---------- */
+/* ---------- 초식 조합 경우의 수 (2·3·4동작, 합계 1,332) ---------- */
 (function(){
   var box = document.getElementById('chosik-combo');
   if (!box) return;
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var ANIMALS = ['호','표','용','랑','웅','갈','봉'];
+  var ANIMALS = ['호','표','용','랑','웅','갈'];   // 봉(鳳)은 좌우 없이 맨 마지막 동작에만
   var COLORS = ['#b3242a', '#245b8f', '#2e6f40', '#7a5418'];
   var PAGE_SIZE = 60;
   var curK = 2, curFirst = '전체', curQ = '', curPage = 1, curList = [], curSel = ['좌호','우용'];
@@ -2017,25 +2017,25 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   function build(k) {
     if (cache[k]) return cache[k];
     var out = [];
-    function dfs(used, tokens) {
-      if (tokens.length === k) {
-        out.push({ tokens: tokens.slice(), name: tokens.join('') + '참', first: tokens[0].slice(-1) });
-        return;
-      }
+    function add(tokens) {
+      out.push({ tokens: tokens.slice(), name: tokens.join('') + '참', first: tokens[0].slice(-1) });
+    }
+    // 좌우를 번갈아 붙이고, 봉(鳳)은 칸이 하나 남았을 때만(맨 마지막 동작) 넣는다
+    function dfs(used, tokens, side) {
+      if (tokens.length === k) { add(tokens); return; }
+      if (tokens.length === k - 1) add(tokens.concat(['봉']));
       for (var i = 0; i < ANIMALS.length; i++) {
         var a = ANIMALS[i];
         if (used[a]) continue;
         used[a] = true;
-        if (a === '봉') {
-          tokens.push('봉'); dfs(used, tokens); tokens.pop();
-        } else {
-          tokens.push('좌' + a); dfs(used, tokens); tokens.pop();
-          tokens.push('우' + a); dfs(used, tokens); tokens.pop();
-        }
+        tokens.push(side + a);
+        dfs(used, tokens, side === '좌' ? '우' : '좌');
+        tokens.pop();
         used[a] = false;
       }
     }
-    dfs({}, []);
+    dfs({}, [], '좌');
+    dfs({}, [], '우');
     cache[k] = out;
     return out;
   }
