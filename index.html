@@ -230,19 +230,20 @@ nav ul li{white-space:nowrap}
 #choshik-sec .chosik-meta em{font-style:normal;color:var(--seal);font-weight:600;margin-right:6px}
 #choshik-sec .chosik-desc{font-family:'Pretendard';font-size:14px;color:#2b2620;margin-top:6px;line-height:1.75}
 /* ---------- 초식 경우의 수 탐색기 ---------- */
-#choshik-sec .combo-box{margin-top:36px;background:#f8f4e9;border:1px solid var(--line);padding:20px 16px 22px}
-#choshik-sec .combo-box .cb-title{font-family:'Hahmlet';font-size:18px;font-weight:600;color:var(--seal);letter-spacing:.06em;text-align:center}
-#choshik-sec .combo-box .cb-sub{font-family:'Pretendard';font-size:12.5px;color:var(--muted);text-align:center;margin-top:4px;line-height:1.6}
-#choshik-sec .cb-preview{margin:16px auto 12px;max-width:340px;background:#fbf8f0;border:1px solid var(--line);padding:12px 10px 14px;text-align:center}
-#choshik-sec .cb-preview svg{width:100%;height:auto;display:block;margin:0 auto}
-#choshik-sec .cb-name{font-family:'Hahmlet';font-size:20px;font-weight:600;color:var(--ink);letter-spacing:.06em;margin-top:4px}
-#choshik-sec .cb-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:8px;font-family:'Pretendard';font-size:12.5px;color:#2b2620}
+#choshik-sec .combo-box{margin-top:30px;background:#f8f4e9;border:1px solid var(--line);padding:14px 12px 18px}
+#choshik-sec .combo-box .cb-title{font-family:'Hahmlet';font-size:16.5px;font-weight:600;color:var(--seal);letter-spacing:.06em;text-align:center}
+#choshik-sec .combo-box .cb-sub{font-family:'Pretendard';font-size:12px;color:var(--muted);text-align:center;margin-top:3px;line-height:1.5}
+#choshik-sec .cb-preview{position:sticky;top:58px;z-index:15;margin:10px auto 10px;max-width:440px;background:rgba(251,248,240,.97);backdrop-filter:blur(6px);border:1px solid var(--line);box-shadow:0 4px 14px rgba(18,16,14,.08);padding:8px 10px;display:flex;align-items:center;gap:12px}
+#choshik-sec .cb-preview svg{flex:0 0 132px;width:132px;height:auto;display:block}
+#choshik-sec .cb-preview-info{flex:1;min-width:0;text-align:left}
+#choshik-sec .cb-name{font-family:'Hahmlet';font-size:17px;font-weight:600;color:var(--ink);letter-spacing:.04em;line-height:1.3;word-break:keep-all}
+#choshik-sec .cb-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-family:'Pretendard';font-size:12px;color:#2b2620}
 #choshik-sec .cb-legend span{display:inline-flex;align-items:center;gap:4px}
-#choshik-sec .cb-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;font-style:normal}
-#choshik-sec .cb-actions{display:flex;justify-content:center;gap:8px;margin-top:10px}
-#choshik-sec .cb-act{appearance:none;-webkit-appearance:none;font-family:'Pretendard';font-size:12.5px;color:var(--ink);background:var(--paper);border:1px solid rgba(18,16,14,.22);border-radius:2px;padding:7px 14px;cursor:pointer}
+#choshik-sec .cb-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;font-style:normal}
+#choshik-sec .cb-actions{display:flex;gap:6px;margin-top:8px}
+#choshik-sec .cb-act{appearance:none;-webkit-appearance:none;font-family:'Pretendard';font-size:12px;color:var(--ink);background:var(--paper);border:1px solid rgba(18,16,14,.22);border-radius:2px;padding:6px 12px;cursor:pointer}
 #choshik-sec .cb-act:active{background:#e9e0cd}
-#choshik-sec .cb-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}
+#choshik-sec .cb-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
 #choshik-sec .cb-tab{appearance:none;-webkit-appearance:none;font-family:'Hahmlet';font-size:13.5px;color:var(--ink);background:var(--paper);border:1px solid rgba(18,16,14,.22);border-radius:2px;min-height:44px;padding:6px 4px;cursor:pointer}
 #choshik-sec .cb-tab small{display:block;font-family:'Pretendard';font-size:11px;color:var(--muted);margin-top:1px}
 #choshik-sec .cb-tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -921,10 +922,12 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
         <image href="chocham-jjipdan.png" xlink:href="chocham-jjipdan.png" x="0" y="0" width="760" height="820"/>
         <g id="cb-paths"></g>
       </svg>
-      <div class="cb-name" id="cb-name">좌호우용참</div>
-      <div class="cb-legend" id="cb-legend"></div>
-      <div class="cb-actions">
-        <button type="button" class="cb-act" id="cb-replay">다시 그리기</button>
+      <div class="cb-preview-info">
+        <div class="cb-name" id="cb-name">좌호우용참</div>
+        <div class="cb-legend" id="cb-legend"></div>
+        <div class="cb-actions">
+          <button type="button" class="cb-act" id="cb-replay">다시 그리기</button>
+        </div>
       </div>
     </div>
 
@@ -2073,12 +2076,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   var pathsG = document.getElementById('cb-paths');
   var nameEl = document.getElementById('cb-name');
   var legEl = document.getElementById('cb-legend');
+  var timers = [];
+
+  function clearTimers() {
+    while (timers.length) clearTimeout(timers.pop());
+  }
 
   function drawCombo(tokens, animate) {
+    clearTimers();
     curSel = tokens.slice();
     nameEl.textContent = tokens.join('') + '참';
     pathsG.innerHTML = '';
     legEl.innerHTML = '';
+    var STEP_DUR = 520;
+    var STEP_GAP = 140;
     tokens.forEach(function(tok, i) {
       var col = COLORS[i % COLORS.length];
       var g = stepGeom(tok, i);
@@ -2088,43 +2099,45 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
       sp.appendChild(document.createTextNode((i + 1) + ' ' + tokLabel(tok)));
       legEl.appendChild(sp);
 
-      var delay = animate ? i * 480 : 0;
+      var delay = animate ? (80 + i * (STEP_DUR + STEP_GAP)) : 0;
       if (g.cross) {
-        var cg = mk('g', { style: 'opacity:' + (animate ? 0 : 1) + ';transition:opacity .25s ease' });
+        var cg = mk('g', { style: 'opacity:' + (animate ? 0 : 1) + ';transition:opacity .28s ease' });
         cg.appendChild(mk('circle', { cx: g.cx, cy: g.cy, r: 28, fill: 'none', stroke: col, 'stroke-width': 6 }));
         var opts = { stroke: col, 'stroke-width': 5, 'stroke-linecap': 'round' };
         if (g.dotted) opts['stroke-dasharray'] = '6 6';
         cg.appendChild(mk('line', Object.assign({ x1: g.cx-22, y1: g.cy, x2: g.cx+22, y2: g.cy }, opts)));
         cg.appendChild(mk('line', Object.assign({ x1: g.cx, y1: g.cy-22, x2: g.cx, y2: g.cy+22 }, opts)));
         pathsG.appendChild(cg);
-        if (animate) setTimeout(function(){ cg.style.opacity = 1; }, delay);
+        if (animate) timers.push(setTimeout(function(){ cg.style.opacity = 1; }, delay));
       } else {
-        var p = mk('path', { d: g.d, fill: 'none', stroke: col, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+        var p = mk('path', { d: g.d, fill: 'none', stroke: col, 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
         pathsG.appendChild(p);
-        var a = g.arrow, ang = Math.atan2(a[3]-a[1], a[2]-a[0]), h = 30;
+        var a = g.arrow, ang = Math.atan2(a[3]-a[1], a[2]-a[0]), h = 32;
         var p1x = a[2] + h*Math.cos(ang + Math.PI + 0.45), p1y = a[3] + h*Math.sin(ang + Math.PI + 0.45);
         var p2x = a[2] + h*Math.cos(ang + Math.PI - 0.45), p2y = a[3] + h*Math.sin(ang + Math.PI - 0.45);
-        var ah = mk('path', { d: 'M ' + p1x + ' ' + p1y + ' L ' + a[2] + ' ' + a[3] + ' L ' + p2x + ' ' + p2y, fill: 'none', stroke: col, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'opacity:' + (animate ? 0 : 1) + ';transition:opacity .2s ease' });
+        var ah = mk('path', { d: 'M ' + p1x + ' ' + p1y + ' L ' + a[2] + ' ' + a[3] + ' L ' + p2x + ' ' + p2y, fill: 'none', stroke: col, 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'opacity:' + (animate ? 0 : 1) + ';transition:opacity .18s ease' });
         pathsG.appendChild(ah);
         if (animate && p.getTotalLength) {
           var len = p.getTotalLength();
           p.style.strokeDasharray = len;
           p.style.strokeDashoffset = len;
-          p.style.transition = 'stroke-dashoffset .45s ease-out';
-          setTimeout(function(){ p.style.strokeDashoffset = 0; }, delay);
-          setTimeout(function(){ ah.style.opacity = 1; }, delay + 380);
+          p.style.transition = 'none';
+          p.getBoundingClientRect();
+          p.style.transition = 'stroke-dashoffset ' + STEP_DUR + 'ms ease-out';
+          timers.push(setTimeout(function(){ p.style.strokeDashoffset = 0; }, delay));
+          timers.push(setTimeout(function(){ ah.style.opacity = 1; }, delay + STEP_DUR - 80));
         }
       }
       // 번호 원
       var bx = Math.max(30, Math.min(730, g.lx));
       var by = Math.max(30, Math.min(700, g.ly));
       var bg = mk('g', { style: 'opacity:' + (animate ? 0 : 1) + ';transition:opacity .2s ease' });
-      bg.appendChild(mk('circle', { cx: bx, cy: by, r: 22, fill: '#f8f4e9', stroke: col, 'stroke-width': 4 }));
-      var tx = mk('text', { x: bx, y: by + 9, 'text-anchor': 'middle', fill: col, 'font-size': 26, 'font-weight': 700, 'font-family': 'Pretendard,sans-serif' });
+      bg.appendChild(mk('circle', { cx: bx, cy: by, r: 24, fill: '#f8f4e9', stroke: col, 'stroke-width': 4 }));
+      var tx = mk('text', { x: bx, y: by + 9, 'text-anchor': 'middle', fill: col, 'font-size': 28, 'font-weight': 700, 'font-family': 'Pretendard,sans-serif' });
       tx.textContent = String(i + 1);
       bg.appendChild(tx);
       pathsG.appendChild(bg);
-      if (animate) setTimeout(function(){ bg.style.opacity = 1; }, delay);
+      if (animate) timers.push(setTimeout(function(){ bg.style.opacity = 1; }, delay));
     });
   }
 
