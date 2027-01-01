@@ -910,7 +910,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
 
   <div class="combo-box" id="chosik-combo">
     <h3 class="cb-title">초식 조합 경우의 수 (2·3·4동작)</h3>
-    <p class="cb-sub">호·표·용·랑·웅·갈 여섯 초식에 좌·우를 번갈아 붙이고, 같은 동물은 겹치지 않습니다.<br>봉(鳳)은 좌우 없이 &#39;봉참&#39; 하나이며, 맨 마지막 동작에만 들어갑니다.</p>
+    <p class="cb-sub">호·표·용·랑·웅·갈 여섯 초식에 좌·우를 번갈아 붙이고, 같은 동물은 겹치지 않습니다.<br>봉(鳳)은 좌우 없이 &#39;봉참&#39; 하나이며, 맨 마지막 동작에만 들어갑니다.<br>직선은 볏짚이 베이는 소리(촥), 곡선은 바람 소리(휙), 찌르기는 찌르는 소리(푹)가 순서대로 함께 납니다.</p>
 
     <div class="cb-preview">
       <svg id="cb-stage" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 820" role="img" aria-label="선택한 초식 조합 도해">
@@ -927,6 +927,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
         <div class="cb-legend" id="cb-legend"></div>
         <div class="cb-actions">
           <button type="button" class="cb-act" id="cb-replay">다시 그리기</button>
+          <button type="button" class="cb-act" id="cb-sound" aria-pressed="true">소리 켜짐</button>
         </div>
       </div>
     </div>
@@ -2100,6 +2101,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
     while (timers.length) clearTimeout(timers.pop());
   }
 
+  // 효과음: 직선 촥(베임) · 곡선 휙(바람) · 찌르기 푹
+  var soundOn = true;
+  function sfxType(tok) {
+    if (tok.indexOf('표') >= 0 || tok.indexOf('랑') >= 0) return 'whoosh';
+    if (tok.indexOf('갈') >= 0) return 'pierce';
+    return 'cut';
+  }
+  function playSfx(name) {
+    if (!soundOn) return;
+    try {
+      var a = new Audio(name + '.mp3');
+      a.volume = 0.9;
+      var p = a.play();
+      if (p && p.catch) p.catch(function(){});
+    } catch (e) {}
+  }
+
   function drawCombo(tokens, animate) {
     clearTimers();
     curSel = tokens.slice();
@@ -2118,6 +2136,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
       legEl.appendChild(sp);
 
       var delay = animate ? (80 + i * (STEP_DUR + STEP_GAP)) : 0;
+      if (animate) timers.push(setTimeout(function(){ playSfx(sfxType(tok)); }, delay));
       if (g.cross) {
         var cg = mk('g', { style: 'opacity:' + (animate ? 0 : 1) + ';transition:opacity .28s ease' });
         cg.appendChild(mk('circle', { cx: g.cx, cy: g.cy, r: 28, fill: 'none', stroke: col, 'stroke-width': 6 }));
@@ -2229,6 +2248,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   prevBtn.addEventListener('click', function(){ if (curPage > 1) { curPage--; refresh(); } });
   nextBtn.addEventListener('click', function(){ curPage++; refresh(); });
   document.getElementById('cb-replay').addEventListener('click', function(){ drawCombo(curSel, true); });
+  var sBtn = document.getElementById('cb-sound');
+  sBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    sBtn.textContent = soundOn ? '소리 켜짐' : '소리 꺼짐';
+    sBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  });
   dlBtn.addEventListener('click', function(){
     if (dlUrl) URL.revokeObjectURL(dlUrl);
     var txt = curList.map(function(it, i){ return (i+1) + '. ' + it.name; }).join('\n');
