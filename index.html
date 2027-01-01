@@ -229,6 +229,38 @@ nav ul li{white-space:nowrap}
 #choshik-sec .chosik-meta{font-family:'Hahmlet';font-size:14.5px;color:var(--ink);margin-top:10px;line-height:1.65}
 #choshik-sec .chosik-meta em{font-style:normal;color:var(--seal);font-weight:600;margin-right:6px}
 #choshik-sec .chosik-desc{font-family:'Pretendard';font-size:14px;color:#2b2620;margin-top:6px;line-height:1.75}
+/* ---------- 초식 경우의 수 탐색기 ---------- */
+#choshik-sec .combo-box{margin-top:36px;background:#f8f4e9;border:1px solid var(--line);padding:20px 16px 22px}
+#choshik-sec .combo-box .cb-title{font-family:'Hahmlet';font-size:18px;font-weight:600;color:var(--seal);letter-spacing:.06em;text-align:center}
+#choshik-sec .combo-box .cb-sub{font-family:'Pretendard';font-size:12.5px;color:var(--muted);text-align:center;margin-top:4px;line-height:1.6}
+#choshik-sec .cb-preview{margin:16px auto 12px;max-width:340px;background:#fbf8f0;border:1px solid var(--line);padding:12px 10px 14px;text-align:center}
+#choshik-sec .cb-preview svg{width:100%;height:auto;display:block;margin:0 auto}
+#choshik-sec .cb-name{font-family:'Hahmlet';font-size:20px;font-weight:600;color:var(--ink);letter-spacing:.06em;margin-top:4px}
+#choshik-sec .cb-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:8px;font-family:'Pretendard';font-size:12.5px;color:#2b2620}
+#choshik-sec .cb-legend span{display:inline-flex;align-items:center;gap:4px}
+#choshik-sec .cb-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;font-style:normal}
+#choshik-sec .cb-actions{display:flex;justify-content:center;gap:8px;margin-top:10px}
+#choshik-sec .cb-act{appearance:none;-webkit-appearance:none;font-family:'Pretendard';font-size:12.5px;color:var(--ink);background:var(--paper);border:1px solid rgba(18,16,14,.22);border-radius:2px;padding:7px 14px;cursor:pointer}
+#choshik-sec .cb-act:active{background:#e9e0cd}
+#choshik-sec .cb-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}
+#choshik-sec .cb-tab{appearance:none;-webkit-appearance:none;font-family:'Hahmlet';font-size:13.5px;color:var(--ink);background:var(--paper);border:1px solid rgba(18,16,14,.22);border-radius:2px;min-height:44px;padding:6px 4px;cursor:pointer}
+#choshik-sec .cb-tab small{display:block;font-family:'Pretendard';font-size:11px;color:var(--muted);margin-top:1px}
+#choshik-sec .cb-tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#choshik-sec .cb-tab.on small{color:rgba(242,236,224,.78)}
+#choshik-sec .cb-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#choshik-sec .cb-chip{appearance:none;-webkit-appearance:none;font-family:'Pretendard';font-size:12.5px;color:var(--ink);background:#fbf8f0;border:1px solid var(--line);border-radius:2px;padding:5px 10px;cursor:pointer}
+#choshik-sec .cb-chip.on{background:var(--seal);color:#fff;border-color:var(--seal)}
+#choshik-sec .cb-search{display:flex;gap:8px;margin-top:10px}
+#choshik-sec .cb-search input{flex:1;min-width:0;font-family:'Pretendard';font-size:13.5px;padding:9px 11px;border:1px solid rgba(18,16,14,.22);background:#fff;color:var(--ink);border-radius:2px}
+#choshik-sec .cb-info{font-family:'Pretendard';font-size:12px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#choshik-sec .cb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px;margin-top:10px}
+#choshik-sec .cb-item{appearance:none;-webkit-appearance:none;font-family:'Hahmlet';font-size:13.5px;color:var(--ink);background:#fbf8f0;border:1px solid var(--line);border-radius:2px;padding:9px 6px;min-height:42px;cursor:pointer;text-align:center;line-height:1.3;word-break:keep-all}
+#choshik-sec .cb-item:hover{background:#efe7d6}
+#choshik-sec .cb-item.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#choshik-sec .cb-pager{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px;font-family:'Pretendard';font-size:12.5px;color:var(--muted)}
+#choshik-sec .cb-pager button{appearance:none;-webkit-appearance:none;font-family:'Pretendard';font-size:12.5px;padding:7px 14px;background:var(--paper);border:1px solid rgba(18,16,14,.22);border-radius:2px;color:var(--ink);cursor:pointer}
+#choshik-sec .cb-pager button:disabled{opacity:.38;cursor:default}
+#choshik-sec .cb-step{transition:stroke-dashoffset .45s ease-out,opacity .25s ease}
 /* ---------- sections ---------- */
 section{padding:96px 24px;max-width:780px;margin:0 auto}
 .eyebrow{font-family:'Pretendard';font-size:11px;letter-spacing:.4em;color:var(--seal);margin-bottom:14px;font-weight:600;display:flex;align-items:center;gap:9px}
@@ -873,6 +905,49 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
     <p class="body">— 예를 들어 &quot;호&quot;와 &quot;용&quot;을 고른 다음 &#39;좌&#39;와 &#39;우&#39;를 붙이면 <b>&#39;좌호우용참&#39;</b>이 됩니다.</p>
     <img src="chosik-jwahouyongcham.png" alt="좌호우용참 예시 도해 — ① 좌호참, ② 우용참" loading="lazy">
     <p class="body"><b>＊</b> 보시는 바와 같이 간결한 언어로 어려운 몸동작을 해결합니다.</p>
+  </div>
+
+  <div class="combo-box" id="chosik-combo">
+    <h3 class="cb-title">초식 조합 경우의 수 (2·3·4동작)</h3>
+    <p class="cb-sub">호·표·용·랑·웅·갈·봉 중 같은 동물을 겹치지 않고 순서대로 조합했습니다.<br>봉(鳳)은 좌우 구분 없이 &#39;봉참&#39; 하나로 셉니다. 이름을 누르면 볏짚 단에 순서대로 그려집니다.</p>
+
+    <div class="cb-preview">
+      <svg id="cb-stage" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 820" role="img" aria-label="선택한 초식 조합 도해">
+        <g stroke="#282420" stroke-width="5" fill="none">
+          <line x1="362" y1="608" x2="362" y2="652"/>
+          <line x1="396" y1="608" x2="396" y2="652"/>
+        </g>
+        <line x1="246" y1="652" x2="510" y2="652" stroke="#000" stroke-width="8"/>
+        <image href="chocham-jjipdan.png" xlink:href="chocham-jjipdan.png" x="0" y="0" width="760" height="820"/>
+        <g id="cb-paths"></g>
+      </svg>
+      <div class="cb-name" id="cb-name">좌호우용참</div>
+      <div class="cb-legend" id="cb-legend"></div>
+      <div class="cb-actions">
+        <button type="button" class="cb-act" id="cb-replay">다시 그리기</button>
+      </div>
+    </div>
+
+    <div class="cb-tabs" role="tablist" aria-label="동작 수 선택">
+      <button type="button" class="cb-tab on" data-k="2">2동작<small>144가지</small></button>
+      <button type="button" class="cb-tab" data-k="3">3동작<small>1,320가지</small></button>
+      <button type="button" class="cb-tab" data-k="4">4동작<small>9,600가지</small></button>
+    </div>
+
+    <div class="cb-filters" id="cb-filters" aria-label="첫 동작 동물 필터"></div>
+    <div class="cb-search">
+      <input type="search" id="cb-q" placeholder="이름 검색 (예: 좌호, 봉, 우용)" aria-label="초식 이름 검색">
+    </div>
+    <div class="cb-info">
+      <span id="cb-count"></span>
+      <a id="cb-dl" class="cb-act" download="daegukdo-chosik-2.txt" href="#">현재 목록 저장 (.txt)</a>
+    </div>
+    <div class="cb-grid" id="cb-grid"></div>
+    <div class="cb-pager">
+      <button type="button" id="cb-prev">이전</button>
+      <span id="cb-page"></span>
+      <button type="button" id="cb-next">다음</button>
+    </div>
   </div>
 </section>
 
@@ -1925,6 +2000,214 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
     if(lab) lab.textContent='기합 소리 멈추기';
   });
   au.addEventListener('ended', function(){ if(lab) lab.textContent='기합 소리와 함께 보기'; });
+})();
+</script>
+<script>
+/* ---------- 초식 조합 경우의 수 (2·3·4동작, 합계 11,064) ---------- */
+(function(){
+  var box = document.getElementById('chosik-combo');
+  if (!box) return;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var ANIMALS = ['호','표','용','랑','웅','갈','봉'];
+  var COLORS = ['#b3242a', '#245b8f', '#2e6f40', '#7a5418'];
+  var PAGE_SIZE = 60;
+  var curK = 2, curFirst = '전체', curQ = '', curPage = 1, curList = [], curSel = ['좌호','우용'];
+  var cache = {};
+
+  function build(k) {
+    if (cache[k]) return cache[k];
+    var out = [];
+    function dfs(used, tokens) {
+      if (tokens.length === k) {
+        out.push({ tokens: tokens.slice(), name: tokens.join('') + '참', first: tokens[0].slice(-1) });
+        return;
+      }
+      for (var i = 0; i < ANIMALS.length; i++) {
+        var a = ANIMALS[i];
+        if (used[a]) continue;
+        used[a] = true;
+        if (a === '봉') {
+          tokens.push('봉'); dfs(used, tokens); tokens.pop();
+        } else {
+          tokens.push('좌' + a); dfs(used, tokens); tokens.pop();
+          tokens.push('우' + a); dfs(used, tokens); tokens.pop();
+        }
+        used[a] = false;
+      }
+    }
+    dfs({}, []);
+    cache[k] = out;
+    return out;
+  }
+
+  function stepGeom(tok, idx) {
+    // 볏짚 단(760x820) 위 동작 궤적. idx로 살짝 오프셋해 겹침을 줄인다.
+    var dy = (idx - 1) * 14;
+    if (tok === '좌호') return { d: 'M 570 ' + (125+dy) + ' L 200 ' + (475+dy), lx: 584, ly: 112+dy, arrow: [570,125+dy,200,475+dy] };
+    if (tok === '우호') return { d: 'M 190 ' + (125+dy) + ' L 560 ' + (475+dy), lx: 176, ly: 112+dy, arrow: [190,125+dy,560,475+dy] };
+    if (tok === '좌표') return { d: 'M 565 ' + (120+dy) + ' C 460 ' + (320+dy) + ', 310 ' + (470+dy) + ', 205 ' + (390+dy) + ' C 160 ' + (350+dy) + ', 170 ' + (245+dy) + ', 198 ' + (175+dy), lx: 582, ly: 108+dy, arrow: [182,225+dy,198,175+dy] };
+    if (tok === '우표') return { d: 'M 195 ' + (120+dy) + ' C 300 ' + (320+dy) + ', 450 ' + (470+dy) + ', 555 ' + (390+dy) + ' C 600 ' + (350+dy) + ', 590 ' + (245+dy) + ', 562 ' + (175+dy), lx: 178, ly: 108+dy, arrow: [578,225+dy,562,175+dy] };
+    if (tok === '좌용') return { d: 'M 560 ' + (485+dy) + ' L 200 ' + (135+dy), lx: 576, ly: 500+dy, arrow: [560,485+dy,200,135+dy] };
+    if (tok === '우용') return { d: 'M 200 ' + (485+dy) + ' L 560 ' + (135+dy), lx: 184, ly: 500+dy, arrow: [200,485+dy,560,135+dy] };
+    if (tok === '우랑') return { d: 'M 225 ' + (430+dy) + ' C 380 ' + (290+dy) + ', 535 ' + (130+dy) + ', 430 ' + (50+dy) + ' C 340 ' + (-10+dy) + ', 235 ' + (55+dy) + ', 265 ' + (165+dy) + ' C 295 ' + (265+dy) + ', 445 ' + (390+dy) + ', 555 ' + (495+dy), lx: 205, ly: 446+dy, arrow: [495,438+dy,555,495+dy] };
+    if (tok === '좌랑') return { d: 'M 535 ' + (430+dy) + ' C 380 ' + (290+dy) + ', 225 ' + (130+dy) + ', 330 ' + (50+dy) + ' C 420 ' + (-10+dy) + ', 525 ' + (55+dy) + ', 495 ' + (165+dy) + ' C 465 ' + (265+dy) + ', 315 ' + (390+dy) + ', 205 ' + (495+dy), lx: 555, ly: 446+dy, arrow: [265,438+dy,205,495+dy] };
+    if (tok === '좌웅') return { d: 'M 595 ' + (330+dy) + ' L 165 ' + (330+dy), lx: 616, ly: 330+dy, arrow: [595,330+dy,165,330+dy] };
+    if (tok === '우웅') return { d: 'M 165 ' + (330+dy) + ' L 595 ' + (330+dy), lx: 144, ly: 330+dy, arrow: [165,330+dy,595,330+dy] };
+    if (tok === '좌갈') return { cross: true, cx: 355, cy: 325 + dy, dotted: false, lx: 312, ly: 292 + dy };
+    if (tok === '우갈') return { cross: true, cx: 405, cy: 325 + dy, dotted: true, lx: 448, ly: 292 + dy };
+    // 봉
+    var dx = (idx % 2 === 0 ? 0 : 12);
+    return { d: 'M ' + (380+dx) + ' 55 L ' + (380+dx) + ' 555', lx: 380+dx, ly: 34, arrow: [380+dx,55,380+dx,555] };
+  }
+
+  function tokLabel(tok) {
+    return tok === '봉' ? '봉참' : tok + '참';
+  }
+
+  function mk(tag, attrs) {
+    var el = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  var pathsG = document.getElementById('cb-paths');
+  var nameEl = document.getElementById('cb-name');
+  var legEl = document.getElementById('cb-legend');
+
+  function drawCombo(tokens, animate) {
+    curSel = tokens.slice();
+    nameEl.textContent = tokens.join('') + '참';
+    pathsG.innerHTML = '';
+    legEl.innerHTML = '';
+    tokens.forEach(function(tok, i) {
+      var col = COLORS[i % COLORS.length];
+      var g = stepGeom(tok, i);
+      var sp = document.createElement('span');
+      var dot = document.createElement('i'); dot.style.background = col;
+      sp.appendChild(dot);
+      sp.appendChild(document.createTextNode((i + 1) + ' ' + tokLabel(tok)));
+      legEl.appendChild(sp);
+
+      var delay = animate ? i * 480 : 0;
+      if (g.cross) {
+        var cg = mk('g', { style: 'opacity:' + (animate ? 0 : 1) + ';transition:opacity .25s ease' });
+        cg.appendChild(mk('circle', { cx: g.cx, cy: g.cy, r: 28, fill: 'none', stroke: col, 'stroke-width': 6 }));
+        var opts = { stroke: col, 'stroke-width': 5, 'stroke-linecap': 'round' };
+        if (g.dotted) opts['stroke-dasharray'] = '6 6';
+        cg.appendChild(mk('line', Object.assign({ x1: g.cx-22, y1: g.cy, x2: g.cx+22, y2: g.cy }, opts)));
+        cg.appendChild(mk('line', Object.assign({ x1: g.cx, y1: g.cy-22, x2: g.cx, y2: g.cy+22 }, opts)));
+        pathsG.appendChild(cg);
+        if (animate) setTimeout(function(){ cg.style.opacity = 1; }, delay);
+      } else {
+        var p = mk('path', { d: g.d, fill: 'none', stroke: col, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+        pathsG.appendChild(p);
+        var a = g.arrow, ang = Math.atan2(a[3]-a[1], a[2]-a[0]), h = 30;
+        var p1x = a[2] + h*Math.cos(ang + Math.PI + 0.45), p1y = a[3] + h*Math.sin(ang + Math.PI + 0.45);
+        var p2x = a[2] + h*Math.cos(ang + Math.PI - 0.45), p2y = a[3] + h*Math.sin(ang + Math.PI - 0.45);
+        var ah = mk('path', { d: 'M ' + p1x + ' ' + p1y + ' L ' + a[2] + ' ' + a[3] + ' L ' + p2x + ' ' + p2y, fill: 'none', stroke: col, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'opacity:' + (animate ? 0 : 1) + ';transition:opacity .2s ease' });
+        pathsG.appendChild(ah);
+        if (animate && p.getTotalLength) {
+          var len = p.getTotalLength();
+          p.style.strokeDasharray = len;
+          p.style.strokeDashoffset = len;
+          p.style.transition = 'stroke-dashoffset .45s ease-out';
+          setTimeout(function(){ p.style.strokeDashoffset = 0; }, delay);
+          setTimeout(function(){ ah.style.opacity = 1; }, delay + 380);
+        }
+      }
+      // 번호 원
+      var bx = Math.max(30, Math.min(730, g.lx));
+      var by = Math.max(30, Math.min(700, g.ly));
+      var bg = mk('g', { style: 'opacity:' + (animate ? 0 : 1) + ';transition:opacity .2s ease' });
+      bg.appendChild(mk('circle', { cx: bx, cy: by, r: 22, fill: '#f8f4e9', stroke: col, 'stroke-width': 4 }));
+      var tx = mk('text', { x: bx, y: by + 9, 'text-anchor': 'middle', fill: col, 'font-size': 26, 'font-weight': 700, 'font-family': 'Pretendard,sans-serif' });
+      tx.textContent = String(i + 1);
+      bg.appendChild(tx);
+      pathsG.appendChild(bg);
+      if (animate) setTimeout(function(){ bg.style.opacity = 1; }, delay);
+    });
+  }
+
+  // 필터 칩 생성
+  var fEl = document.getElementById('cb-filters');
+  ['전체'].concat(ANIMALS).forEach(function(a) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cb-chip' + (a === '전체' ? ' on' : '');
+    b.textContent = a;
+    b.addEventListener('click', function(){
+      curFirst = a; curPage = 1;
+      Array.prototype.forEach.call(fEl.children, function(el){ el.classList.toggle('on', el.textContent === a); });
+      refresh();
+    });
+    fEl.appendChild(b);
+  });
+
+  var gridEl = document.getElementById('cb-grid');
+  var countEl = document.getElementById('cb-count');
+  var pageEl = document.getElementById('cb-page');
+  var prevBtn = document.getElementById('cb-prev');
+  var nextBtn = document.getElementById('cb-next');
+  var dlBtn = document.getElementById('cb-dl');
+  var dlUrl = null;
+
+  function refresh() {
+    var all = build(curK);
+    var q = curQ.trim();
+    curList = all.filter(function(it){
+      if (curFirst !== '전체' && it.first !== curFirst) return false;
+      if (q && it.name.indexOf(q) === -1) return false;
+      return true;
+    });
+    var totalPages = Math.max(1, Math.ceil(curList.length / PAGE_SIZE));
+    if (curPage > totalPages) curPage = totalPages;
+    var start = (curPage - 1) * PAGE_SIZE;
+    var slice = curList.slice(start, start + PAGE_SIZE);
+    countEl.textContent = '검색 결과 ' + curList.length.toLocaleString() + '가지';
+    pageEl.textContent = curPage + ' / ' + totalPages;
+    prevBtn.disabled = curPage <= 1;
+    nextBtn.disabled = curPage >= totalPages;
+
+    gridEl.innerHTML = '';
+    slice.forEach(function(it){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cb-item' + (it.name === curSel.join('') + '참' ? ' on' : '');
+      b.textContent = it.name;
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(gridEl.children, function(el){ el.classList.remove('on'); });
+        b.classList.add('on');
+        drawCombo(it.tokens, true);
+      });
+      gridEl.appendChild(b);
+    });
+  }
+
+  Array.prototype.forEach.call(box.querySelectorAll('.cb-tab'), function(tb){
+    tb.addEventListener('click', function(){
+      curK = parseInt(tb.getAttribute('data-k'), 10);
+      curPage = 1;
+      Array.prototype.forEach.call(box.querySelectorAll('.cb-tab'), function(el){ el.classList.toggle('on', el === tb); });
+      refresh();
+    });
+  });
+
+  document.getElementById('cb-q').addEventListener('input', function(e){
+    curQ = e.target.value; curPage = 1; refresh();
+  });
+  prevBtn.addEventListener('click', function(){ if (curPage > 1) { curPage--; refresh(); } });
+  nextBtn.addEventListener('click', function(){ curPage++; refresh(); });
+  document.getElementById('cb-replay').addEventListener('click', function(){ drawCombo(curSel, true); });
+  dlBtn.addEventListener('click', function(){
+    if (dlUrl) URL.revokeObjectURL(dlUrl);
+    var txt = curList.map(function(it, i){ return (i+1) + '. ' + it.name; }).join('\n');
+    dlUrl = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+    dlBtn.href = dlUrl;
+    dlBtn.download = 'daegukdo-chosik-' + curK + '.txt';
+  });
+
+  drawCombo(['좌호','우용'], false);
+  refresh();
 })();
 </script>
 </body>
