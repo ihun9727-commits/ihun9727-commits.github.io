@@ -10,11 +10,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap">
 <meta name="theme-color" content="#12100e">
 <meta name="application-name" content="대극도">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
+@font-face{font-family:'SimdorokBrush';src:url('simdorok-brush.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 :root{
   --ink:#12100e; --ink2:#1c1917; --paper:#f2ece0; --paper2:#e6ddcb;
   --seal:#b3242a; --gold:#c8a86b; --muted:#6b6154;
@@ -199,10 +199,10 @@ nav ul li{white-space:nowrap}
 .simdorok .poem-card{position:relative;overflow:hidden;margin:28px auto 0;max-width:560px;padding:clamp(64px,12vw,96px) clamp(32px,7vw,58px) clamp(52px,9vw,76px);background:#fbf8f0;border:1px solid var(--line);border-radius:6px;text-align:center}
 .simdorok .poem-card::before{content:"";position:absolute;inset:0;background:url('simdorok-bg.png') center/cover no-repeat;opacity:.72;pointer-events:none;z-index:0}
 .simdorok .poem-card>*{position:relative;z-index:1}
-.simdorok .poem-title{font-family:'Nanum Brush Script','Hahmlet',serif;font-weight:400;font-size:clamp(26px,5.8vw,34px);letter-spacing:.12em;color:var(--ink);margin:0 0 36px}
-.simdorok .poem-stanza{margin:0 0 28px;font-family:'Nanum Brush Script','Hahmlet',serif;font-weight:400;font-size:clamp(19px,4.4vw,22px);line-height:1.95;letter-spacing:.02em;color:#2b2620}
+.simdorok .poem-title{font-family:'SimdorokBrush','Nanum Brush Script','Hahmlet',serif;font-weight:400;font-size:clamp(26px,5.8vw,34px);letter-spacing:.12em;color:var(--ink);margin:0 0 36px}
+.simdorok .poem-stanza{margin:0 0 28px;font-family:'SimdorokBrush','Nanum Brush Script','Hahmlet',serif;font-weight:400;font-size:clamp(19px,4.4vw,22px);line-height:1.95;letter-spacing:.02em;color:#2b2620}
 .simdorok .poem-stanza .elem{display:block;font-family:'Hahmlet',serif;font-size:clamp(16px,3.6vw,19px);font-weight:500;letter-spacing:.2em;color:var(--ink);margin-bottom:6px}
-.simdorok .poem-sign{margin:38px 0 0;text-align:right;font-family:'Nanum Brush Script','Hahmlet',serif;font-size:clamp(18px,4vw,21px);letter-spacing:.16em;color:var(--muted)}
+.simdorok .poem-sign{margin:38px 0 0;text-align:right;font-family:'SimdorokBrush','Nanum Brush Script','Hahmlet',serif;font-size:clamp(18px,4vw,21px);letter-spacing:.16em;color:var(--muted)}
 .simdorok .poem-sub{text-align:center;font-family:'Pretendard',sans-serif;font-weight:300;font-size:14px;color:var(--muted);margin-top:10px}
 
 #myeongching-sec .names{list-style:none;margin:30px 0 0;padding:0;font-family:'Hahmlet';font-size:clamp(15px,3.8vw,17px);color:var(--ink)}
@@ -1131,7 +1131,7 @@ footer b{color:#c9bea8;font-weight:500;letter-spacing:.3em}
       <h3 class="poem-title">五行歌</h3>
       <p class="poem-stanza"><span class="elem">木</span>푸른 가지 돋아나듯<br>내 발끝도 피어난다.<br>한 줄기 바람 속에<br>새벽빛이 스민다.</p>
       <p class="poem-stanza"><span class="elem">火</span>불꽃처럼 타오른다.<br>호마세 기합소리<br>섬광 같은 찰나에도<br>심장은 붉게 뛴다.</p>
-      <p class="poem-stanza"><span class="elem">土</span>들 위에 발을 두니<br>흔들림은 간데없고<br>묵묵한 흙기운이<br>○체를 감싼다.</p>
+      <p class="poem-stanza"><span class="elem">土</span>들 위에 발을 두니<br>흔들림은 간데없고<br>묵묵한 흙기운이<br>검체를 감싼다.</p>
       <p class="poem-stanza"><span class="elem">金</span>강철 울림 들려오듯<br>내 마음은 굳건하고<br>날 선 칼끝 따라<br>하늘빛이 파랗구나.</p>
       <p class="poem-stanza"><span class="elem">水</span>강물은 흘러 흘러<br>비가 되어 돌아오니<br>내 거친 숨결 또한<br>바람되어 돌아오리.</p>
       <p class="poem-sign">이 훈</p>
