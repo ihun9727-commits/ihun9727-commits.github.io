@@ -209,6 +209,8 @@ nav ul li{white-space:nowrap}
 .simdorok .poem-listen:active{transform:scale(.97)}
 .simdorok .poem-listen.on{color:var(--ink);border-color:var(--ink);background:rgba(251,248,240,.82)}
 .simdorok .poem-card>.poem-listen{margin:0 0 34px}
+.simdorok .gyeongeon-card .poem-stanza{font-size:clamp(16.5px,3.9vw,19px);line-height:1.85;margin-bottom:26px}
+.simdorok .gyeongeon-card .poem-stanza .elem{font-family:'Hahmlet',serif;font-size:clamp(17px,4.1vw,20px);font-weight:600;letter-spacing:.05em;color:var(--ink);margin-bottom:6px}
 /* 낭독을 따라 읽는 절: 나머지는 살짝 죽인 먹빛, 지금 절은 진한 먹빛과 부드러운 번짐(글자 크기·배치는 그대로) */
 .simdorok .poem-title,.simdorok .poem-stanza,.simdorok .poem-sign,.simdorok .poem-stanza .elem{transition:color .5s ease,text-shadow .5s ease}
 .simdorok .poem-card.reading .poem-title{color:rgba(18,16,14,.58)}
@@ -1126,6 +1128,7 @@ section[id]{scroll-margin-top:64px}
   <div class="subnav" role="tablist">
     <button type="button" class="subbtn on" role="tab" aria-selected="true" data-sub="chimuk">침묵심검</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="ohaeng">五行歌</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="gyeongeon">검도 격언</button>
   </div>
 
   <div class="subpanel on" id="sub-chimuk">
@@ -1152,6 +1155,24 @@ section[id]{scroll-margin-top:64px}
       <p class="poem-stanza"><span class="elem">金</span>강철 울림 들려오듯<br>내 마음은 굳건하고<br>날 선 칼끝 따라<br>하늘빛이 파랗구나.</p>
       <p class="poem-stanza"><span class="elem">水</span>강물은 흘러 흘러<br>비가 되어 돌아오니<br>내 거친 숨결 또한<br>바람되어 돌아오리.</p>
       <p class="poem-sign">이 훈</p>
+    </article>
+  </div>
+
+  <div class="subpanel" id="sub-gyeongeon">
+    <article class="poem-card gyeongeon-card">
+      <button type="button" class="poem-listen" data-audio="gyeongeon" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">낭독 듣기</span></button>
+      <h3 class="poem-title">검도 격언</h3>
+      <p class="poem-stanza"><span class="elem">1. 일도일격 (一刀一擊)</span>한 번의 칼에 모든 힘을 담아 단 한 번에 공격함.</p>
+      <p class="poem-stanza"><span class="elem">2. 심검일치 (心劍一致)</span>마음과 칼이 하나로 통함.</p>
+      <p class="poem-stanza"><span class="elem">3. 속결단검 (速決斷劍)</span>빠르고 단호하게 베는 기술</p>
+      <p class="poem-stanza"><span class="elem">4. 선수후심 (先手後心)</span>먼저 기술을 쓰고 그 뒤에 마음을 안정시킴.</p>
+      <p class="poem-stanza"><span class="elem">5. 정중동검 (靜中動劍)</span>고요함 속에서 칼을 움직임.</p>
+      <p class="poem-stanza"><span class="elem">6. 혈전일기 (血戰一氣)</span>일기토 (대규모 전투를 치르기 전 무사들 중에 대표로 한명씩 나와 상대함) 처럼 모든 힘을 다해 싸움.</p>
+      <p class="poem-stanza"><span class="elem">7. 초연속격 (超連續擊)</span>연속된 공격을 끊임없이 이어감.</p>
+      <p class="poem-stanza"><span class="elem">8. 무념무검 (無念無劍)</span>집착없이 자연스럽게 칼을 휘두름.</p>
+      <p class="poem-stanza"><span class="elem">9. 일도양단 (一刀兩斷)</span>단호하게 둘로 나누듯 승부를 가름.</p>
+      <p class="poem-stanza"><span class="elem">10. 천검일타 (千劍一打)</span>수많은 기술을 하나의 타격으로 통합.</p>
+      <p class="poem-stanza"><span class="elem">11. 정일심검 (正一心劍)</span>올바른 마음으로 하나의 칼을 다룸.</p>
     </article>
   </div>
 </section>
@@ -1616,16 +1637,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   addEventListener('hashchange',fromHash);fromHash();
 })();
 
-/* ---------- 청심도록(淸心刀錄): 침묵심검 · 五行歌 ---------- */
+/* ---------- 청심도록(淸心刀錄): 침묵심검 · 五行歌 · 검도 격언 ---------- */
 (function(){
   const btns=[...document.querySelectorAll('.simdorok .subbtn')];
   const panels=[...document.querySelectorAll('.simdorok .subpanel')];
   const listen=[...document.querySelectorAll('.simdorok .poem-listen')];
-  const SRC={chimuk:'chimuk.mp3',ohaeng:'ohaeng.mp3'};
+  const SRC={chimuk:'chimuk.mp3',ohaeng:'ohaeng.mp3',gyeongeon:'gyeongeon.mp3'};
   /* 낭독 음원(최종본)에서 잰 절 시작 시각(초): 카드 안 .poem-title → .poem-stanza… → .poem-sign 순서와 1:1 */
   const CUES={
     chimuk:[0,2.07,9.25,15.30,22.15,27.15,29.35,34.10],
-    ohaeng:[0,2.83,14.86,25.79,35.82,46.34,56.46]
+    ohaeng:[0,2.83,14.86,25.79,35.82,46.34,56.46],
+    gyeongeon:[0,1.89,8.19,13.44,17.97,24.39,29.46,37.35,45.66,50.82,56.07,61.41]
   };
   let audio=null, cur=null;
   let card=null, segs=[], cue=[], idx=-1, ticker=null, userHold=0;
@@ -1697,7 +1719,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>{stopListen();show(b.dataset.sub);}));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['chimuk','ohaeng'].includes(h)){stopListen();show(h);}
+    if(['chimuk','ohaeng','gyeongeon'].includes(h)){stopListen();show(h);}
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
