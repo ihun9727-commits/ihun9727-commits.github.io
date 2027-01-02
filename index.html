@@ -201,6 +201,14 @@ nav ul li{white-space:nowrap}
 .beop .ipsinvid-sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fbf8f0;color:var(--ink);font-family:'Pretendard',sans-serif;font-size:14px;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .beop .ipsinvid-sound[hidden]{display:none}
 .beop .ipsinvid-sound:active{transform:scale(.97)}
+/* 음파성 기합 소리 */
+.beop .eumpa-row{display:flex;align-items:center;gap:14px;margin-top:12px}
+.beop .eumpa-word{font-family:'Pretendard',sans-serif;font-size:15px;letter-spacing:.06em;color:#2b2620;min-width:3.4em}
+.beop .eumpa-listen{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fbf8f0;color:var(--ink);font-family:'Pretendard',sans-serif;font-size:14px;letter-spacing:.05em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s,border-color .3s,background .3s}
+.beop .eumpa-listen:hover{border-color:var(--ink)}
+.beop .eumpa-listen:active{transform:scale(.97)}
+.beop .eumpa-listen.on{color:var(--ink);border-color:var(--ink);background:#f3ecdc}
+.beop .eumpa-listen .ico{font-size:9px}
 .suryeon .chocham-box{margin-top:34px}
 
 /* 청심도록 (淸心刀錄) */
@@ -980,11 +988,19 @@ section[id]{scroll-margin-top:64px}
     <p class="body">선인들은 시행착오를 거쳐 새의 호흡을 모방했고 단전을 강화하는 방법을 알게 된다.</p>
     <h3 class="small" style="margin-top:44px">긴 기합 발성</h3>
     <p class="body">여 ~~~~~ 업</p>
+    <div class="eumpa-row"><button type="button" class="eumpa-listen" data-audio="eumpa-long.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">긴 기합 듣기</span></button></div>
     <p class="body">'여' 발음을 '이' 발음처럼 내뱉는 호흡이 아닌 단전으로 들어오는 호흡이다.</p>
     <p class="body">제대로 호흡 발성 하면 복부가 바로 당겨지는 것을 느낄 수 있다.</p>
     <h3 class="small" style="margin-top:44px">짧은 기합 발성</h3>
     <p class="body">반대로 짧게 끊는 발성은 '이'처럼 내뱉는 호흡이 좋다.</p>
-    <p class="body">이 업<br>합</p>
+    <div class="eumpa-row">
+      <span class="eumpa-word">이 업</span>
+      <button type="button" class="eumpa-listen" data-audio="eumpa-iyup.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">이업 듣기</span></button>
+    </div>
+    <div class="eumpa-row">
+      <span class="eumpa-word">합</span>
+      <button type="button" class="eumpa-listen" data-audio="eumpa-hap.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">▶</span><span class="lab">합 듣기</span></button>
+    </div>
   </div>
   <div class="subpanel tagyeok" id="sub-tagyeok">
     <h3 class="small" style="margin-top:36px">타류파 타격부위</h3>
@@ -2558,6 +2574,44 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
     if(lab) lab.textContent='기합 소리 멈추기';
   });
   au.addEventListener('ended', function(){ if(lab) lab.textContent='기합 소리와 함께 보기'; });
+})();
+</script>
+<script>
+/* ---------- 음파성 기합 소리 (긴 기합 · 이업 · 합) ---------- */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('#sub-eumpaseong .eumpa-listen'));
+  if(!btns.length) return;
+  var audio=null, cur=null;
+  function setLabel(b,on){
+    var ico=b.querySelector('.ico'), lab=b.querySelector('.lab');
+    if(ico) ico.textContent=on?'❚❚':'▶';
+    if(lab) lab.textContent=on?'멈추기':(b.getAttribute('data-label')||'듣기');
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  }
+  function stop(){
+    if(audio){ audio.pause(); try{ audio.currentTime=0; }catch(e){} }
+    if(cur){ setLabel(cur,false); cur=null; }
+  }
+  btns.forEach(function(b){
+    var lab=b.querySelector('.lab');
+    b.setAttribute('data-label', lab?lab.textContent:'듣기');
+    b.addEventListener('click', function(){
+      if(cur===b){ stop(); return; }
+      stop();
+      if(!audio){
+        audio=new Audio(); audio.preload='none';
+        audio.addEventListener('ended', function(){ if(cur){ setLabel(cur,false); cur=null; } });
+        audio.addEventListener('error', function(){ if(cur){ setLabel(cur,false); cur=null; } });
+      }
+      audio.src=b.getAttribute('data-audio');
+      cur=b; setLabel(b,true);
+      var p=audio.play();
+      if(p&&p.catch) p.catch(function(){ if(cur===b){ setLabel(b,false); cur=null; } });
+    });
+  });
+  var tabs=[].slice.call(document.querySelectorAll('#beop-sec .subbtn'));
+  tabs.forEach(function(t){ t.addEventListener('click', stop); });
 })();
 </script>
 <script>
