@@ -472,7 +472,7 @@ section[id]{scroll-margin-top:64px}
 .corner-bar .refresh-btn{position:static;right:auto;bottom:auto}
 .corner-bar .yt-cta{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:1px solid rgba(200,168,107,.6);border-radius:999px;background:rgba(18,16,14,.82);color:#f2ece0;font-family:'Pretendard',sans-serif;font-size:13px;letter-spacing:.05em;box-shadow:0 6px 18px rgba(18,16,14,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .corner-bar .yt-cta:active{transform:scale(.96)}
-.corner-bar .yt-cta svg{width:16px;height:16px;flex:none}
+.corner-bar .yt-cta svg,.corner-bar .yt-cta img{width:20px;height:20px;flex:none;display:block}
 @media print{.corner-bar .yt-cta{display:none}}
 .refresh-btn:active{transform:scale(.96)}
 .refresh-btn span{font-size:15px;line-height:1}
@@ -2461,7 +2461,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 })();
 </script>
 <div class="corner-bar">
-<a class="yt-cta" href="https://www.youtube.com/@daegukdo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#c8a86b" stroke-width="1.4"/><path d="M10 8.2v7.6l6-3.8z" fill="#c8a86b"/></svg>유튜브</a>
+<a class="yt-cta" href="https://www.youtube.com/@daegukdo" target="_blank" rel="noopener"><img src="yt-emblem.png" alt="" aria-hidden="true">유튜브</a>
 <button type="button" class="refresh-btn" id="refreshBtn" aria-label="새로 고침"><span aria-hidden="true">↻</span>새로 고침</button>
 </div>
 <script>
