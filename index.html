@@ -588,6 +588,7 @@ section[id]{scroll-margin-top:64px}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="jeoldo">단전 절도법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="hoheup">호흡</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="ohaeng-dobeop">오행 도법</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="ohaeng-yeonhwan">오행연환도법</button>
   </div>
 
   <div class="subpanel on kwedo" id="sub-kwedo">
@@ -851,6 +852,43 @@ section[id]{scroll-margin-top:64px}
       점이 흰 점(홀수, 양)과 검은 점(짝수, 음)으로 1에서 10까지 놓였습니다.<br>
       북 1·6 水 · 남 2·7 火 · 동 3·8 木 · 서 4·9 金 · 가운데 5·10 土.<br>
       이 하도의 수를 <strong>선천수</strong>라고 하고, 짝으로 전해지는 거북의 등 그림 낙서(洛書, 1~9)의 수는 후천수라고 합니다.</p>
+  </div>
+
+  <div class="subpanel" id="sub-ohaeng-yeonhwan">
+    <h3 class="small" style="margin-top:32px">오행연환도법 (五行連環刀法)</h3>
+    <p class="body">지금까지 토-금-수-목-화 다섯 개의 공격형 도법을 수련하였습니다.<br>
+      연환이란 고리처럼 서로 이어져 끊임없이 순환함을 뜻합니다.<br>
+      오행의 원리처럼 멈추지 않는 변화와 조화로 공격이 한번으로 끝나지 않고 연속, 순환적으로 이어지는 공격형 도법이 됩니다.<br>
+      상대가 한 차례 방어를 해도, 그 순간 이미 다음 공격이 이어져 오는 구조입니다.</p>
+
+    <div style="margin-top:26px;padding:18px 18px 14px;border:1px solid rgba(198,167,104,.28);border-radius:10px;background:rgba(198,167,104,.04)">
+      <h4 class="small" style="margin:0 0 10px;font-size:clamp(16px,4vw,19px)">1. 상생(相生)</h4>
+      <p class="body" style="margin:0 0 12px"><strong>개념</strong> : 한 오행이 다음 오행을 돕고 성장시키는 순환</p>
+      <p class="body" style="margin:0">
+        a. <strong>木 → 火</strong> (나무는 불을 일으킴)<br>
+        b. <strong>火 → 土</strong> (불은 재가 되어 땅을 비옥하게 한다)<br>
+        c. <strong>土 → 金</strong> (흙 속에서 금속이 생성됨.)<br>
+        d. <strong>金 → 水</strong> (금속이 응축되어 물이 흐름.)<br>
+        <span style="display:inline-block;padding-left:1.2em">금속이 물을 끌어 당기는 성질이 있음.</span><br>
+        e. <strong>水 → 木</strong> (물은 나무를 자라게 함.)
+      </p>
+    </div>
+
+    <div style="margin-top:16px;padding:18px 18px 14px;border:1px solid rgba(198,167,104,.28);border-radius:10px;background:rgba(198,167,104,.04)">
+      <h4 class="small" style="margin:0 0 10px;font-size:clamp(16px,4vw,19px)">2. 상극(相克)</h4>
+      <p class="body" style="margin:0 0 12px"><strong>개념</strong> : 한 오행이 다른 오행을 억제 하는 순환.<br>도법(刀法)에서는 방어, 역습으로 적용됨.</p>
+      <p class="body" style="margin:0">
+        a. <strong>木</strong> (좌보, 좌견방 - 우보, 우견방) <strong>土</strong><br>
+        <span style="display:inline-block;padding-left:1.2em;opacity:.85">↳ (나무 뿌리가 흙을 뚫음)</span><br>
+        b. <strong>土</strong> (역좌보 - 우수방 - 우거보, 역우각방) <strong>水</strong><br>
+        <span style="display:inline-block;padding-left:1.2em;opacity:.85">↳ (흙이 물을 막음.)</span><br>
+        c. <strong>水</strong> (좌일보, 정좌측방 - 우일보, 역우사두방) <strong>火</strong><br>
+        <span style="display:inline-block;padding-left:1.2em;opacity:.85">↳ (물로 불을 끔.)</span><br>
+        d. <strong>火</strong> (우평보, 직좌측방 - 우사보, 직우측방) <strong>金</strong><br>
+        <span style="display:inline-block;padding-left:1.2em;opacity:.85">↳ (불이 금속을 녹임)</span><br>
+        e. <strong>金</strong> (역좌보, 역좌수방 - 좌일보, 좌정두방) <strong>木</strong>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -1870,7 +1908,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['kwedo','chocham','jeoldo','hoheup','ohaeng-dobeop'].includes(h))show(h);
+    if(['kwedo','chocham','jeoldo','hoheup','ohaeng-dobeop','ohaeng-yeonhwan'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
