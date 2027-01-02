@@ -1211,6 +1211,7 @@ section[id]{scroll-margin-top:64px}
     <button type="button" class="subbtn on" role="tab" aria-selected="true" data-sub="chimuk">침묵심검</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="ohaeng">五行歌</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="gyeongeon">검도 격언</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="sibgye">행동 십계</button>
   </div>
 
   <div class="subpanel on" id="sub-chimuk">
@@ -1261,6 +1262,25 @@ section[id]{scroll-margin-top:64px}
       <p class="poem-stanza"><span class="elem">9. 일도양단 (一刀兩斷)</span>단호하게 둘로 나누듯 승부를 가름.</p>
       <p class="poem-stanza"><span class="elem">10. 천검일타 (千劍一打)</span>수많은 기술을 하나의 타격으로 통합.</p>
       <p class="poem-stanza"><span class="elem">11. 정일심검 (正一心劍)</span>올바른 마음으로 하나의 칼을 다룸.</p>
+    </article>
+  </div>
+
+  <div class="subpanel" id="sub-sibgye">
+    <article class="poem-card gyeongeon-card">
+      <div class="poem-head">
+        <h3 class="poem-title">행동 십계</h3>
+      </div>
+      <p class="poem-sub" style="margin:-22px 0 28px">大極刀 修階者 行動十戒<br>대극도 수계자 행동 십계</p>
+      <p class="poem-stanza"><span class="elem">1. 근수(勤修)</span>수련을 게을리하지 말라.</p>
+      <p class="poem-stanza"><span class="elem">2. 예의(禮儀)</span>스승, 동료, 후학을 존중하라.</p>
+      <p class="poem-stanza"><span class="elem">3. 정통(正統)</span>전승을 왜곡하지 말라.</p>
+      <p class="poem-stanza"><span class="elem">4. 교도(敎導)</span>후학을 올바르게 이끌어라.</p>
+      <p class="poem-stanza"><span class="elem">5. 불람(不濫)</span>권위를 남용하지 말라.</p>
+      <p class="poem-stanza"><span class="elem">6. 겸손(謙遜)</span>겸허히 배우는 자세를 지켜라.</p>
+      <p class="poem-stanza"><span class="elem">7. 준규(遵規)</span>단체의 규율을 준수하라.</p>
+      <p class="poem-stanza"><span class="elem">8. 책임(責任)</span>사회적 의무를 다하라.</p>
+      <p class="poem-stanza"><span class="elem">9. 수진(守眞)</span>가짜를 경계하고 진위를 지켜라.</p>
+      <p class="poem-stanza"><span class="elem">10. 무도(武道)</span>무도인의 본분을 잊지 말라.</p>
     </article>
   </div>
 </section>
@@ -1824,7 +1844,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>{stopListen();show(b.dataset.sub);}));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['chimuk','ohaeng','gyeongeon'].includes(h)){stopListen();show(h);}
+    if(['chimuk','ohaeng','gyeongeon','sibgye'].includes(h)){stopListen();show(h);}
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
