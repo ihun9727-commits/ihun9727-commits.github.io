@@ -587,6 +587,7 @@ section[id]{scroll-margin-top:64px}
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="chocham">도초참</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="jeoldo">단전 절도법</button>
     <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="hoheup">호흡</button>
+    <button type="button" class="subbtn" role="tab" aria-selected="false" data-sub="ohaeng-dobeop">오행 도법</button>
   </div>
 
   <div class="subpanel on kwedo" id="sub-kwedo">
@@ -709,6 +710,29 @@ section[id]{scroll-margin-top:64px}
     <p class="body">이때 입술은 굳게 다물고 혀끝은 입천정에 붙이고 코로만 들숨을 마셔야 한다. 두팔을 끝까지 뻗어 올리면 입술을 벌려서 끌어모았던 숨을 천천히 나누어서 내뱉고 두팔을 천천히 좌우로 벌려서 큰 원을 그리며 내려온다.</p>
     <p class="body">5. 다시 &#39;선인&#39; 상태로 돌아온다.<br>이 동작을 3회 반복 후 &#39;선인&#39; 상태에서 손등이 보이도록 손을 뒤집어 단전 아래로 눌러내렸다가 왼발 쪽으로 오른발 끌어 붙이며 두손바닥으로 단전을 감싸고 &#39;반안&#39;을 똑바로 뜨고 끝낸다.</p>
     <p class="note">※ 중련 단계 부터는 위 단계를 &#39;교차보&#39;로 행한다.<br>정련 단계 부터는 위 단계를 &#39;부교차보&#39;로 행한다.<br>단 처음 1회에 한해서 위 단계를 따른다.</p>
+  </div>
+
+  <div class="subpanel" id="sub-ohaeng-dobeop">
+    <p class="body muted" style="margin-top:32px;margin-bottom:0">초련 2단계</p>
+    <h3 class="small" style="margin-top:6px">대극 청심류 오행(五行) 도법(刀法)</h3>
+    <p class="body">대극청심류 에서는 기술과 마음을 하나로 통합하는 것이 수련의 목표 입니다.<br>단순한 기술을 넘어 오행(五行)을 기준으로 심신을 통합하는 균형과 안정의 수양입니다.</p>
+    <h4 class="small" style="margin-top:30px;font-size:clamp(16px,4vw,19px)">검선의 개념</h4>
+    <p class="body">- 검선(劍線)은 칼을 사용할 때 생기는 힘의 흐름과 궤적을 의미합니다.<br>이는 한자의 획과 무관하지 않습니다.<br>검선은 곧고 정확해야 합니다.<br>또 칼의 힘과 몸의 중심이 일치해야 하며 선의 방향과 그에 따른 속도의 변화가 매우 중요합니다.<br>이런 일치감에 착안하여 도법(刀法)을 만들었습니다.</p>
+    <figure class="seonfig" style="margin-top:34px">
+      <img src="ohaeng-bangwi.png" alt="오행(五行)과 방위의 대응 — 위 水(북), 아래 火(남), 오른쪽 木(동), 왼쪽 金(서), 가운데 土(中央)" style="max-width:440px;margin:0 auto;border-radius:6px" width="1000" height="1000">
+      <figcaption class="kwedocap" style="margin-top:8px">오행(五行)과 방위의 대응</figcaption>
+    </figure>
+    <figure class="seonfig" style="margin-top:34px">
+      <img src="ohaeng-sangsaeng.png" alt="오행 상생과 선천수 — 木→火→土→金→水→木 상생 순환과 (1)·6, (3)·8, (2)·7, (5)·10, (4)·9 대응" style="max-width:440px;margin:0 auto;border-radius:6px" width="1000" height="1140">
+      <figcaption class="kwedocap" style="margin-top:8px">오행 상생과 선천수</figcaption>
+    </figure>
+    <ul class="kwansu" style="grid-template-columns:1fr;max-width:340px;margin:28px auto 0">
+      <li><strong>木</strong> = 시작, 전진</li>
+      <li><strong>火</strong> = 집중, 공격</li>
+      <li><strong>土</strong> = 중심, 축적</li>
+      <li><strong>金</strong> = 절재, 방어</li>
+      <li><strong>水</strong> = 유연, 변화</li>
+    </ul>
   </div>
 </section>
 
@@ -1728,7 +1752,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sub)));
   function fromHash(){
     const h=location.hash.slice(1);
-    if(['kwedo','chocham','jeoldo','hoheup'].includes(h))show(h);
+    if(['kwedo','chocham','jeoldo','hoheup','ohaeng-dobeop'].includes(h))show(h);
   }
   addEventListener('hashchange',fromHash);fromHash();
 })();
